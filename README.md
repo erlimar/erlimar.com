@@ -1,0 +1,61 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/dist/logo/erlimar-completa-fundo-escuro.svg">
+    <img src="brand/dist/logo/erlimar-completa-principal.svg" alt="Erlimar: o letreiro ERLIMAR com um joão-de-barro de pé formando o A" width="360">
+  </picture>
+</p>
+
+<p align="center"><strong>Do código à produção.</strong></p>
+
+# erlimar.com
+
+O site pessoal e o blog técnico de **Erlimar Silva Campos**. Aqui escrevo sobre software de ponta a ponta: código, arquitetura, infraestrutura, liderança de times e a jornada de fundar a [Hibex Solutions](https://hibex.co).
+
+**Site:** [erlimar.com](https://erlimar.com)
+
+Este repositório é o site inteiro: o código, o conteúdo e a marca. Não há CMS nem servidor. Cada artigo é um arquivo Markdown, e um push na `main` gera o site estático e o publica no GitHub Pages. Tanto o site quanto a marca foram construídos do zero com IA, guiados por especificações do [OpenSpec](https://github.com/Fission-AI/OpenSpec) que estão em [`openspec/`](openspec/).
+
+## Stack
+
+- [Astro](https://astro.build), em modo estático, com TypeScript estrito;
+- a marca gerada por código em [`brand/`](brand/), da qual o site lê cores, fontes, ícones e imagens no build;
+- GitHub Actions e GitHub Pages para publicação.
+
+## Como rodar
+
+Pré-requisitos: Node.js 26 (LTS) e npm. Os detalhes, inclusive o que é preciso para trabalhar na marca, estão no [CONTRIBUTING](CONTRIBUTING.md).
+
+```bash
+npm ci
+npm run dev      # servidor local em http://localhost:4321
+npm run build    # gera o site em dist/
+npm run preview  # serve o dist/ gerado
+```
+
+## Estrutura
+
+```
+src/
+  content/    artigos, projetos e textos das páginas (Markdown)
+  config/     valores únicos do site: URL, canais de contato e temas
+  pages/      rotas do site
+  layouts/  components/  styles/  scripts/
+tools/        scripts de build
+tests/        testes automáticos
+docs/         documentação de manutenção
+brand/        a marca: gerador, tokens, fontes, arquivos e guia
+openspec/     especificações e histórico das mudanças
+```
+
+## Licenças
+
+Este repositório é público, mas nem tudo nele tem a mesma licença:
+
+| O quê | Onde | Licença |
+|---|---|---|
+| Código do site | tudo fora de `src/content/` e de `brand/` | [MIT](LICENSE) |
+| Conteúdo: artigos, projetos, páginas e suas imagens | `src/content/` | [CC BY-NC-ND 4.0](LICENSE-CONTENT) |
+| Marca: símbolo, letreiro, gerador, arquivos e guia | `brand/` (exceto `brand/fonts/`) | Todos os direitos reservados ([licença da marca](brand/guia/licenca.md)) |
+| Fontes Geist, Newsreader e Geist Mono | `brand/fonts/` | [SIL Open Font License 1.1](brand/fonts/) |
+
+Em resumo: você pode reaproveitar o código do site à vontade. Os textos podem ser compartilhados citando o autor, sem uso comercial e sem modificações. A marca não pode ser usada para identificar outro projeto. O gerador em `brand/src/` contém o desenho da marca, por isso ele também é reservado, mesmo sendo código.

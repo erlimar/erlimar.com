@@ -1,0 +1,57 @@
+/**
+ * Valores únicos do site. Tudo o que aparece em mais de um lugar e não é
+ * conteúdo editorial mora aqui (design D2 de fundar-site).
+ */
+
+export const SITE = {
+  url: "https://erlimar.com",
+  nome: "Erlimar Silva Campos",
+  marca: "Erlimar",
+  rotulo: "Do código à produção",
+  idioma: "pt-BR",
+  repositorio: "https://github.com/erlimar/erlimar.com",
+} as const;
+
+export type Canal = {
+  id: "linkedin" | "github" | "youtube";
+  nome: string;
+  url: string;
+};
+
+/** Os únicos canais de contato publicados (spec site/paginas). */
+export const CANAIS: readonly Canal[] = [
+  { id: "linkedin", nome: "LinkedIn", url: "https://www.linkedin.com/in/erlimar" },
+  { id: "github", nome: "GitHub", url: "https://github.com/erlimar" },
+  { id: "youtube", nome: "YouTube", url: "https://www.youtube.com/@erlimar" },
+] as const;
+
+export const SLUGS_TEMAS = [
+  "codigo",
+  "arquitetura",
+  "infra-e-operacao",
+  "times-e-lideranca",
+  "jornada-hibex",
+] as const;
+
+export type SlugTema = (typeof SLUGS_TEMAS)[number];
+
+export type Tema = {
+  slug: SlugTema;
+  nome: string;
+  descricao: string;
+};
+
+/** Os cinco pilares de conteúdo (spec site/artigos, "Temas são os cinco pilares"). */
+export const TEMAS: readonly Tema[] = [
+  { slug: "codigo", nome: "Código", descricao: "TODO: descrição do tema Código" },
+  { slug: "arquitetura", nome: "Arquitetura", descricao: "TODO: descrição do tema Arquitetura" },
+  { slug: "infra-e-operacao", nome: "Infra e Operação", descricao: "TODO: descrição do tema Infra e Operação" },
+  { slug: "times-e-lideranca", nome: "Times e Liderança", descricao: "TODO: descrição do tema Times e Liderança" },
+  { slug: "jornada-hibex", nome: "Jornada Hibex", descricao: "TODO: descrição do tema Jornada Hibex" },
+] as const;
+
+export function tema(slug: SlugTema): Tema {
+  const t = TEMAS.find((x) => x.slug === slug);
+  if (!t) throw new Error(`Tema desconhecido: ${slug}`);
+  return t;
+}

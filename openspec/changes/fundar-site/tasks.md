@@ -5,11 +5,11 @@ As aprovações do autor aparecem como tarefas próprias (design D15). Ao fim de
 ## 1. Diário, limpeza e base do projeto
 
 - [x] 1.1 Criar `openspec/changes/fundar-site/diario.md` com o método de medição (design D14) e a entrada retroativa da descoberta e da marca, medida a partir do `git log` e dos horários dos registros de sessão. Verificar que a entrada tem datas, horários, tempo de relógio, tempo ativo e número de interações, e nenhum dado pessoal dos materiais consultados
-- [ ] 1.2 Remover o site antigo (`src/`, configuração do Parcel e do Stylus, referências ao yarn, `README.md` e `LICENSE` antigos) num commit próprio, e verificar com `git ls-files` que sobram só `brand/`, `openspec/`, `.agents/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`, `.gitignore` e `package.json`
-- [ ] 1.3 Criar o projeto Astro na raiz (TypeScript estrito, saída estática, `trailingSlash: "always"`, `site: "https://erlimar.com"`), com `.nvmrc` e `engines` na LTS ativa, mantendo os scripts `brand` e `brand:setup` no `package.json`. Verificar que `npm ci && npm run build` gera `dist/` e que `npm run brand` continua funcionando
-- [ ] 1.4 Criar a estrutura de pastas do design D2 e `src/config/site.ts` com a URL, os três canais e os cinco temas (slug, nome e descrição provisória marcada com `TODO`). Verificar com `astro check` que não há erros de tipo
-- [ ] 1.5 Criar `LICENSE` (MIT com o escopo na linha de copyright, design D13) e `LICENSE-CONTENT` (cabeçalho de escopo e texto oficial da CC BY-NC-ND 4.0). Verificar que o texto MIT está idêntico ao modelo oficial, fora a linha de copyright
-- [ ] 1.6 Escrever a primeira versão de `README.md` (o que é o projeto, link do site, stack, como rodar, tabela de licenças) e de `CONTRIBUTING.md` (pré-requisitos do site, da marca e dos agentes de IA, e o que o repositório aceita de contribuição). Verificar seguindo o README numa cópia limpa até o `npm run dev` abrir o site
+- [x] 1.2 Remover o site antigo (`src/`, configuração do Parcel e do Stylus, referências ao yarn, `README.md` e `LICENSE` antigos) num commit próprio, e verificar com `git ls-files` que sobram só `brand/`, `openspec/`, `.agents/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`, `.gitignore` e `package.json`
+- [x] 1.3 Criar o projeto Astro na raiz (TypeScript estrito, saída estática, `trailingSlash: "always"`, `site: "https://erlimar.com"`), com `.nvmrc` e `engines` na LTS ativa, mantendo os scripts `brand` e `brand:setup` no `package.json`. Verificar que `npm ci && npm run build` gera `dist/` e que `npm run brand` continua funcionando
+- [x] 1.4 Criar a estrutura de pastas do design D2 e `src/config/site.ts` com a URL, os três canais e os cinco temas (slug, nome e descrição provisória marcada com `TODO`). Verificar com `astro check` que não há erros de tipo
+- [x] 1.5 Criar `LICENSE` (MIT com o escopo na linha de copyright, design D13) e `LICENSE-CONTENT` (cabeçalho de escopo e texto oficial da CC BY-NC-ND 4.0). Verificar que o texto MIT está idêntico ao modelo oficial, fora a linha de copyright
+- [x] 1.6 Escrever a primeira versão de `README.md` (o que é o projeto, link do site, stack, como rodar, tabela de licenças) e de `CONTRIBUTING.md` (pré-requisitos do site, da marca e dos agentes de IA, e o que o repositório aceita de contribuição). Verificar seguindo o README numa cópia limpa até o `npm run dev` abrir o site
 
 ## 2. Marca no build
 

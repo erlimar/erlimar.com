@@ -2,10 +2,26 @@
   "name": "erlimar.com",
   "description": "Site pessoal de Erlimar Silva Campos",
   "private": true,
+  "type": "module",
   "author": "Erlimar Silva Campos",
   "repository": "https://github.com/erlimar/erlimar.com",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "tipos": "astro check",
     "brand": "npm --prefix brand run build",
     "brand:setup": "npm --prefix brand run setup"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
   }
 }
