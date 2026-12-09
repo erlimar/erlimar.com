@@ -1,18 +1,11 @@
 {
   "name": "erlimar.com",
-  "description": "Web site erlimar.com",
-  "version": "0.1.0",
-  "author": "Erlimar Silva Campos <erlimar@gmail.com>",
+  "description": "Site pessoal de Erlimar Silva Campos",
   "private": true,
+  "author": "Erlimar Silva Campos",
   "repository": "https://github.com/erlimar/erlimar.com",
   "scripts": {
-    "dev": "parcel src/index.html",
-    "build": "parcel build src/index.html",
     "brand": "npm --prefix brand run build",
     "brand:setup": "npm --prefix brand run setup"
-  },
-  "devDependencies": {
-    "parcel-bundler": "^1.12.4",
-    "stylus": "^0.54.7"
   }
 }
