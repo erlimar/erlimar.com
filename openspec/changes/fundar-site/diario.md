@@ -1,0 +1,66 @@
+# Diário de bordo: fundar-site
+
+Registro das sessões de trabalho da marca e do site. Este diário é a fonte dos números e dos exemplos do primeiro artigo ("Refiz meu site e marca usando IA"). Ele é arquivado junto com a mudança.
+
+Os horários estão no horário de Brasília (UTC−3).
+
+## Método de medição
+
+- **Fonte:** os registros das sessões do Claude Code nesta máquina (data e hora de cada mensagem e de cada ação da IA) e o `git log` do repositório.
+- **Tempo de relógio:** da primeira à última mensagem de uma sessão ou etapa.
+- **Tempo ativo:** a soma dos intervalos entre mensagens consecutivas menores que 30 minutos. Um intervalo maior conta como pausa, mesmo que a IA estivesse rodando um comando longo ou que o autor estivesse revisando uma prévia no navegador. Por isso o tempo ativo é um **piso**, e não o tempo real de trabalho.
+- **Interações do autor:** as mensagens escritas pelo autor, sem contar resumos automáticos de contexto.
+- **Etapas:** uma sessão que atravessa duas etapas é dividida no momento do commit que fecha a etapa anterior.
+- **Privacidade:** o diário registra horários, decisões e erros, e nada dos materiais pessoais consultados (currículo, perfil, contatos).
+
+A medição é feita por um script descartável, que não é versionado porque lê registros locais. Só os números e o método ficam aqui.
+
+## Entrada retroativa: preparação, descoberta e marca (08/12/2026)
+
+### Números
+
+| Etapa | Sessões | Relógio | Ativo (piso) | Interações do autor |
+|---|---|---|---|---|
+| Preparação (OpenSpec, AGENTS.md, branch `main`) | 2 | 16:16 → 16:46 (30 min) | 16 min | 11 |
+| Descoberta e identidade visual | 3 | 17:02 → 22:30 (5 h 28 min) | 3 h 23 min | 37 |
+| Planejamento da fundação do site | 1 (continuação) | 22:33 → 00:20 (1 h 47 min) | 1 h 02 min | 8 |
+
+**Commits que marcam as etapas**
+- 16:18 a 16:42: configuração do OpenSpec, `AGENTS.md` e merge do PR #1;
+- 22:30: "Cria a identidade visual da marca" e "Arquiva a mudança criar-identidade-visual".
+
+**Volume da marca**
+- 50 tarefas (49 concluídas e uma movida para a mudança `registrar-marca`);
+- 4 specs com 37 requisitos;
+- 271 arquivos versionados em `brand/`, entre eles 230 imagens geradas;
+- guia com 179 links de download conferidos no build.
+
+### O que foi feito
+
+- **Preparação:** instalação do OpenSpec no projeto, regra de responder em pt-BR via `AGENTS.md` (com o `CLAUDE.md` só incluindo esse arquivo) e troca da branch principal para `main`.
+- **Descoberta:** posicionamento ("Do código à produção"), voz em primeira pessoa, fronteira com a Hibex (o site da Hibex fala "nós", o erlimar.com fala "eu"), pilares de conteúdo e o primeiro mapa do site.
+- **Marca:**
+  - tipografia: Geist, Newsreader e Geist Mono;
+  - paleta: "Papel quente", com destaque em petróleo;
+  - letreiro ERLIMAR construído só com retas;
+  - joão-de-barro geométrico com as pernas formando o A;
+  - versões e variações de cor, arquivos de impressão em CMYK, ícones e imagens para redes;
+  - matriz de validação e simulações de bordado e estampa;
+  - guia público e busca de anterioridade na web.
+- **Planejamento do site:** a mudança `fundar-site`, com proposta, 10 specs, design e 50 tarefas.
+
+### Decisões do autor que mudaram o rumo
+
+- Rejeitou as direções de símbolo com "e." serifado e as variantes que lembravam marcas antigas de navegador. Isso levou ao letreiro de retas com o pássaro dentro do nome.
+- Pediu títulos sem serifa, texto serifado e Geist Mono para código, combinando duas das opções apresentadas.
+- Adiou a consulta ao INPI para uma mudança própria, no fim do site, porque ela não é necessária para construir o site.
+- Definiu as licenças: código em MIT, conteúdo em CC BY-NC-ND 4.0, marca reservada e fontes em OFL.
+- Descartou os canais e projetos antigos (E5R) do site novo e restringiu o contato a LinkedIn, GitHub e YouTube, sem e-mail.
+- Escolheu estrear o site já com os textos e o primeiro artigo, e propôs o tema do artigo.
+
+### Erros da IA e quem os pegou
+
+- **Fresta no bico (pego pelo autor):** na revisão da matriz de produção, o autor viu uma fresta entre as duas metades do bico. A IA corrigiu com um triângulo preenchido.
+- **Canto do olho no símbolo reduzido (pego pelo autor):** o autor viu um canto faltando no losango do olho. A causa era um furo desenhado com orientação invertida, que não abria onde as peças se sobrepunham. A comparação automática de pixels da IA, com tolerância de 0,05%, **não detectou** o defeito. A correção foi subtrair o furo geometricamente.
+- **`.gitignore` excluía o `brand/dist/` (pego pela própria IA, tarde):** a regra `dist/` do site antigo teria deixado o logo, os ícones e todos os arquivos gerados fora do repositório, contra o design da marca. A IA percebeu o problema só na hora do commit, depois de dar a marca como pronta.
+- **Pontuação trocada (pego pela própria IA, ao revisar o guia gerado):** ao formatar números no padrão brasileiro, a IA trocou também os pontos finais das frases do guia por vírgulas. Corrigido com uma função específica para números.
