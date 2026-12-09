@@ -231,3 +231,9 @@ Horários já com o relógio da máquina sincronizado.
 - **Rolagem horizontal em 320px (pego pela IA, por medição):** ao impedir a quebra dos números, a tabela passou a estourar a tela de 320px, contra a spec. A IA corrigiu com espaçamento menor em telas estreitas e acrescentou um teste.
 - **Site de teste com artigos reais (pego por teste):** o site de teste copiava os artigos reais junto com os de exemplo. Os testes de ordem falharam quando o primeiro artigo real apareceu, e os artigos reais saíram do site de teste.
 - **`pgrep` derrubou o terminal (terceira vez):** de novo, o padrão usado para parar o servidor casou com o próprio comando. A partir daqui, o servidor é iniciado e encerrado pelo próprio script de captura.
+
+## Revisão final (tarefa 10.1, 09/12/2026)
+
+- **`npm run check` numa cópia limpa:** passou no GitHub Actions, que parte de um checkout limpo a cada execução (commit `ceb933a`).
+- **Produção conferida:** 13 páginas, em celular (390px) e computador (1440px), nos dois temas, direto em `https://erlimar.com`. Nenhuma rolagem horizontal, imagem quebrada, recurso com erro ou erro de JavaScript. O único erro do console é o 404 esperado da página não encontrada.
+- **Certificado:** depois que o autor cadastrou o domínio de novo no Pages, o certificado passou a cobrir `erlimar.com` e `www.erlimar.com`. O `http://` e o `www` redirecionam para `https://erlimar.com/`.
