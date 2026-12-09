@@ -76,7 +76,7 @@ O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) public
 
 Ele roda o `npm run check` e só publica se tudo passar. Se falhar, a versão anterior continua no ar.
 
-**Prévia:** enquanto o domínio não é apontado, o site fica em `https://erlimar.github.io/erlimar.com/`, com `noindex` em todas as páginas e o `robots.txt` bloqueando tudo. Isso vem das variáveis `SITE_BASE` e `SITE_PREVIA` do workflow. Para rodar a prévia localmente:
+**Prévia:** até a aprovação final dos textos, o site fica em `https://erlimar.com` com `noindex` em todas as páginas e o `robots.txt` bloqueando tudo. Isso vem da variável `SITE_PREVIA` do workflow. O build também aceita `SITE_BASE`, para publicar com prefixo de caminho (por exemplo em `erlimar.github.io/erlimar.com/`, sem domínio). Para testar o prefixo localmente:
 
 ```bash
 SITE_BASE=/erlimar.com SITE_PREVIA=1 npm run build

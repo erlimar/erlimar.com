@@ -52,7 +52,7 @@ As aprovações do autor aparecem como tarefas próprias (design D15). Ao fim de
 - [x] 6.2 Integrar o axe-core aos testes Playwright em todas as páginas geradas, nos dois temas, e corrigir as violações até a verificação passar sem nenhuma de nível A ou AA
 - [ ] 6.3 Configurar o Lighthouse CI na home, num artigo de teste, em `/projetos/` e em `/links/`, em perfil móvel, com limite de 95 por categoria, e ajustar o site até passar
 - [ ] 6.4 Reunir tudo em `npm run check` e verificar que ele passa do zero numa cópia limpa
-- [ ] 6.5 Criar `.github/workflows/deploy.yml` (design D12) com push, agendamento diário e disparo manual, caches e permissões mínimas, em modo de prévia. Verificar que o site abre em `erlimar.github.io/erlimar.com/` com `noindex` e que um link quebrado proposital impede a publicação
+- [ ] 6.5 Criar `.github/workflows/deploy.yml` (design D12) com push, agendamento diário e disparo manual, caches e permissões mínimas, em modo de prévia. Verificar que o site abre na prévia com `noindex` (em `erlimar.com`, porque o domínio foi adiantado; ver design D10) e que um link quebrado proposital impede a publicação
 - [x] 6.6 Documentar no README e no CONTRIBUTING o `npm run check`, o deploy, a prévia e a reativação do agendamento depois de 60 dias sem atividade
 - [ ] 6.7 **Aprovação do autor:** revisar a estrutura do site na prévia (layout, navegação, tema, páginas e "esc") antes de começar os textos
 
@@ -80,7 +80,7 @@ Cada texto é escrito a partir do que já se sabe sobre o autor, sem copiar os m
 
 - [ ] 10.1 Rodar `npm run check` numa cópia limpa e conferir na prévia todas as páginas no celular e no computador, nos dois temas
 - [ ] 10.2 **Aprovação final do autor:** dar o site como pronto para ir ao ar
-- [ ] 10.3 Com o autor, seguir `docs/dominio.md`: verificar o domínio no GitHub, configurar o DNS, ativar o domínio no Pages, esperar o certificado, forçar HTTPS e tirar o modo de prévia do workflow. Corrigir no documento qualquer passo que não correspondeu à realidade
+- [ ] 10.3 Com o autor, seguir `docs/dominio.md`: conferir a verificação do domínio no GitHub, o DNS, o certificado e o HTTPS forçado (adiantados pelo autor), e tirar o modo de prévia do workflow. Corrigir no documento qualquer passo que não correspondeu à realidade
 - [ ] 10.4 Conferir em produção: `http://` e `www` levam a `https://erlimar.com`, as páginas não têm `noindex`, o sitemap e o RSS respondem, a prévia de um link no LinkedIn mostra a imagem correta e o validador de dados estruturados reconhece `Person` e `BlogPosting`
 - [ ] 10.5 Fechar o diário com a entrada final e conferir que os números do artigo continuam corretos depois da publicação
 

@@ -52,12 +52,12 @@ O domínio `erlimar.com` SHALL ser verificado na conta do GitHub do autor, para 
 - **WHEN** outra conta do GitHub tenta configurar `erlimar.com` num repositório
 - **THEN** o GitHub recusa, porque o domínio está verificado na conta do autor
 
-### Requirement: Domínio só depois da aprovação do conteúdo
-O domínio SHALL ser apontado para o site somente depois de o autor aprovar os textos de estreia. Até lá, o site SHALL ficar acessível apenas no endereço de prévia do GitHub Pages.
+### Requirement: Indexação só depois da aprovação do conteúdo
+O site SHALL ser liberado para indexação somente depois de o autor aprovar os textos de estreia. Até lá, toda página SHALL ter `noindex` e o `robots.txt` SHALL bloquear todos os robôs, esteja o site no domínio ou no endereço de prévia do GitHub Pages.
 
 #### Scenario: Site em revisão
 - **WHEN** os textos de estreia ainda não foram aprovados
-- **THEN** `erlimar.com` não serve o site novo
+- **THEN** toda página servida em `erlimar.com` tem `noindex`, e o `robots.txt` responde com `Disallow: /`
 
 ### Requirement: Documentação do domínio
 O repositório SHALL ter `docs/dominio.md` com o passo a passo para configurar o domínio do zero: verificação no GitHub, registros DNS (A, AAAA e CNAME do `www`), ativação no GitHub Pages, HTTPS e como conferir cada etapa.

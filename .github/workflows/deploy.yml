@@ -20,10 +20,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Modo de prévia (design D10): o site fica em erlimar.github.io/erlimar.com/,
-  # com noindex. Estas duas linhas saem quando o domínio for apontado
-  # (passo a passo em docs/dominio.md).
-  SITE_BASE: /erlimar.com
+  # Modo de prévia (design D10): o site já está em erlimar.com, mas com noindex
+  # em todas as páginas até a aprovação final dos textos. Esta linha sai nesse
+  # momento (passo a passo em docs/dominio.md).
   SITE_PREVIA: "1"
 
 jobs:

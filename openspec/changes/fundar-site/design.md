@@ -148,7 +148,8 @@ Uma etapa `tools/marca` roda antes do build do Astro (no script `prebuild` e no 
   - `SITE_PREVIA=1` põe `noindex` em todas as páginas e `Disallow: /` no `robots.txt`.
 
   Todos os links internos passam por um utilitário que aplica o `base`. Um teste de links quebrados roda com o prefixo ligado, para pegar links que o ignoram.
-- **Depois do domínio:** as duas variáveis saem do workflow, e o site passa a ser indexado.
+- **Desvio na implementação (2026-12-09):** o autor apontou o DNS e cadastrou `erlimar.com` no Pages antes da aprovação dos textos. Com o domínio cadastrado, `erlimar.github.io/erlimar.com/` redireciona para `erlimar.com`, e o prefixo quebraria todos os links. Por isso, o `SITE_BASE` saiu do workflow, e a prévia passou a ser o próprio `erlimar.com`, ainda com `SITE_PREVIA=1`: `noindex` em todas as páginas e `robots.txt` bloqueando tudo. O suporte a `SITE_BASE` e o teste com prefixo continuam no código.
+- **Depois da aprovação final:** o `SITE_PREVIA` sai do workflow, e o site passa a ser indexado.
 - **JSON-LD:** gerado por componente, com `Person` (nome, URL, `sameAs` com os três canais, cargo e empresa) e `BlogPosting`.
 
 ### D11. Verificação automática
@@ -237,7 +238,7 @@ Um workflow `deploy.yml`:
 
 1. **Antes de apagar o site antigo, verificar o histórico.** Ele já está no git, então nada se perde. Um commit único remove o site antigo, e a base nova entra em seguida.
 2. **Publicação na prévia** do GitHub Pages, com prefixo e `noindex`. O domínio não é tocado.
-3. **Depois da aprovação final,** o autor configura o DNS seguindo `docs/dominio.md`. Em seguida, ativa o domínio nas opções do Pages, espera o certificado e marca "Enforce HTTPS". O workflow troca para `SITE_BASE` vazio e tira o `SITE_PREVIA`.
+3. **Depois da aprovação final,** o workflow tira o `SITE_PREVIA`, e o site passa a ser indexado. (O DNS, o domínio no Pages e o HTTPS foram adiantados pelo autor; ver o desvio registrado na D10.)
 4. **Reversão:** antes do passo 3, basta desativar o Pages. Depois dele, reverter um commit republica a versão anterior. Para tirar o site do ar, remove-se o domínio nas opções do Pages.
 
 ## Questões em aberto

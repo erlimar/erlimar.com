@@ -10,9 +10,9 @@ Se algum valor daqui divergir dessas páginas, vale o que está nelas.
 
 ## Antes de começar
 
-- O workflow [`deploy.yml`](../.github/workflows/deploy.yml) já publica a prévia em `https://erlimar.github.io/erlimar.com/`.
+- O workflow [`deploy.yml`](../.github/workflows/deploy.yml) publica o site. Sem domínio, ele precisa de `SITE_BASE: /erlimar.com`, porque o site fica em `https://erlimar.github.io/erlimar.com/`; com o domínio cadastrado, essa linha sai.
 - Em **Settings → Pages** do repositório, a origem (**Source**) é **GitHub Actions**.
-- Os textos de estreia estão aprovados (spec `site/publicacao`: o domínio só é apontado depois disso).
+- Até os textos de estreia serem aprovados, o site pode estar no domínio, mas sempre com o modo de prévia (`SITE_PREVIA`) ligado (spec `site/publicacao`).
 
 A ordem importa: **verificar o domínio, cadastrá-lo no repositório e só então mexer no DNS.** Um domínio apontado para o GitHub sem estar cadastrado e verificado pode ser usado por outra conta para publicar um site (sequestro de domínio).
 
@@ -42,7 +42,9 @@ A verificação impede que qualquer outro repositório, de qualquer conta, publi
 
 Faça os dois passos juntos. Assim o site nunca fica no domínio com o prefixo da prévia.
 
-1. Em [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml), apague as linhas `SITE_BASE: /erlimar.com` e `SITE_PREVIA: "1"` (e o bloco `env:`, se ficar vazio). Faça o commit e o push na `main`. Daqui em diante, as páginas deixam de ter `noindex`, e o `robots.txt` passa a liberar a indexação e a apontar para o sitemap.
+1. Em [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml), apague a linha `SITE_BASE`, se existir. Faça o commit e o push na `main`.
+   - Se os textos ainda não estão aprovados, mantenha `SITE_PREVIA: "1"`: o site fica no domínio, mas com `noindex` e o `robots.txt` bloqueando tudo. Foi o que aconteceu na estreia (design D10 da mudança `fundar-site`).
+   - Depois da aprovação, apague também `SITE_PREVIA: "1"` (e o bloco `env:`, se ficar vazio). As páginas deixam de ter `noindex`, e o `robots.txt` passa a liberar a indexação e a apontar para o sitemap.
 2. No repositório, **Settings → Pages → Custom domain**: digite `erlimar.com` e clique em **Save**.
 
 Com publicação por GitHub Actions, **não é preciso arquivo `CNAME`** no repositório nem no artefato: o domínio fica só nas opções do Pages.
