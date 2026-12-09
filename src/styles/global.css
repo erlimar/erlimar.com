@@ -106,6 +106,55 @@ time,
   background: var(--cor-superficie);
 }
 
+/* Tabelas: Geist, com cabeçalho destacado, linhas separadas e números
+   alinhados. As linhas usam uma mistura do texto secundário para ficarem
+   visíveis nos dois temas (a cor de borda sozinha some no fundo). */
+.prosa table {
+  --linha-tabela: color-mix(in srgb, var(--cor-texto-secundario) 40%, transparent);
+  width: 100%;
+  margin: 2rem 0;
+  border-collapse: collapse;
+  border: 1px solid var(--linha-tabela);
+  font-family: var(--fonte-titulos);
+  font-size: 0.85em;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.prosa th,
+.prosa td {
+  padding: 0.65em 0.9em;
+  border-bottom: 1px solid var(--linha-tabela);
+  vertical-align: top;
+}
+.prosa th {
+  font-weight: 650;
+  background: var(--cor-superficie);
+  border-bottom: 2px solid var(--cor-texto-secundario);
+}
+.prosa th:not([align]) {
+  text-align: left;
+}
+.prosa :is(th, td)[align="right"] {
+  text-align: right;
+}
+@media (min-width: 30rem) {
+  .prosa td[align="right"] {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 29.99rem) {
+  .prosa th,
+  .prosa td {
+    padding: 0.55em 0.5em;
+  }
+}
+.prosa :is(th, td)[align="center"] {
+  text-align: center;
+}
+.prosa tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--cor-superficie) 60%, transparent);
+}
+
 /* Foco sempre visível */
 :focus-visible {
   outline: 3px solid var(--cor-destaque);

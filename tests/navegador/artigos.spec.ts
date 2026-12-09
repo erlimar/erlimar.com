@@ -55,6 +55,24 @@ test("em tela grande, o texto e a coluna de leitura crescem; no celular, ficam n
   expect(grande.coluna).toBeGreaterThanOrEqual(690);
 });
 
+test("tabelas têm cabeçalho destacado, linhas separadas e números à direita", async ({ page }) => {
+  await page.goto(ARTIGO);
+  const tabela = page.locator(".prosa table");
+  await expect(tabela).toHaveCSS("border-collapse", "collapse");
+  await expect(tabela.locator("th").first()).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(tabela.locator("th").first()).toHaveCSS("border-bottom-width", "2px");
+  await expect(tabela.locator("td").first()).toHaveCSS("border-bottom-width", "1px");
+  await expect(tabela.locator("td").first()).toHaveCSS("text-align", /^(left|start)$/);
+  await expect(tabela.locator("td").nth(1)).toHaveCSS("text-align", "right");
+});
+
+test("em 320px, a tabela cabe na tela sem rolagem horizontal", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(ARTIGO);
+  await expect(page.locator(".prosa table")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test("código tem destaque de sintaxe sem JavaScript e rola só dentro do bloco no celular", async ({ browser }) => {
   const contexto = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 740 } });
   const page = await contexto.newPage();

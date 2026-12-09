@@ -22,7 +22,12 @@ export async function construir(env: Record<string, string> = {}, PASTA = PASTA_
   await rm(PASTA, { recursive: true, force: true });
   await mkdir(PASTA, { recursive: true });
   for (const f of ["astro.config.mjs", "tsconfig.json", "package.json"]) await cp(join(RAIZ, f), join(PASTA, f));
-  await cp(join(RAIZ, "src"), join(PASTA, "src"), { recursive: true });
+  // Os artigos reais ficam de fora: os testes contam com só os artigos de
+  // tests/fixtures (ordem, anterior/seguinte, temas).
+  await cp(join(RAIZ, "src"), join(PASTA, "src"), {
+    recursive: true,
+    filter: (origem) => !origem.startsWith(join(RAIZ, "src/content/artigos")),
+  });
   await cp(join(RAIZ, "public"), join(PASTA, "public"), { recursive: true });
   await cp(join(RAIZ, "tests/fixtures/content"), join(PASTA, "src/content"), { recursive: true });
   await symlink(join(RAIZ, "node_modules"), join(PASTA, "node_modules"));

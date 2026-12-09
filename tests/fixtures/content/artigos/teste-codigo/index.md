@@ -22,3 +22,11 @@ const nome = "erlimar";
 ![Um diagrama de teste](./diagrama.png)
 
 Texto final com `código em linha`.
+
+## Uma tabela
+
+| Etapa | Tempo ativo | Minhas mensagens |
+|---|--:|--:|
+| Planejamento do site | 1 h 02 min | 8 |
+| Primeira | 16 min | 11 |
+| Segunda | 3 h 23 min | 37 |

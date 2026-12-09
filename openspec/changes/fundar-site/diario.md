@@ -220,3 +220,14 @@ Horários já com o relógio da máquina sincronizado.
 - **A nota de SEO de `/links/`:** a IA exigiu nota 95 numa página que, de propósito, não é indexada. Só a primeira execução no GitHub Actions pegou.
 - **O texto aprovado que seria apagado:** o classificador de permissões do Claude Code bloqueou o comando.
 - **O relógio da máquina:** o desvio apareceu na validade do certificado HTTPS.
+
+## Primeiro artigo (09/12/2026)
+
+- **Aprovado pelo autor** com uma ressalva: a tabela aparecia sem bordas nem destaque, o que atrapalhava a leitura dos dados. O site ganhou um estilo de tabela, com cabeçalho destacado, linhas separadas visíveis nos dois temas, listras leves e números alinhados à direita. O teste do estilo usa uma tabela no artigo de exemplo.
+
+### Erros da IA e quem os pegou
+
+- **Tabela sem estilo (pego pelo autor):** o site foi construído sem nenhum estilo de tabela, e nenhum teste conferia isso.
+- **Rolagem horizontal em 320px (pego pela IA, por medição):** ao impedir a quebra dos números, a tabela passou a estourar a tela de 320px, contra a spec. A IA corrigiu com espaçamento menor em telas estreitas e acrescentou um teste.
+- **Site de teste com artigos reais (pego por teste):** o site de teste copiava os artigos reais junto com os de exemplo. Os testes de ordem falharam quando o primeiro artigo real apareceu, e os artigos reais saíram do site de teste.
+- **`pgrep` derrubou o terminal (terceira vez):** de novo, o padrão usado para parar o servidor casou com o próprio comando. A partir daqui, o servidor é iniciado e encerrado pelo próprio script de captura.
