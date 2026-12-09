@@ -34,3 +34,4 @@ __pycache__/
 
 # Os arquivos gerados da marca são versionados (ver brand/README.md)
 !brand/dist/
+*.swp

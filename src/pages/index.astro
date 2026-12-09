@@ -1,8 +1,53 @@
 ---
+import { getEntry, render } from "astro:content";
 import Base from "../layouts/Base.astro";
+import ItemArtigo from "../components/artigos/ItemArtigo.astro";
+import { artigosPublicados } from "../lib/conteudo";
 import { SITE } from "../config/site";
+import { caminho } from "../lib/url";
+
+const inicio = (await getEntry("paginas", "inicio"))!;
+const { Content } = await render(inicio);
+const recentes = (await artigosPublicados()).slice(0, 5);
 ---
-<Base titulo={`${SITE.nome} · ${SITE.rotulo}`} descricao="TODO: descrição da página inicial">
-  <h1>{SITE.nome}</h1>
-  <p>TODO: apresentação</p>
+<Base titulo={`${SITE.nome} · ${SITE.rotulo}`} descricao={inicio.data.descricao}>
+  <section class="apresentacao">
+    <h1>{SITE.nome}</h1>
+    <p class="apresentacao__rotulo">{SITE.rotulo}</p>
+    <div class="prosa apresentacao__texto"><Content /></div>
+  </section>
+
+  {recentes.length > 0 && (
+    <section class="recentes" aria-labelledby="recentes-titulo">
+      <h2 id="recentes-titulo">Artigos recentes</h2>
+      {recentes.map((a) => <ItemArtigo artigo={a} nivel={3} />)}
+      <p class="recentes__todos"><a href={caminho("/artigos/")}>Todos os artigos</a></p>
+    </section>
+  )}
 </Base>
+
+<style>
+  .apresentacao {
+    margin: 1.5rem 0 3rem;
+  }
+  .apresentacao h1 {
+    margin: 0;
+  }
+  .apresentacao__rotulo {
+    margin: 0.25rem 0 1.25rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    color: var(--cor-destaque);
+  }
+  .apresentacao__texto {
+    font-size: 1.3125rem;
+  }
+  .recentes h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0;
+  }
+  .recentes__todos {
+    margin-top: 1.25rem;
+  }
+</style>

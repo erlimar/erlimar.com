@@ -1,0 +1,20 @@
+---
+import { getEntry } from "astro:content";
+import Pagina from "../../layouts/Pagina.astro";
+import { dataIso, dataPorExtenso } from "../../lib/formato";
+
+const agora = (await getEntry("paginas", "agora"))!;
+const atualizado = agora.data.atualizado;
+if (!atualizado) throw new Error("src/content/paginas/agora.md precisa do campo `atualizado`.");
+---
+<Pagina id="agora">
+  <p slot="depois-do-titulo" class="atualizado mono">Atualizado em <time datetime={dataIso(atualizado)}>{dataPorExtenso(atualizado)}</time></p>
+</Pagina>
+
+<style>
+  .atualizado {
+    margin-top: -0.5rem;
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+  }
+</style>

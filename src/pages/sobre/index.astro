@@ -1,0 +1,16 @@
+---
+import Pagina from "../../layouts/Pagina.astro";
+import Canais from "../../components/Canais.astro";
+---
+<Pagina id="sobre">
+  <section class="contato" aria-labelledby="contato-titulo">
+    <h2 id="contato-titulo">Onde me encontrar</h2>
+    <Canais />
+  </section>
+</Pagina>
+
+<style>
+  .contato {
+    margin-top: 3rem;
+  }
+</style>

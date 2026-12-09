@@ -2,6 +2,11 @@
 import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import { remarkValidar } from "./src/lib/remark-validar.ts";
+import { remarkGuia } from "./src/lib/remark-guia.ts";
+import { fileURLToPath } from "node:url";
+
+const base = process.env.SITE_BASE ?? "";
+const pastaGuia = fileURLToPath(new URL("./brand/guia/", import.meta.url));
 
 export default defineConfig({
   site: "https://erlimar.com",
@@ -11,7 +16,7 @@ export default defineConfig({
     format: "directory",
   },
   markdown: {
-    processor: unified({ remarkPlugins: [remarkValidar] }),
+    processor: unified({ remarkPlugins: [remarkValidar, [remarkGuia, { base, pastaGuia }]] }),
     shikiConfig: { theme: "css-variables" },
   },
 });

@@ -1,0 +1,55 @@
+---
+/** O guia da marca, lido de brand/guia/ (spec site/paginas, "Página da marca"). */
+import { getEntry, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { SITE } from "../../config/site";
+
+const ORDEM = ["conceito", "aplicacao", "downloads", "licenca"] as const;
+const secoes = await Promise.all(
+  ORDEM.map(async (id) => {
+    const entrada = await getEntry("guia", id);
+    if (!entrada) throw new Error(`Falta brand/guia/${id}.md`);
+    return { id, ...(await render(entrada)) };
+  }),
+);
+---
+<Base titulo={`A marca · ${SITE.nome}`} descricao="O guia da marca Erlimar: conceito, aplicação, downloads e licença de uso.">
+  <div class="guia">
+    {secoes.map(({ id, Content }) => (
+      <section id={id} class="prosa guia__secao">
+        <Content />
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .guia__secao {
+    max-width: 48rem;
+    font-size: 1.0625rem;
+  }
+  .guia__secao + .guia__secao {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--cor-borda);
+  }
+  .guia :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-family: var(--fonte-titulos);
+    font-size: 0.9375rem;
+  }
+  .guia :global(th),
+  .guia :global(td) {
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--cor-borda);
+    text-align: left;
+    vertical-align: top;
+  }
+  .guia :global(img) {
+    display: block;
+    margin: 1rem 0;
+    border: 1px solid var(--cor-borda);
+  }
+</style>

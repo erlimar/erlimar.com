@@ -1,0 +1,140 @@
+---
+/** Página de "link na bio" (spec site/paginas, design D8). */
+import { getEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Logo from "../../components/Logo.astro";
+import BotaoTema from "../../components/BotaoTema.astro";
+import Iniciais from "../../components/Iniciais.astro";
+import { artigosPublicados } from "../../lib/conteudo";
+import { maisRecente, type ItemDestaque } from "../../lib/destaque";
+import { CANAIS, SITE } from "../../config/site";
+import { caminho } from "../../lib/url";
+import avatarClaro from "../../../brand/dist/social/avatar.png";
+import avatarEscuro from "../../../brand/dist/social/avatar-escuro.png";
+
+const pagina = (await getEntry("paginas", "links"))!;
+const itens: ItemDestaque[] = (await artigosPublicados()).map((a) => ({
+  tipo: "artigo",
+  titulo: a.data.titulo,
+  url: caminho(`/artigos/${a.id}/`),
+  data: a.data.publicado,
+}));
+const destaque = maisRecente(itens);
+---
+<Base titulo={`${pagina.data.titulo} · ${SITE.nome}`} descricao={pagina.data.descricao} cabecalho={false} rodape={false} indexar={false}>
+  <div class="links">
+    <Image src={avatarClaro} alt="" width={96} height={96} class="links__avatar avatar-claro" loading="eager" />
+    <Image src={avatarEscuro} alt="" width={96} height={96} class="links__avatar avatar-escuro" loading="eager" />
+    <h1 class="links__nome">{SITE.nome}</h1>
+    <p class="links__rotulo">{SITE.rotulo}</p>
+
+    <ul class="links__lista">
+      {destaque && (
+        <li>
+          <a class="links__botao links__botao--destaque" href={destaque.url}>
+            <span class="links__tipo">{destaque.tipo === "artigo" ? "Artigo mais recente" : "Vídeo mais recente"}</span>
+            <span>{destaque.titulo}</span>
+          </a>
+        </li>
+      )}
+      <li><a class="links__botao" href={caminho("/")}>erlimar.com</a></li>
+      {CANAIS.map((c) => (
+        <li><a class="links__botao" href={c.url} rel="me">{c.nome}<span class="so-leitor"> (site externo)</span></a></li>
+      ))}
+    </ul>
+
+    <footer class="links__rodape">
+      <Logo versao="reduzido" class="links__simbolo" />
+      <Iniciais />
+      <BotaoTema />
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 1.5rem 0 1rem;
+    text-align: center;
+  }
+  .links :global(.links__avatar) {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+  }
+  :global(:root[data-tema="escuro"]) .links :global(.avatar-claro),
+  :global(:root:not([data-tema="escuro"])) .links :global(.avatar-escuro) {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-tema])) .links :global(.avatar-claro) {
+      display: none;
+    }
+    :global(:root:not([data-tema])) .links :global(.avatar-escuro) {
+      display: block;
+    }
+  }
+  .links__nome {
+    margin: 0.75rem 0 0;
+    font-size: 1.5rem;
+  }
+  .links__rotulo {
+    margin: 0.25rem 0 1.25rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.875rem;
+    color: var(--cor-destaque);
+  }
+  .links__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links__botao {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .links__botao:hover {
+    border-color: var(--cor-destaque);
+  }
+  .links__botao--destaque {
+    border-color: var(--cor-destaque);
+  }
+  .links__tipo {
+    font-family: var(--fonte-codigo);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--cor-destaque);
+  }
+  .links__rodape {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    margin-top: 1.5rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+  }
+  .links__rodape :global(.links__simbolo) {
+    width: auto;
+    height: 32px;
+  }
+</style>

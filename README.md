@@ -32,6 +32,25 @@ npm run build    # gera o site em dist/
 npm run preview  # serve o dist/ gerado
 ```
 
+## Como publicar
+
+Um artigo é uma pasta em `src/content/artigos/` com um `index.md` e as imagens dele:
+
+```markdown
+---
+titulo: Deploy sem medo
+resumo: O que mudou quando passamos a publicar várias vezes por dia.
+publicado: 2027-01-15
+tema: infra-e-operacao
+---
+
+Texto do artigo.
+```
+
+Um projeto é uma pasta em `src/content/projetos/` com a ficha e o depoimento em três seções: "Do que se tratou", "Os desafios" e "O que aprendi". Com `rascunho: true`, o artigo só aparece em `npm run dev`.
+
+Rode `npm run build` para validar as fichas e faça o push na `main`: o GitHub Actions gera o site e o publica. Todos os campos, com exemplos, estão em [`docs/conteudo.md`](docs/conteudo.md).
+
 ## Como o site usa a marca
 
 O site não guarda cópias dos valores da marca. A cada `npm run dev` ou `npm run build`, o script [`tools/marca.ts`](tools/marca.ts) lê `brand/` e gera, em pastas ignoradas pelo git:

@@ -1,6 +1,7 @@
 ---
 import { CANAIS, SITE } from "../config/site";
 import { caminho } from "../lib/url";
+import Iniciais from "./Iniciais.astro";
 ---
 <footer class="rodape">
   <div class="rodape__interno">
@@ -14,9 +15,7 @@ import { caminho } from "../lib/url";
       <li><a href={caminho("/licencas/")}>Licenças</a></li>
     </ul>
     <p class="rodape__assinatura">
-      <a class="iniciais" href={caminho("/sobre/")} aria-label={SITE.nome}>
-        <span aria-hidden="true"><span class="inicial">E</span>rlimar <span class="inicial">S</span>ilva <span class="inicial">C</span>ampos</span>
-      </a>{" "}
+      <Iniciais />{" "}
       <span class="rodape__rotulo">· {SITE.rotulo.toLowerCase()}</span>
     </p>
   </div>
@@ -59,15 +58,5 @@ import { caminho } from "../lib/url";
     margin: 0 0 0 auto;
     font-family: var(--fonte-codigo);
     font-size: 0.875rem;
-  }
-  .iniciais {
-    text-decoration: none;
-  }
-  .inicial {
-    transition: color 200ms ease-out;
-  }
-  .iniciais:hover .inicial,
-  .iniciais:focus-visible .inicial {
-    color: var(--cor-destaque);
   }
 </style>

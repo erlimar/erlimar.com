@@ -64,3 +64,45 @@ A medição é feita por um script descartável, que não é versionado porque l
 - **Canto do olho no símbolo reduzido (pego pelo autor):** o autor viu um canto faltando no losango do olho. A causa era um furo desenhado com orientação invertida, que não abria onde as peças se sobrepunham. A comparação automática de pixels da IA, com tolerância de 0,05%, **não detectou** o defeito. A correção foi subtrair o furo geometricamente.
 - **`.gitignore` excluía o `brand/dist/` (pego pela própria IA, tarde):** a regra `dist/` do site antigo teria deixado o logo, os ícones e todos os arquivos gerados fora do repositório, contra o design da marca. A IA percebeu o problema só na hora do commit, depois de dar a marca como pronta.
 - **Pontuação trocada (pego pela própria IA, ao revisar o guia gerado):** ao formatar números no padrão brasileiro, a IA trocou também os pontos finais das frases do guia por vírgulas. Corrigido com uma função específica para números.
+
+## Implementação: grupos 1 a 4 (09/12/2026)
+
+### Números
+
+| Etapa | Sessões | Relógio | Ativo (piso) | Interações do autor |
+|---|---|---|---|---|
+| Base, marca no build, layout e conteúdo (tarefas 1.1 a 4.9) | 1 (continuação) | 00:20 → 00:50 (30 min) | 29 min | 1 |
+
+A única interação foi o pedido para aplicar a mudança. Nesta etapa a IA trabalhou sozinha, seguindo as tarefas. Os textos do site continuam provisórios (`TODO`) e dependem do autor no grupo 8.
+
+**Commits**
+- 00:21: "Remove o site antigo";
+- 00:25 a 00:28: base em Astro, licenças, documentação inicial e leitura da marca no build;
+- 00:34: layout, tema, menu e detalhes do esc;
+- 00:43: coleções, artigos, temas, RSS e projetos;
+- o commit das páginas, de `/links/`, de `/marca/` e de `docs/conteudo.md` fecha esta etapa.
+
+**Volume**
+- 27 tarefas concluídas de 50;
+- 18 testes de unidade e 77 testes de navegador, todos passando;
+- os testes de navegador rodam sobre um site de teste com conteúdo de exemplo, servido do mesmo jeito que o GitHub Pages serve (pasta com `index.html`, redirecionamento para a barra final e `404.html`).
+
+### O que foi feito
+
+- **Base:** Astro estático com TypeScript estrito, `LICENSE` (MIT só para o código), `LICENSE-CONTENT` (CC BY-NC-ND 4.0), README e CONTRIBUTING.
+- **Marca no build:** `tools/marca.ts` gera os tokens CSS, recorta as fontes e copia ícones e downloads de `brand/` a cada build, sem duplicar nada no repositório.
+- **Layout:** temas claro e escuro sem piscar, menu de celular, link para pular ao conteúdo, foco visível e movimento reduzido.
+- **Detalhes do esc:** a nota que aparece com a tecla Esc, a 404 que volta ao início com Esc, as iniciais E, S e C que acendem e a assinatura no console.
+- **Conteúdo:** fichas validadas de artigo, projeto e página; artigos, temas e RSS que só existem quando há artigo publicado; rascunhos fora de qualquer saída de produção; cards e depoimentos de projetos; páginas Sobre, Hibex, Agora, Licenças, `/links/` e `/marca/` (lida direto do guia em `brand/guia/`).
+- **Documentação:** `docs/conteudo.md` com todos os campos e exemplos, conferido criando um artigo e um projeto só com o que o documento diz.
+
+### Erros da IA e quem os pegou
+
+Todos foram pegos pela própria IA, por testes ou pelo build.
+
+- **Commit com 20 erros de tipo:** o commit "Lê a marca no build do site" foi feito sem rodar a checagem de tipos. A IA rodou a checagem logo depois e corrigiu no commit seguinte. Desde então, a checagem roda antes de cada commit.
+- **Projeto relacionado inexistente não parava o build:** a IA supôs que uma referência inválida entre artigo e projeto falharia o build do Astro, mas ela só gerava um aviso no log. O teste mostrou o problema, e a validação passou a ser feita pelo próprio site.
+- **Plugin de Markdown ignorado:** o Astro 7 usa outro processador de Markdown por padrão, e o plugin que exige texto alternativo nas imagens não rodava. O teste de build pegou, e o plugin foi ligado pelo processador `unified`.
+- **Linhas de texto longas demais:** a largura de leitura inicial dava linhas de 86 caracteres, acima dos cerca de 75 da spec. O teste de navegador pegou, e a largura foi reduzida.
+- **Espaços faltando:** "licençaCC BY" no rodapé do artigo e o "·" colado no nome no rodapé do site. Os dois foram vistos nas capturas de tela e corrigidos.
+- **Comando que derrubou o próprio terminal:** um `pkill` para parar o servidor de teste casou com o próprio shell. A IA passou a parar servidores pelo comando próprio do Astro ou pelo número do processo.

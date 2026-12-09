@@ -18,8 +18,9 @@ interface Props {
   cabecalho?: boolean;
   rodape?: boolean;
   pagina?: string;
+  indexar?: boolean;
 }
-const { titulo, descricao, cabecalho = true, rodape = true, pagina } = Astro.props;
+const { titulo, descricao, cabecalho = true, rodape = true, pagina, indexar = true } = Astro.props;
 const artigos = await artigosPublicados();
 const itens = itensNavegacao({ artigos: artigos.length > 0, videos: false });
 ---
@@ -28,6 +29,7 @@ const itens = itensNavegacao({ artigos: artigos.length > 0, videos: false });
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <script is:inline>
       (function () {
         var t;
@@ -39,6 +41,7 @@ const itens = itensNavegacao({ artigos: artigos.length > 0, videos: false });
     </script>
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
+    {!indexar && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content={tokens.cores.claro.fundo} media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content={tokens.cores.escuro.fundo} media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={caminho("/favicon.ico")} sizes="32x32" />

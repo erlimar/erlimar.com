@@ -2,18 +2,22 @@
 /**
  * Logo da marca embutido como SVG, com as cores trocadas pelas variáveis do
  * tema (design D8). O desenho vem de brand/dist/logo; nada é redesenhado.
+ * Respeite os mínimos de brand/dist/logo/limites.json: completa >= 120px de
+ * largura, símbolo >= 48px de altura; abaixo disso, use "reduzido".
  */
 import completa from "../../brand/dist/logo/erlimar-completa-principal.svg?raw";
 import simbolo from "../../brand/dist/logo/erlimar-simbolo-principal.svg?raw";
+import reduzido from "../../brand/dist/logo/erlimar-reduzido-principal.svg?raw";
 import tokens from "../../brand/tokens/tokens.json";
 
 interface Props {
-  versao?: "completa" | "simbolo";
+  versao?: "completa" | "simbolo" | "reduzido";
   class?: string;
 }
 const { versao = "completa", class: classe } = Astro.props;
 const claro = tokens.cores.claro;
-const svg = (versao === "completa" ? completa : simbolo)
+const fonte = { completa, simbolo, reduzido }[versao];
+const svg = fonte
   .replace(/<title>[\s\S]*?<\/title>/, "")
   .replaceAll(`fill="${claro.texto}"`, 'fill="var(--cor-texto)"')
   .replaceAll(`fill="${claro.destaque}"`, 'fill="var(--cor-destaque)"')

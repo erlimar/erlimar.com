@@ -1,0 +1,28 @@
+---
+/** O nome com as iniciais E, S e C que acendem (spec site/detalhes-esc). */
+import { SITE } from "../config/site";
+import { caminho } from "../lib/url";
+---
+<a class="iniciais" href={caminho("/sobre/")} aria-label={SITE.nome}>
+  <span aria-hidden="true"><span class="inicial">E</span>rlimar <span class="inicial">S</span>ilva <span class="inicial">C</span>ampos</span>
+</a>
+
+<style>
+  .iniciais {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .iniciais:hover {
+    color: var(--cor-texto);
+  }
+  .inicial {
+    transition: color 200ms ease-out;
+  }
+  .iniciais:hover .inicial,
+  .iniciais:focus-visible .inicial {
+    color: var(--cor-destaque);
+  }
+</style>
