@@ -3,7 +3,7 @@
 /* Medidas gerais */
 :root {
   --largura-pagina: 72rem;
-  --largura-leitura: 42rem;
+  --largura-leitura: 37rem;
   --margem: clamp(1rem, 4vw, 2rem);
 }
 
@@ -177,4 +177,19 @@ time,
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Cores de código: o tema css-variables do Shiki ligado aos tokens (design D5) */
+:root {
+  --astro-code-foreground: var(--cor-texto);
+  --astro-code-background: var(--cor-superficie);
+  --astro-code-token-keyword: var(--cor-codigo-palavra-chave);
+  --astro-code-token-function: var(--cor-codigo-tipo);
+  --astro-code-token-constant: var(--cor-codigo-tipo);
+  --astro-code-token-parameter: var(--cor-texto);
+  --astro-code-token-string: var(--cor-codigo-string);
+  --astro-code-token-string-expression: var(--cor-codigo-string);
+  --astro-code-token-comment: var(--cor-texto-secundario);
+  --astro-code-token-punctuation: var(--cor-texto-secundario);
+  --astro-code-token-link: var(--cor-destaque);
 }

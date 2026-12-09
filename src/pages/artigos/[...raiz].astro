@@ -1,0 +1,21 @@
+---
+/** Lista de artigos. Só existe quando há artigo publicado (spec site/artigos). */
+import Base from "../../layouts/Base.astro";
+import ItemArtigo from "../../components/artigos/ItemArtigo.astro";
+import { artigosPublicados, type Artigo } from "../../lib/conteudo";
+import { SITE } from "../../config/site";
+
+export async function getStaticPaths() {
+  const artigos = await artigosPublicados();
+  return artigos.length ? [{ params: { raiz: undefined }, props: { artigos } }] : [];
+}
+
+interface Props {
+  artigos: Artigo[];
+}
+const { artigos } = Astro.props;
+---
+<Base titulo={`Artigos · ${SITE.nome}`} descricao="Todos os artigos de Erlimar Silva Campos sobre software, do código à produção.">
+  <h1>Artigos</h1>
+  {artigos.map((a) => <ItemArtigo artigo={a} />)}
+</Base>

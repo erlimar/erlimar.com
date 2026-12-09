@@ -12,7 +12,8 @@ export default defineConfig({
     ...devices["Desktop Chrome"],
   },
   webServer: {
-    command: `npx astro preview --port ${PORTA} --ignore-lock`,
+    command: `node tests/apoio/site-de-teste.ts ${PORTA}`,
+    timeout: 180_000,
     url: `http://localhost:${PORTA}/`,
     reuseExistingServer: !process.env["CI"],
   },

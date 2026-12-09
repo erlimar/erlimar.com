@@ -1,0 +1,83 @@
+---
+/** Card de projeto: inteiro clicável, um único link com o título (spec site/projetos). */
+import { Picture } from "astro:assets";
+import { paginaDoProjeto, type Projeto } from "../../lib/conteudo";
+import { caminho } from "../../lib/url";
+import { nomeSituacao, periodo } from "../../lib/formato";
+
+interface Props {
+  projeto: Projeto;
+}
+const { projeto } = Astro.props;
+const d = projeto.data;
+const imagem = d.card ?? d.banner;
+---
+<article class="card">
+  {imagem && <Picture src={imagem} alt="" class="card__imagem" widths={[400, 640]} sizes="(min-width: 40rem) 22rem, 100vw" formats={["avif", "webp"]} />}
+  <div class="card__texto">
+    <h2 class="card__titulo"><a href={caminho(paginaDoProjeto(projeto))}>{d.titulo}</a></h2>
+    <p class="card__meta"><span>{periodo(d.periodo.inicio, d.periodo.fim)}</span> <span class="card__situacao">{nomeSituacao(d.situacao)}</span></p>
+    <p class="card__resumo">{d.resumo}</p>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+  }
+  .card:hover {
+    border-color: var(--cor-destaque);
+  }
+  .card:focus-within {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
+  }
+  .card :global(.card__imagem) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+  .card__texto {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  .card__titulo {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+  }
+  .card__titulo a {
+    color: var(--cor-texto);
+    text-decoration: none;
+  }
+  .card__titulo a:focus-visible {
+    outline: none;
+  }
+  /* O link do título cobre o card inteiro. */
+  .card__titulo a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin: 0 0 0.5rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+  }
+  .card__situacao {
+    color: var(--cor-destaque);
+  }
+  .card__resumo {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: 1.0625rem;
+  }
+</style>

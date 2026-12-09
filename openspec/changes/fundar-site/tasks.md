@@ -28,11 +28,11 @@ As aprovações do autor aparecem como tarefas próprias (design D15). Ao fim de
 
 ## 4. Conteúdo e páginas
 
-- [ ] 4.1 Criar as coleções `artigos`, `projetos`, `paginas` e `guia` com os esquemas do design D5, e testes que provam que o build falha com ficha incompleta, tema inválido, situação inválida e projeto relacionado inexistente
-- [ ] 4.2 Implementar o plugin remark que falha com imagem sem `alt` e com depoimento de projeto sem uma das três seções, e testes para os dois casos
-- [ ] 4.3 Implementar o filtro de publicados e as páginas de artigo, lista de artigos e temas (spec `site/artigos`): datas, tempo de leitura, código com Shiki nas cores dos tokens, licença no rodapé, navegação entre artigos e sem páginas vazias. Verificar com um artigo e um rascunho de teste que o rascunho não aparece em nenhuma saída de produção, e removê-los depois
-- [ ] 4.4 Implementar o RSS (anunciado no `<head>` só quando houver artigo) e verificar que o feed gerado é válido
-- [ ] 4.5 Implementar `/projetos/` e `/projetos/<slug>/` (spec `site/projetos`): cards inteiramente clicáveis, ordem, botões só quando existem, artigos relacionados e projeto com página própria sem rota em `/projetos/`. Verificar com testes que cobrem cada cenário da spec
+- [x] 4.1 Criar as coleções `artigos`, `projetos`, `paginas` e `guia` com os esquemas do design D5, e testes que provam que o build falha com ficha incompleta, tema inválido, situação inválida e projeto relacionado inexistente
+- [x] 4.2 Implementar o plugin remark que falha com imagem sem `alt` e com depoimento de projeto sem uma das três seções, e testes para os dois casos
+- [x] 4.3 Implementar o filtro de publicados e as páginas de artigo, lista de artigos e temas (spec `site/artigos`): datas, tempo de leitura, código com Shiki nas cores dos tokens, licença no rodapé, navegação entre artigos e sem páginas vazias. Verificar com um artigo e um rascunho de teste que o rascunho não aparece em nenhuma saída de produção, e removê-los depois
+- [x] 4.4 Implementar o RSS (anunciado no `<head>` só quando houver artigo) e verificar que o feed gerado é válido
+- [x] 4.5 Implementar `/projetos/` e `/projetos/<slug>/` (spec `site/projetos`): cards inteiramente clicáveis, ordem, botões só quando existem, artigos relacionados e projeto com página própria sem rota em `/projetos/`. Verificar com testes que cobrem cada cenário da spec
 - [ ] 4.6 Implementar as páginas `/`, `/sobre/`, `/hibex/` (com a ficha do projeto Hibex), `/agora/` (com data de atualização), `/licencas/` e a de não encontrado, lendo os textos de `src/content/paginas/` com conteúdo provisório marcado com `TODO`. Verificar que todas as rotas do mapa existem e que `/en/` dá 404
 - [ ] 4.7 Implementar `/links/` com o layout próprio, o destaque do conteúdo mais recente e `noindex` (design D8). Verificar no celular que todos os botões aparecem sem rolar
 - [ ] 4.8 Implementar `/marca/` a partir da coleção `guia`, na ordem conceito, aplicação, downloads e licença, com os links reescritos. Verificar que todos os links e imagens da página respondem

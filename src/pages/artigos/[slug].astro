@@ -1,0 +1,124 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import ItemArtigo from "../../components/artigos/ItemArtigo.astro";
+import { artigosPublicados, type Artigo } from "../../lib/conteudo";
+import { SITE, tema } from "../../config/site";
+import { caminho } from "../../lib/url";
+import { dataIso, dataPorExtenso, minutosDeLeitura } from "../../lib/formato";
+
+export async function getStaticPaths() {
+  const artigos = await artigosPublicados();
+  return artigos.map((artigo, i) => ({
+    params: { slug: artigo.id },
+    props: { artigo, seguinte: artigos[i - 1], anterior: artigos[i + 1], todos: artigos },
+  }));
+}
+
+interface Props {
+  artigo: Artigo;
+  anterior?: Artigo;
+  seguinte?: Artigo;
+  todos: Artigo[];
+}
+const { artigo, anterior, seguinte, todos } = Astro.props;
+const { Content } = await render(artigo);
+const d = artigo.data;
+const t = tema(d.tema);
+const minutos = minutosDeLeitura(artigo.body ?? "");
+const relacionados = todos.filter((a) => a.id !== artigo.id && a.data.tema === d.tema && a !== anterior && a !== seguinte).slice(0, 3);
+---
+<Base titulo={`${d.titulo} · ${SITE.nome}`} descricao={d.resumo}>
+  <article class="artigo">
+    <header class="artigo__cabecalho">
+      <p class="artigo__tema"><a href={caminho(`/temas/${t.slug}/`)}>{t.nome}</a></p>
+      <h1>{d.titulo}</h1>
+      <p class="artigo__meta">
+        <span>Publicado em <time datetime={dataIso(d.publicado)}>{dataPorExtenso(d.publicado)}</time></span>
+        {d.atualizado && (
+          <span>Atualizado em <time datetime={dataIso(d.atualizado)}>{dataPorExtenso(d.atualizado)}</time></span>
+        )}
+        <span>{minutos} min de leitura</span>
+      </p>
+    </header>
+    <div class="prosa">
+      <Content />
+    </div>
+    <footer class="artigo__licenca">
+      <p>
+        © {d.publicado.getUTCFullYear()} {SITE.nome}. Este texto está sob a licença
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br" rel="license">CC BY-NC-ND 4.0<span class="so-leitor"> (site externo)</span></a>:
+        você pode compartilhá-lo citando o autor, sem uso comercial e sem modificações.
+      </p>
+    </footer>
+  </article>
+
+  {(anterior || seguinte) && (
+    <nav class="continuar" aria-label="Outros artigos">
+      {anterior && <p class="continuar__item"><span class="continuar__rotulo">Anterior</span> <a href={caminho(`/artigos/${anterior.id}/`)}>{anterior.data.titulo}</a></p>}
+      {seguinte && <p class="continuar__item"><span class="continuar__rotulo">Seguinte</span> <a href={caminho(`/artigos/${seguinte.id}/`)}>{seguinte.data.titulo}</a></p>}
+    </nav>
+  )}
+
+  {relacionados.length > 0 && (
+    <section class="relacionados" aria-labelledby="relacionados-titulo">
+      <h2 id="relacionados-titulo">Mais sobre {t.nome}</h2>
+      {relacionados.map((a) => <ItemArtigo artigo={a} nivel={3} mostrarTema={false} />)}
+    </section>
+  )}
+</Base>
+
+<style>
+  .artigo__cabecalho {
+    max-width: var(--largura-leitura);
+    margin-bottom: 2rem;
+  }
+  .artigo__cabecalho h1 {
+    margin: 0.25rem 0 0.75rem;
+  }
+  .artigo__tema {
+    margin: 0;
+    font-family: var(--fonte-codigo);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .artigo__tema a {
+    text-decoration: none;
+  }
+  .artigo__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    font-family: var(--fonte-codigo);
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+  }
+  .artigo__licenca {
+    max-width: var(--largura-leitura);
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cor-borda);
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+  }
+  .continuar,
+  .relacionados {
+    max-width: var(--largura-leitura);
+    margin-top: 2.5rem;
+  }
+  .continuar__item {
+    margin: 0.5rem 0;
+  }
+  .continuar__rotulo {
+    display: inline-block;
+    min-width: 5.5rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+  }
+  .relacionados h2 {
+    font-size: 1.25rem;
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import FichaProjeto from "../../components/projetos/FichaProjeto.astro";
+import ItemArtigo from "../../components/artigos/ItemArtigo.astro";
+import { artigosDoProjeto, projetosOrdenados, type Projeto } from "../../lib/conteudo";
+import { SITE } from "../../config/site";
+
+export async function getStaticPaths() {
+  const projetos = await projetosOrdenados();
+  return projetos.filter((p) => !p.data.pagina).map((projeto) => ({ params: { slug: projeto.id }, props: { projeto } }));
+}
+
+interface Props {
+  projeto: Projeto;
+}
+const { projeto } = Astro.props;
+const { Content } = await render(projeto);
+const artigos = await artigosDoProjeto(projeto);
+---
+<Base titulo={`${projeto.data.titulo} · ${SITE.nome}`} descricao={projeto.data.resumo}>
+  <FichaProjeto projeto={projeto} />
+  <div class="prosa">
+    <Content />
+  </div>
+  {artigos.length > 0 && (
+    <section class="relacionados" aria-labelledby="artigos-do-projeto">
+      <h2 id="artigos-do-projeto">Artigos sobre este projeto</h2>
+      {artigos.map((a) => <ItemArtigo artigo={a} nivel={3} />)}
+    </section>
+  )}
+</Base>
+
+<style>
+  .relacionados {
+    max-width: var(--largura-leitura);
+    margin-top: 3rem;
+  }
+</style>

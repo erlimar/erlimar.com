@@ -7,6 +7,7 @@ import "../styles/global.css";
 import Cabecalho from "../components/Cabecalho.astro";
 import Rodape from "../components/Rodape.astro";
 import { itensNavegacao } from "../lib/navegacao";
+import { artigosPublicados } from "../lib/conteudo";
 import { caminho } from "../lib/url";
 import { SITE } from "../config/site";
 import tokens from "../../brand/tokens/tokens.json";
@@ -19,7 +20,8 @@ interface Props {
   pagina?: string;
 }
 const { titulo, descricao, cabecalho = true, rodape = true, pagina } = Astro.props;
-const itens = itensNavegacao({ artigos: false, videos: false });
+const artigos = await artigosPublicados();
+const itens = itensNavegacao({ artigos: artigos.length > 0, videos: false });
 ---
 <!doctype html>
 <html lang={SITE.idioma}>
@@ -43,6 +45,7 @@ const itens = itensNavegacao({ artigos: false, videos: false });
     <link rel="icon" href={caminho("/favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={caminho("/apple-touch-icon.png")} />
     <link rel="manifest" href={caminho("/site.webmanifest")} />
+    {artigos.length > 0 && <link rel="alternate" type="application/rss+xml" title={`Artigos de ${SITE.nome}`} href={caminho("/rss.xml")} />}
     <slot name="head" />
   </head>
   <body data-pagina={pagina}>

@@ -1,0 +1,30 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import CardProjeto from "../../components/projetos/CardProjeto.astro";
+import { projetosOrdenados } from "../../lib/conteudo";
+import { SITE } from "../../config/site";
+
+const pagina = (await getEntry("paginas", "projetos"))!;
+const { Content } = await render(pagina);
+const projetos = await projetosOrdenados();
+---
+<Base titulo={`${pagina.data.titulo} · ${SITE.nome}`} descricao={pagina.data.descricao}>
+  <h1>{pagina.data.titulo}</h1>
+  <div class="prosa introducao"><Content /></div>
+  <div class="grade">
+    {projetos.map((p) => <CardProjeto projeto={p} />)}
+  </div>
+</Base>
+
+<style>
+  .introducao {
+    margin-bottom: 2rem;
+    color: var(--cor-texto-secundario);
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+  }
+</style>

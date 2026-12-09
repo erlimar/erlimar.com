@@ -18,6 +18,7 @@ public/site.webmanifest
 
 # Resultados de testes
 test-results/
+tests/.site-teste/
 playwright-report/
 .lighthouseci/
 

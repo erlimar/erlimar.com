@@ -1,0 +1,45 @@
+---
+/** Página de cada tema com artigos publicados (spec site/artigos). */
+import Base from "../../layouts/Base.astro";
+import ItemArtigo from "../../components/artigos/ItemArtigo.astro";
+import { artigosPublicados, type Artigo } from "../../lib/conteudo";
+import { SITE, TEMAS, type Tema } from "../../config/site";
+
+export async function getStaticPaths() {
+  const artigos = await artigosPublicados();
+  return TEMAS.map((t) => ({ t, artigos: artigos.filter((a) => a.data.tema === t.slug) }))
+    .filter(({ artigos }) => artigos.length > 0)
+    .map(({ t, artigos }) => ({ params: { tema: t.slug }, props: { t, artigos } }));
+}
+
+interface Props {
+  t: Tema;
+  artigos: Artigo[];
+}
+const { t, artigos } = Astro.props;
+---
+<Base titulo={`${t.nome} · ${SITE.nome}`} descricao={t.descricao}>
+  <p class="mono rotulo-secao">Tema</p>
+  <h1>{t.nome}</h1>
+  <p class="descricao-tema">{t.descricao}</p>
+  {artigos.map((a) => <ItemArtigo artigo={a} mostrarTema={false} />)}
+</Base>
+
+<style>
+  .rotulo-secao {
+    margin: 0;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cor-destaque);
+  }
+  h1 {
+    margin-top: 0.25rem;
+  }
+  .descricao-tema {
+    max-width: var(--largura-leitura);
+    font-family: var(--fonte-texto);
+    font-size: 1.1875rem;
+    color: var(--cor-texto-secundario);
+  }
+</style>

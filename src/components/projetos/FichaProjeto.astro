@@ -1,0 +1,88 @@
+---
+/** Banner e ficha de um projeto: usados em /projetos/<slug>/ e em /hibex/. */
+import { Picture } from "astro:assets";
+import type { Projeto } from "../../lib/conteudo";
+import { nomeSituacao, periodo } from "../../lib/formato";
+
+interface Props {
+  projeto: Projeto;
+}
+const { projeto } = Astro.props;
+const d = projeto.data;
+---
+<header class="ficha">
+  {d.banner && <Picture src={d.banner} alt="" class="ficha__banner" widths={[640, 960, 1280]} sizes="(min-width: 72rem) 68rem, 100vw" formats={["avif", "webp"]} loading="eager" />}
+  <h1>{d.titulo}</h1>
+  <p class="ficha__resumo">{d.resumo}</p>
+  <dl class="ficha__dados">
+    <div><dt>Período</dt><dd>{periodo(d.periodo.inicio, d.periodo.fim)}</dd></div>
+    <div><dt>Papel</dt><dd>{d.papel}</dd></div>
+    <div><dt>Situação</dt><dd>{nomeSituacao(d.situacao)}</dd></div>
+    {d.tecnologias.length > 0 && <div><dt>Tecnologias</dt><dd>{d.tecnologias.join(", ")}</dd></div>}
+  </dl>
+  {(d.site || d.codigo) && (
+    <p class="ficha__botoes">
+      {d.site && <a class="botao" href={d.site}>Visitar o site<span class="so-leitor"> (site externo)</span></a>}
+      {d.codigo && <a class="botao" href={d.codigo}>Ver o código<span class="so-leitor"> (site externo)</span></a>}
+    </p>
+  )}
+</header>
+
+<style>
+  .ficha {
+    margin-bottom: 2.5rem;
+  }
+  .ficha :global(.ficha__banner) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--cor-borda);
+  }
+  .ficha h1 {
+    margin: 0 0 0.5rem;
+  }
+  .ficha__resumo {
+    max-width: var(--largura-leitura);
+    margin: 0 0 1.5rem;
+    font-family: var(--fonte-texto);
+    font-size: 1.25rem;
+    color: var(--cor-texto-secundario);
+  }
+  .ficha__dados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem 2rem;
+    margin: 0 0 1.5rem;
+  }
+  .ficha__dados dt {
+    font-family: var(--fonte-codigo);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cor-texto-secundario);
+  }
+  .ficha__dados dd {
+    margin: 0.25rem 0 0;
+  }
+  .ficha__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--cor-destaque);
+    color: var(--cor-destaque);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .botao:hover {
+    background: var(--cor-destaque);
+    color: var(--cor-fundo);
+  }
+</style>

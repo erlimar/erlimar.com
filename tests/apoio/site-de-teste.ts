@@ -1,0 +1,39 @@
+/**
+ * Constrói o "site de teste": uma cópia do projeto com o conteúdo real mais
+ * o conteúdo de tests/fixtures, gerada em tests/.site-teste/, e a serve como
+ * o GitHub Pages faria. Usado pelos testes de navegador.
+ *
+ *   node tests/apoio/site-de-teste.ts <porta> [--base /prefixo]
+ */
+import { execFile } from "node:child_process";
+import { cp, mkdir, rm, symlink } from "node:fs/promises";
+import { join } from "node:path";
+import { promisify } from "node:util";
+import { RAIZ } from "../../tools/marca.ts";
+import { servir } from "./servidor.ts";
+
+const exec = promisify(execFile);
+export const PASTA = join(RAIZ, "tests/.site-teste");
+
+export async function construir(env: Record<string, string> = {}) {
+  await rm(PASTA, { recursive: true, force: true });
+  await mkdir(PASTA, { recursive: true });
+  for (const f of ["astro.config.mjs", "tsconfig.json", "package.json"]) await cp(join(RAIZ, f), join(PASTA, f));
+  await cp(join(RAIZ, "src"), join(PASTA, "src"), { recursive: true });
+  await cp(join(RAIZ, "public"), join(PASTA, "public"), { recursive: true });
+  await cp(join(RAIZ, "tests/fixtures/content"), join(PASTA, "src/content"), { recursive: true });
+  await symlink(join(RAIZ, "node_modules"), join(PASTA, "node_modules"));
+  await symlink(join(RAIZ, "brand"), join(PASTA, "brand"));
+  await exec("npx", ["astro", "build"], { cwd: PASTA, env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024 });
+  return join(PASTA, "dist");
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const porta = Number(process.argv[2] ?? 4322);
+  const i = process.argv.indexOf("--base");
+  const base = i > 0 ? process.argv[i + 1]! : "";
+  await exec("node", [join(RAIZ, "tools/marca.ts")]);
+  const dist = await construir(base ? { SITE_BASE: base } : {});
+  servir(dist, porta, base);
+  console.log(`site de teste em http://localhost:${porta}${base}/`);
+}

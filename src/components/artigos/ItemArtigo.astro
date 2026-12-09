@@ -1,0 +1,56 @@
+---
+import type { Artigo } from "../../lib/conteudo";
+import { tema } from "../../config/site";
+import { caminho } from "../../lib/url";
+import { dataIso, dataPorExtenso } from "../../lib/formato";
+
+interface Props {
+  artigo: Artigo;
+  nivel?: 2 | 3;
+  mostrarTema?: boolean;
+}
+const { artigo, nivel = 2, mostrarTema = true } = Astro.props;
+const Titulo = nivel === 3 ? "h3" : "h2";
+const t = tema(artigo.data.tema);
+---
+<article class="item-artigo">
+  <Titulo class="item-artigo__titulo"><a href={caminho(`/artigos/${artigo.id}/`)}>{artigo.data.titulo}</a></Titulo>
+  <p class="item-artigo__meta">
+    <time datetime={dataIso(artigo.data.publicado)}>{dataPorExtenso(artigo.data.publicado)}</time>
+    {mostrarTema && <><span aria-hidden="true"> · </span><a href={caminho(`/temas/${t.slug}/`)}>{t.nome}</a></>}
+  </p>
+  <p class="item-artigo__resumo">{artigo.data.resumo}</p>
+</article>
+
+<style>
+  .item-artigo {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+  .item-artigo__titulo {
+    margin: 0 0 0.25rem;
+    font-size: 1.375rem;
+  }
+  .item-artigo__titulo a {
+    color: var(--cor-texto);
+    text-decoration: none;
+  }
+  .item-artigo__titulo a:hover {
+    color: var(--cor-destaque);
+  }
+  .item-artigo__meta {
+    margin: 0 0 0.5rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+  }
+  .item-artigo__meta a {
+    color: inherit;
+  }
+  .item-artigo__resumo {
+    margin: 0;
+    max-width: var(--largura-leitura);
+    font-family: var(--fonte-texto);
+    font-size: 1.0625rem;
+  }
+</style>
