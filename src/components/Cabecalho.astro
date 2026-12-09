@@ -1,0 +1,148 @@
+---
+import Logo from "./Logo.astro";
+import BotaoTema from "./BotaoTema.astro";
+import { caminho, semBase } from "../lib/url";
+import { ativo, type Item } from "../lib/navegacao";
+import { SITE } from "../config/site";
+
+interface Props {
+  itens: Item[];
+}
+const { itens } = Astro.props;
+const rota = semBase(Astro.url.pathname);
+---
+<header class="cabecalho">
+  <div class="cabecalho__interno">
+    <a class="cabecalho__marca" href={caminho("/")}>
+      <Logo class="cabecalho__logo" />
+      <span class="so-leitor">{SITE.nome}, página inicial</span>
+    </a>
+    <nav class="navegacao" aria-label="Principal" data-navegacao>
+      <button
+        class="navegacao__botao"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navegacao-lista"
+        data-menu-botao
+        hidden
+      >Menu</button>
+      <ul class="navegacao__lista" id="navegacao-lista" data-menu-lista>
+        {itens.map((item) => (
+          <li>
+            <a href={caminho(item.href)} aria-current={ativo(item, rota) ? "page" : undefined}>{item.rotulo}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <BotaoTema />
+  </div>
+</header>
+
+<style>
+  .cabecalho__interno {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    max-width: var(--largura-pagina);
+    margin: 0 auto;
+    padding: 1rem var(--margem);
+  }
+  .cabecalho__marca {
+    display: inline-flex;
+    margin-right: auto;
+    padding: 0.25rem 0;
+    color: inherit;
+  }
+  .cabecalho__marca :global(.cabecalho__logo) {
+    display: block;
+    width: 120px;
+    height: auto;
+  }
+  @media (min-width: 40rem) {
+    .cabecalho__marca :global(.cabecalho__logo) {
+      width: 140px;
+    }
+  }
+  .navegacao {
+    order: 3;
+    width: 100%;
+  }
+  .navegacao__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .navegacao__lista a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.5rem;
+    color: var(--cor-texto-secundario);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .navegacao__lista a:hover,
+  .navegacao__lista a[aria-current="page"] {
+    color: var(--cor-texto);
+  }
+  .navegacao__lista a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--cor-destaque);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+  .navegacao__botao {
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--cor-borda);
+    background: none;
+    color: var(--cor-texto);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .navegacao__botao[hidden] {
+    display: none;
+  }
+
+  /* Com JavaScript e tela estreita, a lista vira um menu. */
+  @media (max-width: 39.99rem) {
+    :global(html.js) .navegacao {
+      order: 0;
+      width: auto;
+      position: relative;
+    }
+    :global(html.js) .navegacao__lista {
+      display: none;
+    }
+    :global(html.js) .navegacao__lista.aberta {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.5rem);
+      z-index: 10;
+      min-width: 12rem;
+      padding: 0.5rem;
+      background: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+    }
+  }
+  @media (min-width: 40rem) {
+    .navegacao {
+      order: 0;
+      width: auto;
+    }
+    .navegacao__botao {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import "../scripts/menu";
+</script>

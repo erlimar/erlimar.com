@@ -55,3 +55,19 @@ export function tema(slug: SlugTema): Tema {
   if (!t) throw new Error(`Tema desconhecido: ${slug}`);
   return t;
 }
+
+/**
+ * Textos dos detalhes do "esc", exatamente como em brand/guia/esc.md
+ * (spec site/detalhes-esc, "Textos vêm do guia"; conferidos por teste).
+ */
+export const ESC = {
+  nota: "e·s·c — Erlimar Silva Campos.",
+  titulo404: "Página não encontrada.",
+  instrucao404: "Aperte Esc para voltar ao início.",
+  link404: "Voltar ao início",
+  console: [
+    "e·s·c — Erlimar Silva Campos",
+    "erlimar.com · do código à produção. O código deste site é aberto: github.com/erlimar/erlimar.com",
+  ],
+  duracaoNotaMs: 4000,
+} as const;

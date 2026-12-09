@@ -1,0 +1,22 @@
+---
+/**
+ * Logo da marca embutido como SVG, com as cores trocadas pelas variáveis do
+ * tema (design D8). O desenho vem de brand/dist/logo; nada é redesenhado.
+ */
+import completa from "../../brand/dist/logo/erlimar-completa-principal.svg?raw";
+import simbolo from "../../brand/dist/logo/erlimar-simbolo-principal.svg?raw";
+import tokens from "../../brand/tokens/tokens.json";
+
+interface Props {
+  versao?: "completa" | "simbolo";
+  class?: string;
+}
+const { versao = "completa", class: classe } = Astro.props;
+const claro = tokens.cores.claro;
+const svg = (versao === "completa" ? completa : simbolo)
+  .replace(/<title>[\s\S]*?<\/title>/, "")
+  .replaceAll(`fill="${claro.texto}"`, 'fill="var(--cor-texto)"')
+  .replaceAll(`fill="${claro.destaque}"`, 'fill="var(--cor-destaque)"')
+  .replace("<svg ", `<svg aria-hidden="true" focusable="false" class="${classe ?? ""}" `);
+---
+<Fragment set:html={svg} />

@@ -20,13 +20,15 @@
     "verificar": "node tools/verificar.ts",
     "test:unidade": "node --test tests/unidade/",
     "brand": "npm --prefix brand run build",
-    "brand:setup": "npm --prefix brand run setup"
+    "brand:setup": "npm --prefix brand run setup",
+    "test:navegador": "playwright test"
   },
   "dependencies": {
     "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "subset-font": "2.10.0",
     "typescript": "6.0.3"

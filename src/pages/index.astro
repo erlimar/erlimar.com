@@ -1,16 +1,8 @@
 ---
-import "../styles/global.css";
+import Base from "../layouts/Base.astro";
+import { SITE } from "../config/site";
 ---
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Erlimar Silva Campos</title>
-  </head>
-  <body>
-    <main>
-      <h1>Erlimar Silva Campos</h1>
-    </main>
-  </body>
-</html>
+<Base titulo={`${SITE.nome} · ${SITE.rotulo}`} descricao="TODO: descrição da página inicial">
+  <h1>{SITE.nome}</h1>
+  <p>TODO: apresentação</p>
+</Base>

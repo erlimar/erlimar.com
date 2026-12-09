@@ -20,11 +20,11 @@ As aprovações do autor aparecem como tarefas próprias (design D15). Ao fim de
 
 ## 3. Layout, tema, navegação e "esc"
 
-- [ ] 3.1 Criar o layout base: `lang="pt-BR"`, link para pular ao conteúdo, cabeçalho com a marca (escolhendo a versão pelos tamanhos de `brand/dist/logo/limites.json`), navegação principal com `aria-current` e rodapé com canais, Marca, Licenças e o nome. Verificar em 320px, 768px e 1280px que nada é cortado nem rola na horizontal
-- [ ] 3.2 Implementar o tema sem piscar (design D4), com reserva em `prefers-color-scheme` sem JavaScript. Testes Playwright: primeira visita em modo escuro, escolha lembrada sem passar pelo outro tema e botão acessível
-- [ ] 3.3 Implementar o menu do celular, que se registra como camada aberta (design D8 e D9). Testes Playwright: abre e fecha pelo teclado, fecha com Esc, devolve o foco e não mostra a nota do "esc"
-- [ ] 3.4 Implementar os quatro detalhes do "esc" (design D9). Testes Playwright para cada cenário de `site/detalhes-esc`, incluindo o leitor de tela via região `aria-live`, o movimento reduzido e a comparação dos textos com `brand/guia/esc.md`
-- [ ] 3.5 Aplicar os papéis tipográficos e o movimento reduzido em todo o CSS, e verificar com um teste que, com `prefers-reduced-motion: reduce`, nenhuma transição ou animação tem duração maior que zero
+- [x] 3.1 Criar o layout base: `lang="pt-BR"`, link para pular ao conteúdo, cabeçalho com a marca (escolhendo a versão pelos tamanhos de `brand/dist/logo/limites.json`), navegação principal com `aria-current` e rodapé com canais, Marca, Licenças e o nome. Verificar em 320px, 768px e 1280px que nada é cortado nem rola na horizontal
+- [x] 3.2 Implementar o tema sem piscar (design D4), com reserva em `prefers-color-scheme` sem JavaScript. Testes Playwright: primeira visita em modo escuro, escolha lembrada sem passar pelo outro tema e botão acessível
+- [x] 3.3 Implementar o menu do celular, que se registra como camada aberta (design D8 e D9). Testes Playwright: abre e fecha pelo teclado, fecha com Esc, devolve o foco e não mostra a nota do "esc"
+- [x] 3.4 Implementar os quatro detalhes do "esc" (design D9). Testes Playwright para cada cenário de `site/detalhes-esc`, incluindo o leitor de tela via região `aria-live`, o movimento reduzido e a comparação dos textos com `brand/guia/esc.md`
+- [x] 3.5 Aplicar os papéis tipográficos e o movimento reduzido em todo o CSS, e verificar com um teste que, com `prefers-reduced-motion: reduce`, nenhuma transição ou animação tem duração maior que zero
 
 ## 4. Conteúdo e páginas
 

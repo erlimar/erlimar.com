@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { ESC, SITE } from "../config/site";
+import { caminho } from "../lib/url";
+---
+<Base titulo={`Página não encontrada · ${SITE.nome}`} descricao="A página procurada não existe em erlimar.com." pagina="404">
+  <section class="nao-encontrado">
+    <h1>{ESC.titulo404}</h1>
+    <p>Aperte <span class="mono">Esc</span> para voltar ao início.</p>
+    <p><a href={caminho("/")} data-voltar-inicio>{ESC.link404}</a></p>
+  </section>
+</Base>

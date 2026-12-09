@@ -1,0 +1,61 @@
+---
+/**
+ * Layout de todas as páginas (spec site/fundacao). `cabecalho={false}` é
+ * usado por /links/, que não tem cabeçalho nem navegação do site.
+ */
+import "../styles/global.css";
+import Cabecalho from "../components/Cabecalho.astro";
+import Rodape from "../components/Rodape.astro";
+import { itensNavegacao } from "../lib/navegacao";
+import { caminho } from "../lib/url";
+import { SITE } from "../config/site";
+import tokens from "../../brand/tokens/tokens.json";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  cabecalho?: boolean;
+  rodape?: boolean;
+  pagina?: string;
+}
+const { titulo, descricao, cabecalho = true, rodape = true, pagina } = Astro.props;
+const itens = itensNavegacao({ artigos: false, videos: false });
+---
+<!doctype html>
+<html lang={SITE.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function () {
+        var t;
+        try { t = localStorage.getItem("tema"); } catch (e) {}
+        if (t !== "claro" && t !== "escuro") t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+        document.documentElement.dataset.tema = t;
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content={tokens.cores.claro.fundo} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={tokens.cores.escuro.fundo} media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href={caminho("/favicon.ico")} sizes="32x32" />
+    <link rel="icon" href={caminho("/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={caminho("/apple-touch-icon.png")} />
+    <link rel="manifest" href={caminho("/site.webmanifest")} />
+    <slot name="head" />
+  </head>
+  <body data-pagina={pagina}>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    {cabecalho && <Cabecalho itens={itens} />}
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    {rodape && <Rodape />}
+    <div class="nota-esc" aria-live="polite" data-nota-esc></div>
+    <script>
+      import "../scripts/esc";
+      import "../scripts/tema";
+    </script>
+  </body>
+</html>
