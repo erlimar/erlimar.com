@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { RAIZ } from "../../tools/marca.ts";
 import { servir } from "./servidor.ts";
+import { gerar as gerarPrevias } from "../../tools/previas.ts";
 
 const exec = promisify(execFile);
 export const PASTA = join(RAIZ, "tests/.site-teste");
@@ -24,6 +25,7 @@ export async function construir(env: Record<string, string> = {}) {
   await cp(join(RAIZ, "tests/fixtures/content"), join(PASTA, "src/content"), { recursive: true });
   await symlink(join(RAIZ, "node_modules"), join(PASTA, "node_modules"));
   await symlink(join(RAIZ, "brand"), join(PASTA, "brand"));
+  await gerarPrevias(PASTA);
   await exec("npx", ["astro", "build"], { cwd: PASTA, env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024 });
   return join(PASTA, "dist");
 }

@@ -1,6 +1,7 @@
 ---
 /** Card de projeto: inteiro clicável, um único link com o título (spec site/projetos). */
-import { Picture } from "astro:assets";
+import ImagemTema from "../ImagemTema.astro";
+import { cardDoProjeto } from "../../lib/previas";
 import { paginaDoProjeto, type Projeto } from "../../lib/conteudo";
 import { caminho } from "../../lib/url";
 import { nomeSituacao, periodo } from "../../lib/formato";
@@ -10,10 +11,10 @@ interface Props {
 }
 const { projeto } = Astro.props;
 const d = projeto.data;
-const imagem = d.card ?? d.banner;
+const imagem = cardDoProjeto(projeto);
 ---
 <article class="card">
-  {imagem && <Picture src={imagem} alt="" class="card__imagem" widths={[400, 640]} sizes="(min-width: 40rem) 22rem, 100vw" formats={["avif", "webp"]} />}
+  {imagem && <ImagemTema imagem={imagem} alt="" class="card__imagem" widths={[400, 640]} sizes="(min-width: 40rem) 22rem, 100vw" />}
   <div class="card__texto">
     <h2 class="card__titulo"><a href={caminho(paginaDoProjeto(projeto))}>{d.titulo}</a></h2>
     <p class="card__meta"><span>{periodo(d.periodo.inicio, d.periodo.fim)}</span> <span class="card__situacao">{nomeSituacao(d.situacao)}</span></p>

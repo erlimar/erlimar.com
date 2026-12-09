@@ -6,6 +6,7 @@ periodo:
 papel: arquiteto
 situacao: ativo
 site: https://example.com
+card: ./card.png
 ---
 
 ## Do que se tratou

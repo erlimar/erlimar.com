@@ -13,6 +13,7 @@ test("cada card é um único link com o nome do projeto e cobre o card inteiro",
   const card = page.locator(".card").filter({ hasText: "Projeto de teste com site" });
   await expect(card.getByRole("link")).toHaveCount(1);
   await expect(card.getByRole("link")).toHaveAccessibleName("Projeto de teste com site");
+  await card.scrollIntoViewIfNeeded();
   const caixa = (await card.boundingBox())!;
   await page.mouse.click(caixa.x + 10, caixa.y + caixa.height - 10);
   await page.waitForURL("**/projetos/teste-site/");
@@ -58,4 +59,27 @@ test("só os botões que existem aparecem", async ({ page }) => {
 test("projeto sem artigos relacionados não mostra a seção", async ({ page }) => {
   await page.goto("/projetos/teste-site/");
   await expect(page.getByRole("heading", { name: "Artigos sobre este projeto" })).toHaveCount(0);
+});
+
+test("projeto sem imagens tem card e banner gerados com o título, nos dois temas", async ({ page }) => {
+  await page.goto("/projetos/");
+  const card = page.locator(".card").filter({ hasText: "Projeto de teste" }).first();
+  const claro = card.locator("img.imagem-claro");
+  await expect(claro).toBeVisible();
+  await expect(claro).toHaveAttribute("src", /teste-projeto-claro/);
+  await expect(card.locator("img.imagem-escuro")).toBeHidden();
+  await page.getByRole("button", { name: /Usar tema escuro/ }).click();
+  await expect(card.locator("img.imagem-escuro")).toBeVisible();
+  await expect(claro).toBeHidden();
+  await page.goto("/projetos/teste-projeto/");
+  await expect(page.locator(".ficha img.imagem-escuro")).toBeVisible();
+});
+
+test("card próprio é usado como está, e o banner que falta é gerado", async ({ page }) => {
+  await page.goto("/projetos/");
+  const card = page.locator(".card").filter({ hasText: "Projeto de teste com site" });
+  await expect(card.locator("img")).toHaveCount(1);
+  await expect(card.locator("img")).toHaveAttribute("src", /card/);
+  await page.goto("/projetos/teste-site/");
+  await expect(page.locator(".ficha img.imagem-claro")).toHaveAttribute("src", /teste-site-claro/);
 });

@@ -10,18 +10,19 @@
   },
   "scripts": {
     "marca": "node tools/marca.ts",
-    "predev": "npm run marca",
+    "predev": "npm run marca && node tools/previas.ts --rascunhos",
     "dev": "astro dev",
-    "prebuild": "npm run marca",
+    "prebuild": "npm run marca && npm run previas",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "tipos": "npm run marca && astro check",
+    "tipos": "npm run marca && npm run previas && astro check",
     "verificar": "node tools/verificar.ts",
     "test:unidade": "node --test tests/unidade/",
     "brand": "npm --prefix brand run build",
     "brand:setup": "npm --prefix brand run setup",
-    "test:navegador": "playwright test"
+    "test:navegador": "playwright test",
+    "previas": "node tools/previas.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.10",
@@ -40,6 +41,7 @@
     "subset-font": "2.10.0",
     "typescript": "6.0.3",
     "unified": "11.0.5",
-    "vfile": "6.0.3"
+    "vfile": "6.0.3",
+    "yaml": "2.9.1"
   }
 }

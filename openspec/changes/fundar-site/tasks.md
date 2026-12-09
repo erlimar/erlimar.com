@@ -40,7 +40,7 @@ As aprovações do autor aparecem como tarefas próprias (design D15). Ao fim de
 
 ## 5. Prévias, vídeos e SEO
 
-- [ ] 5.1 Implementar `tools/previas` com Playwright e o modelo `og-modelo.html` (design D6), com cache por hash, para artigos e projetos sem imagem própria nos dois temas. Verificar que um título longo segue a regra do modelo e que um segundo build sem mudanças não captura nada
+- [x] 5.1 Implementar `tools/previas` com Playwright e o modelo `og-modelo.html` (design D6), com cache por hash, para artigos e projetos sem imagem própria nos dois temas. Verificar que um título longo segue a regra do modelo e que um segundo build sem mudanças não captura nada
 - [ ] 5.2 Descobrir o ID do canal `@erlimar` e implementar `tools/videos` (design D7): feed, miniaturas otimizadas servidas pelo site, cache e reserva. Testes com feed simulado: feed válido, feed fora do ar com cache, feed fora do ar sem cache e canal sem vídeos
 - [ ] 5.3 Implementar `/videos/`, o bloco de vídeo da home e o item "Vídeos" da navegação condicionados à existência de vídeos. Verificar que nenhuma requisição vai para domínios do YouTube ao abrir as páginas
 - [ ] 5.4 Implementar títulos, descrições, URL canônica, Open Graph, cartão do X/Twitter, JSON-LD (`Person` e `BlogPosting`), sitemap filtrado e `robots.txt` (spec `site/seo-e-compartilhamento`). Verificar com a checagem de títulos e descrições únicos e conferindo o sitemap

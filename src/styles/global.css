@@ -193,3 +193,20 @@ time,
   --astro-code-token-punctuation: var(--cor-texto-secundario);
   --astro-code-token-link: var(--cor-destaque);
 }
+
+/* Imagens com versão clara e escura (componente ImagemTema). O !important
+   vence o display dos estilos de cada componente. */
+:root[data-tema="escuro"] .imagem-claro,
+:root[data-tema="claro"] .imagem-escuro {
+  display: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) .imagem-claro {
+    display: none !important;
+  }
+}
+@media not (prefers-color-scheme: dark) {
+  :root:not([data-tema]) .imagem-escuro {
+    display: none !important;
+  }
+}
