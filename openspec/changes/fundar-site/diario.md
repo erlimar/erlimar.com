@@ -242,3 +242,4 @@ Horários já com o relógio da máquina sincronizado.
 
 - **Sem banner na `/hibex/`:** a imagem gerada repetia o título logo acima do próprio título da página, e com a marca Erlimar num projeto da Hibex. O autor preferiu tirar o banner. Ele continua no card de `/projetos/` e na prévia de compartilhamento. A spec de projetos foi ajustada.
 - **Site aprovado** pelo autor para ir ao ar sem o modo de prévia.
+- **Fim do modo de prévia (10.3):** o `SITE_PREVIA` saiu do workflow. A verificação do domínio, o DNS, o certificado e o HTTPS forçado já tinham sido feitos pelo autor, e o `docs/dominio.md` funcionou como guia, com o desvio de ordem registrado na D10.
