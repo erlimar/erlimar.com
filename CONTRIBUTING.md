@@ -18,6 +18,10 @@ Este é o repositório do site pessoal de Erlimar Silva Campos. Ele é público 
 
 Depois disso, basta rodar `npm ci` na raiz.
 
+O site lê a marca no build: `npm run dev` e `npm run build` rodam antes o `npm run marca` ([`tools/marca.ts`](tools/marca.ts)), que gera o CSS dos tokens, as fontes WOFF2 e as cópias dos ícones e downloads a partir de `brand/`. Esse passo não escreve em `brand/` e não precisa das ferramentas da marca.
+
+Testes de unidade: `npm run test:unidade`. Verificações sobre o site gerado: `npm run verificar` (depois de um build).
+
 ### Para a marca
 
 Só é preciso para alterar a marca em `brand/`. O site usa os arquivos já gerados e versionados, então não depende dessas ferramentas. A lista completa e os comandos de instalação estão no [README da marca](brand/README.md): Python 3 com `fonttools`, `librsvg2-bin`, ImageMagick 7, `fontconfig` e o Playwright com Chromium (`npm run brand:setup`).

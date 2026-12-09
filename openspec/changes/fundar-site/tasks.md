@@ -13,10 +13,10 @@ As aprovações do autor aparecem como tarefas próprias (design D15). Ao fim de
 
 ## 2. Marca no build
 
-- [ ] 2.1 Implementar a geração de `src/styles/tokens.css` a partir de `brand/tokens/tokens.json` (design D3), ignorada pelo git, e um teste que altera um token numa cópia temporária e confere que o CSS gerado muda
-- [ ] 2.2 Implementar o recorte das fontes em WOFF2 com `subset-font` para `public/fontes/`, com `@font-face` e `font-display: swap`, e uma verificação que falha se algum caractere do HTML gerado estiver fora dos intervalos recortados
-- [ ] 2.3 Copiar os ícones e o manifesto de `brand/dist/icons/` para a raiz do site e os arquivos de download para `public/marca/arquivos/`, sem escrever em `brand/`. Verificar com `git status` depois do build que `brand/` não mudou e que os arquivos estão em `dist/`
-- [ ] 2.4 Ligar as etapas da marca aos scripts `prebuild` e `dev`, e documentar no README e no CONTRIBUTING que o site lê a marca no build. Verificar que uma cópia limpa gera tudo com `npm run build`, sem passo manual
+- [x] 2.1 Implementar a geração de `src/styles/tokens.css` a partir de `brand/tokens/tokens.json` (design D3), ignorada pelo git, e um teste que altera um token numa cópia temporária e confere que o CSS gerado muda
+- [x] 2.2 Implementar o recorte das fontes em WOFF2 com `subset-font` para `public/fontes/`, com `@font-face` e `font-display: swap`, e uma verificação que falha se algum caractere do HTML gerado estiver fora dos intervalos recortados
+- [x] 2.3 Copiar os ícones e o manifesto de `brand/dist/icons/` para a raiz do site e os arquivos de download para `public/marca/arquivos/`, sem escrever em `brand/`. Verificar com `git status` depois do build que `brand/` não mudou e que os arquivos estão em `dist/`
+- [x] 2.4 Ligar as etapas da marca aos scripts `prebuild` e `dev`, e documentar no README e no CONTRIBUTING que o site lê a marca no build. Verificar que uma cópia limpa gera tudo com `npm run build`, sem passo manual
 
 ## 3. Layout, tema, navegação e "esc"
 

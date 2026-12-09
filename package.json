@@ -9,11 +9,16 @@
     "node": ">=26"
   },
   "scripts": {
+    "marca": "node tools/marca.ts",
+    "predev": "npm run marca",
     "dev": "astro dev",
+    "prebuild": "npm run marca",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "tipos": "astro check",
+    "tipos": "npm run marca && astro check",
+    "verificar": "node tools/verificar.ts",
+    "test:unidade": "node --test tests/unidade/",
     "brand": "npm --prefix brand run build",
     "brand:setup": "npm --prefix brand run setup"
   },
@@ -22,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "subset-font": "2.10.0",
     "typescript": "6.0.3"
   }
 }

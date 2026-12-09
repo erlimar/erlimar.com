@@ -1,0 +1,7 @@
+@import "./tokens.css";
+
+html {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-titulos);
+}

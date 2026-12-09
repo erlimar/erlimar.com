@@ -8,7 +8,7 @@ dist/
 
 # Arquivos gerados no build a partir da marca (ver design D3 de fundar-site)
 src/styles/tokens.css
-public/fontes/
+src/styles/fontes/
 public/marca/
 public/favicon.ico
 public/favicon.svg

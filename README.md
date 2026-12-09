@@ -32,6 +32,16 @@ npm run build    # gera o site em dist/
 npm run preview  # serve o dist/ gerado
 ```
 
+## Como o site usa a marca
+
+O site não guarda cópias dos valores da marca. A cada `npm run dev` ou `npm run build`, o script [`tools/marca.ts`](tools/marca.ts) lê `brand/` e gera, em pastas ignoradas pelo git:
+
+- `src/styles/tokens.css`: as cores dos temas claro e escuro e as famílias tipográficas, a partir de `brand/tokens/tokens.json`;
+- `src/styles/fontes/`: as fontes em WOFF2, recortadas para os caracteres usados em pt-BR;
+- `public/`: os favicons, os ícones e o manifesto, e em `public/marca/arquivos/` os arquivos de download da página `/marca`.
+
+Para mudar uma cor ou um ícone, altere a marca (veja [`brand/README.md`](brand/README.md)) e reconstrua o site.
+
 ## Estrutura
 
 ```
