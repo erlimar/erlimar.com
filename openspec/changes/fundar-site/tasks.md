@@ -73,7 +73,7 @@ Cada texto é escrito a partir do que já se sabe sobre o autor, sem copiar os m
 
 ## 9. Primeiro artigo
 
-- [ ] 9.1 Fechar no diário os números finais da marca e do site (tempo de relógio, tempo ativo, interações, sessões, commits, tarefas) e a lista de exemplos dos dois lados: o que a IA acelerou e os erros que só a revisão do autor pegou
+- [x] 9.1 Fechar no diário os números finais da marca e do site (tempo de relógio, tempo ativo, interações, sessões, commits, tarefas) e a lista de exemplos dos dois lados: o que a IA acelerou e os erros que só a revisão do autor pegou
 - [ ] 9.2 Escrever "Refiz meu site e marca usando IA": a decisão, a jornada, o estudo, o tempo gasto com o método declarado e a reflexão sobre IA em 2026 ("mais pior"). Verificar que todo número do texto existe no diário ou no `git log` e que a prévia do artigo foi gerada. **Aprovação do autor**
 
 ## 10. Aprovação final e domínio

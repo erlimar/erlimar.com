@@ -173,3 +173,50 @@ Horários já com o relógio da máquina sincronizado.
 
 - **Comando que apagaria um texto aprovado:** para testar a verificação, a IA montou um comando que colocava um `TODO` na página Agora e depois restaurava o arquivo com `git checkout`. Como o texto aprovado ainda não estava commitado, a restauração teria voltado à versão com `TODO` e apagado o texto. O classificador de permissões do Claude Code bloqueou o comando antes de ele rodar. O teste foi refeito numa cópia do site gerado.
 - **`pkill` derrubou o terminal de novo:** o mesmo erro da etapa anterior. O padrão usado para parar o servidor de prévia casou com o próprio comando. As capturas foram salvas antes disso.
+
+## Números finais até a aprovação dos textos (tarefa 9.1)
+
+**Sobre a etapa dos textos:** a sincronização do relógio aconteceu no meio dela. O intervalo entre a última mensagem com o relógio errado e a primeira com o relógio certo foi de 27 minutos reais (20:43 → 21:10), calculados com o desvio medido de 13h31min19s. Esse intervalo entrou no tempo ativo, porque é menor que 30 minutos. O mesmo cálculo mostra que a pausa entre o commit da tarefa 7.1 e o "pode" do autor, de cerca de uma hora no relógio da máquina, durou bem mais na hora real: a máquina ficou suspensa sem contar o tempo. Como é pausa, ela não entra no tempo ativo de nenhum jeito.
+
+### Por etapa
+
+| Etapa | Ativo (piso) | Interações do autor |
+|---|---|---|
+| Preparação | 16 min | 11 |
+| Descoberta e identidade visual | 3 h 23 min | 37 |
+| Planejamento da fundação do site | 1 h 02 min | 8 |
+| Implementação, grupos 1 a 4 | 29 min | 1 |
+| Implementação, grupos 5 a 7, e primeira publicação | 1 h 52 min | 5 |
+| Textos de estreia (8.1 a 8.6) | 1 h 21 min | 4 |
+| **Total** | **8 h 23 min** | **66** |
+
+### Totais
+
+- **Período:** de 08/12/2026 às 16:16 a 09/12/2026 por volta das 19:00, em dois dias corridos.
+- **Sessões do Claude Code:** 5.
+- **Commits** desde a preparação: 22.
+- **Tarefas:** 49 de 50 na marca (a 50ª virou a mudança `registrar-marca`) e 43 de 50 no site até aqui. As 7 que faltam são o artigo, a revisão final e a entrada em produção.
+- **Specs:** 4 na marca, com 37 requisitos, e 10 no site, com 89 requisitos.
+- **Testes do site:** 40 de unidade e 100 de navegador, mais 7 verificações do site gerado e o Lighthouse com nota mínima de 95.
+- **Marca:** 230 imagens geradas e 179 links de download conferidos no build.
+
+### O que a IA acelerou (exemplos)
+
+- **O gerador da marca:** com um único gerador, saíram as 230 imagens: versões, cores, ícones, impressão em CMYK e simulações de bordado e estampa. Mudar uma medida do pássaro refaz tudo.
+- **A implementação inteira do site,** grupos 1 a 7, com 6 mensagens do autor: base, layout, conteúdo, prévias, vídeos, SEO, verificações e deploy, em 2 h 21 min de tempo ativo.
+- **Os testes que pegaram os próprios erros da IA** antes de o autor ver: o Λ fora da fonte, os links sem prefixo, o cache do Astro e a imagem do tema errado.
+- **O passo a passo do domínio,** com os valores conferidos na documentação oficial do GitHub.
+
+### O que só o julgamento do autor pegou ou decidiu (exemplos)
+
+- **O pássaro:** a fresta no bico e o canto faltando no olho. A comparação automática de pixels da IA não detectou o olho.
+- **A direção da marca:** a rejeição dos símbolos com "e." serifado e das variantes que lembravam marcas de navegador, que levou ao letreiro de retas com o pássaro dentro do nome.
+- **A leitura em telas grandes:** o texto pequeno e a coluna estreita em 1920×1080. Os testes conferiam o limite de caracteres por linha, mas não o conforto.
+- **O conteúdo:** a trajetória, a Hibex e o leitor. A IA não tinha como saber nada disso sem perguntar.
+- **Os limites:** sem e-mail, sem currículo, sem canais antigos, e as licenças.
+
+### Erros que outras proteções pegaram
+
+- **A nota de SEO de `/links/`:** a IA exigiu nota 95 numa página que, de propósito, não é indexada. Só a primeira execução no GitHub Actions pegou.
+- **O texto aprovado que seria apagado:** o classificador de permissões do Claude Code bloqueou o comando.
+- **O relógio da máquina:** o desvio apareceu na validade do certificado HTTPS.
