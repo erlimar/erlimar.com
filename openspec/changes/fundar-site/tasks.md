@@ -58,7 +58,7 @@ As aprovações do autor aparecem como tarefas próprias (design D15). Ao fim de
 
 ## 7. Documentação do domínio
 
-- [ ] 7.1 Escrever `docs/dominio.md` (spec `site/publicacao`): verificação do domínio no GitHub, registros A e AAAA do GitHub Pages, CNAME do `www`, ativação nas opções do Pages, espera do certificado, "Enforce HTTPS", troca do workflow para fora do modo de prévia, renovação de prévias no LinkedIn e como conferir cada passo com `dig` e `curl`. Verificar que todos os valores conferem com a documentação oficial atual do GitHub Pages
+- [x] 7.1 Escrever `docs/dominio.md` (spec `site/publicacao`): verificação do domínio no GitHub, registros A e AAAA do GitHub Pages, CNAME do `www`, ativação nas opções do Pages, espera do certificado, "Enforce HTTPS", troca do workflow para fora do modo de prévia, renovação de prévias no LinkedIn e como conferir cada passo com `dig` e `curl`. Verificar que todos os valores conferem com a documentação oficial atual do GitHub Pages
 
 ## 8. Textos de estreia
 
