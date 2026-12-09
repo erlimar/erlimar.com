@@ -99,7 +99,7 @@ function urlsDeRecursos(html: string): string[] {
 }
 
 /** Links e recursos internos existem, e as âncoras apontam para ids da página de destino. */
-export const links: Verificacao = {
+export const verificacaoDeLinks = (BASE: string): Verificacao => ({
   nome: "links",
   descricao: "nenhum link, recurso ou âncora interna quebrados",
   async rodar(paginas, pasta) {
@@ -145,7 +145,9 @@ export const links: Verificacao = {
     }
     return problemas;
   },
-};
+});
+
+export const links = verificacaoDeLinks(BASE);
 
 const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}/i;
 const TELEFONE = /(\+\d{2}\s?)?\(\d{2}\)\s?\d{4,5}[-\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4,5}[-\s]?\d{4}/; // exige DDD entre parênteses ou +55: "2019-2022" é período, não telefone

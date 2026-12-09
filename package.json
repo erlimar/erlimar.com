@@ -23,7 +23,9 @@
     "brand:setup": "npm --prefix brand run setup",
     "test:navegador": "playwright test",
     "previas": "node tools/previas.ts",
-    "videos": "node tools/videos.ts"
+    "videos": "node tools/videos.ts",
+    "lighthouse": "CHROME_PATH=$(node -e \"import('@playwright/test').then(m=>console.log(m.chromium.executablePath()))\") lhci autorun",
+    "check": "npm run tipos && npm run build && npm run verificar && npm run test:unidade && npm run test:navegador && npm run lighthouse"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.10",
@@ -35,6 +37,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.2",
     "@types/mdast": "4.0.4",
     "@types/node": "26.6.11",

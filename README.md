@@ -49,7 +49,7 @@ Texto do artigo.
 
 Um projeto é uma pasta em `src/content/projetos/` com a ficha e o depoimento em três seções: "Do que se tratou", "Os desafios" e "O que aprendi". Com `rascunho: true`, o artigo só aparece em `npm run dev`.
 
-Rode `npm run build` para validar as fichas e faça o push na `main`: o GitHub Actions gera o site e o publica. Todos os campos, com exemplos, estão em [`docs/conteudo.md`](docs/conteudo.md).
+Rode `npm run check` para validar as fichas, os links e a acessibilidade, e faça o push na `main`: o GitHub Actions roda a mesma verificação, gera o site e o publica. Ele também reconstrói o site todo dia, para trazer os vídeos novos do canal. Os detalhes do deploy e da prévia estão no [CONTRIBUTING](CONTRIBUTING.md#publicação). Todos os campos, com exemplos, estão em [`docs/conteudo.md`](docs/conteudo.md).
 
 ## Como o site usa a marca
 

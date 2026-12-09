@@ -4,7 +4,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { contato, externos, lerPaginas, links, mapa, provisorio, titulos, type Pagina } from "../../tools/verificar.ts";
+import { contato, externos, lerPaginas, mapa, provisorio, titulos, verificacaoDeLinks, type Pagina } from "../../tools/verificar.ts";
+
+const links = verificacaoDeLinks("");
 
 const doc = (titulo: string, descricao: string, corpo = "") =>
   `<!doctype html><html><head><title>${titulo}</title><meta name="description" content="${descricao}"></head><body>${corpo}</body></html>`;

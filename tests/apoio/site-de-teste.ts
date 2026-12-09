@@ -29,7 +29,7 @@ export async function construir(env: Record<string, string> = {}, PASTA = PASTA_
   await symlink(join(RAIZ, "brand"), join(PASTA, "brand"));
   await gerarPrevias(PASTA);
   await atualizarVideos(PASTA, { cache: join(PASTA, ".cache-videos"), buscar: youtubeFalso() });
-  await exec("npx", ["astro", "build"], { cwd: PASTA, env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024 });
+  await exec("npx", ["astro", "build"], { cwd: PASTA, env: { ...process.env, SITE_BASE: "", SITE_PREVIA: "", ...env }, maxBuffer: 64 * 1024 * 1024 });
   return join(PASTA, "dist");
 }
 

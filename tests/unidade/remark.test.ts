@@ -54,3 +54,15 @@ test("no build, um projeto sem seção do depoimento falha", async () => {
     await c.apagar();
   }
 });
+
+test("o prefixo da prévia vale para links e imagens internos do Markdown", async () => {
+  const { remarkBase } = await import("../../src/lib/remark-base.ts");
+  const { unified } = await import("unified");
+  const { default: remarkParse } = await import("remark-parse");
+  const arvore = unified().use(remarkParse).parse("[a](/sobre/) [b](https://x.com/) [c](#x) ![d](/img.png) [e](/erlimar.com/ja/)");
+  await unified().use(remarkBase, { base: "/erlimar.com" }).run(arvore);
+  const urls: string[] = [];
+  const { visit } = await import("unist-util-visit");
+  visit(arvore, ["link", "image"], (n) => void urls.push((n as { url: string }).url));
+  assert.deepEqual(urls, ["/erlimar.com/sobre/", "https://x.com/", "#x", "/erlimar.com/img.png", "/erlimar.com/ja/"]);
+});

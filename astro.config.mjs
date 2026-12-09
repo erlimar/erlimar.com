@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import { remarkValidar } from "./src/lib/remark-validar.ts";
 import { remarkGuia } from "./src/lib/remark-guia.ts";
+import { remarkBase } from "./src/lib/remark-base.ts";
 import { fileURLToPath } from "node:url";
 import { sitemap } from "./src/lib/integracao-sitemap.ts";
 
@@ -23,7 +24,7 @@ export default defineConfig({
   },
   integrations: [sitemap()],
   markdown: {
-    processor: unified({ remarkPlugins: [remarkValidar, [remarkGuia, { base, pastaGuia }]] }),
+    processor: unified({ remarkPlugins: [remarkValidar, [remarkGuia, { base, pastaGuia }], [remarkBase, { base }]] }),
     shikiConfig: { theme: "css-variables" },
   },
 });

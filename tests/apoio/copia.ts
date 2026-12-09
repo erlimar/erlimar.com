@@ -32,7 +32,7 @@ export async function copiaDoProjeto(arquivos: Record<string, string>, comConteu
     pasta,
     async rodar(...args) {
       try {
-        const r = await exec("npx", ["astro", ...args], { cwd: pasta, env: { ...process.env, FORCE_COLOR: "0", NO_COLOR: "1" } });
+        const r = await exec("npx", ["astro", ...args], { cwd: pasta, env: { ...process.env, SITE_BASE: "", SITE_PREVIA: "", FORCE_COLOR: "0", NO_COLOR: "1" } });
         return { ok: true, saida: r.stdout + r.stderr };
       } catch (e) {
         const err = e as { stdout?: string; stderr?: string };
