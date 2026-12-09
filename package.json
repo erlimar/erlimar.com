@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/node": "26.6.11",
     "subset-font": "2.10.0",
     "typescript": "6.0.3"
   }
