@@ -12,6 +12,12 @@ export const SITE = {
   repositorio: "https://github.com/erlimar/erlimar.com",
 } as const;
 
+/**
+ * Modo de prévia (design D10): SITE_PREVIA=1 marca todas as páginas com
+ * noindex e bloqueia o robots.txt. Só é lido no build.
+ */
+export const PREVIA = typeof process !== "undefined" && process.env.SITE_PREVIA === "1";
+
 export type Canal = {
   id: "linkedin" | "github" | "youtube";
   nome: string;

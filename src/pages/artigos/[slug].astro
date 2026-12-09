@@ -6,6 +6,7 @@ import { artigosPublicados, type Artigo } from "../../lib/conteudo";
 import { SITE, tema } from "../../config/site";
 import { caminho } from "../../lib/url";
 import { dataIso, dataPorExtenso, minutosDeLeitura } from "../../lib/formato";
+import { postagem, previaDoArtigo } from "../../lib/seo";
 
 export async function getStaticPaths() {
   const artigos = await artigosPublicados();
@@ -26,9 +27,12 @@ const { Content } = await render(artigo);
 const d = artigo.data;
 const t = tema(d.tema);
 const minutos = minutosDeLeitura(artigo.body ?? "");
+const imagem = await previaDoArtigo(artigo);
+const url = new URL(`/artigos/${artigo.id}/`, SITE.url).href;
+const dados = [postagem({ titulo: d.titulo, resumo: d.resumo, publicado: d.publicado, atualizado: d.atualizado, url, imagem: new URL(imagem.url, Astro.site).href })];
 const relacionados = todos.filter((a) => a.id !== artigo.id && a.data.tema === d.tema && a !== anterior && a !== seguinte).slice(0, 3);
 ---
-<Base titulo={`${d.titulo} · ${SITE.nome}`} descricao={d.resumo}>
+<Base titulo={`${d.titulo} · ${SITE.nome}`} descricao={d.resumo} imagem={imagem} dados={dados} artigo={{ publicado: d.publicado, atualizado: d.atualizado, tema: t.nome }}>
   <article class="artigo">
     <header class="artigo__cabecalho">
       <p class="artigo__tema"><a href={caminho(`/temas/${t.slug}/`)}>{t.nome}</a></p>

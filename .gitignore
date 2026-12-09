@@ -21,6 +21,7 @@ src/assets/videos/
 # Resultados de testes
 test-results/
 tests/.site-teste/
+tests/.site-previa/
 playwright-report/
 .lighthouseci/
 

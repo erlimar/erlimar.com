@@ -2,10 +2,12 @@
 import { getEntry } from "astro:content";
 import Pagina from "../../layouts/Pagina.astro";
 import FichaProjeto from "../../components/projetos/FichaProjeto.astro";
+import { previaDoProjeto } from "../../lib/seo";
 
 const hibex = await getEntry("projetos", "hibex");
 if (!hibex) throw new Error("Falta src/content/projetos/hibex/index.md");
+const imagem = await previaDoProjeto(hibex);
 ---
-<Pagina id="hibex" tituloVisivel={false}>
+<Pagina id="hibex" tituloVisivel={false} imagem={imagem}>
   <FichaProjeto slot="antes" projeto={hibex} />
 </Pagina>

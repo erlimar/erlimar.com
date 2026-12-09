@@ -16,9 +16,9 @@ import { atualizar as atualizarVideos } from "../../tools/videos.ts";
 import { youtubeFalso } from "./youtube-falso.ts";
 
 const exec = promisify(execFile);
-export const PASTA = join(RAIZ, "tests/.site-teste");
+export const PASTA_PADRAO = join(RAIZ, "tests/.site-teste");
 
-export async function construir(env: Record<string, string> = {}) {
+export async function construir(env: Record<string, string> = {}, PASTA = PASTA_PADRAO) {
   await rm(PASTA, { recursive: true, force: true });
   await mkdir(PASTA, { recursive: true });
   for (const f of ["astro.config.mjs", "tsconfig.json", "package.json"]) await cp(join(RAIZ, f), join(PASTA, f));

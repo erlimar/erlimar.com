@@ -5,6 +5,7 @@ import FichaProjeto from "../../components/projetos/FichaProjeto.astro";
 import ItemArtigo from "../../components/artigos/ItemArtigo.astro";
 import { artigosDoProjeto, projetosOrdenados, type Projeto } from "../../lib/conteudo";
 import { SITE } from "../../config/site";
+import { previaDoProjeto } from "../../lib/seo";
 
 export async function getStaticPaths() {
   const projetos = await projetosOrdenados();
@@ -17,8 +18,9 @@ interface Props {
 const { projeto } = Astro.props;
 const { Content } = await render(projeto);
 const artigos = await artigosDoProjeto(projeto);
+const imagem = await previaDoProjeto(projeto);
 ---
-<Base titulo={`${projeto.data.titulo} · ${SITE.nome}`} descricao={projeto.data.resumo}>
+<Base titulo={`${projeto.data.titulo} · ${SITE.nome}`} descricao={projeto.data.resumo} imagem={imagem}>
   <FichaProjeto projeto={projeto} />
   <div class="prosa">
     <Content />

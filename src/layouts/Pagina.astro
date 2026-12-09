@@ -3,17 +3,20 @@
 import { getEntry, render } from "astro:content";
 import Base from "./Base.astro";
 import { SITE } from "../config/site";
+import type { ImagemPrevia } from "../lib/seo";
 
 interface Props {
   id: string;
   tituloVisivel?: boolean;
+  imagem?: ImagemPrevia;
+  dados?: Record<string, unknown>[];
 }
-const { id, tituloVisivel = true } = Astro.props;
+const { id, tituloVisivel = true, imagem, dados } = Astro.props;
 const pagina = await getEntry("paginas", id);
 if (!pagina) throw new Error(`Falta src/content/paginas/${id}.md`);
 const { Content } = await render(pagina);
 ---
-<Base titulo={`${pagina.data.titulo} · ${SITE.nome}`} descricao={pagina.data.descricao}>
+<Base titulo={`${pagina.data.titulo} · ${SITE.nome}`} descricao={pagina.data.descricao} imagem={imagem} dados={dados}>
   <slot name="antes" />
   {tituloVisivel && <h1>{pagina.data.titulo}</h1>}
   <slot name="depois-do-titulo" />

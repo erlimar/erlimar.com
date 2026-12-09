@@ -145,7 +145,11 @@ export async function copias(raiz = RAIZ): Promise<void> {
   const arquivos = join(publico, "marca/arquivos");
   await rm(arquivos, { recursive: true, force: true });
   for (const pasta of ["dist/logo", "dist/print", "dist/social", "dist/icons", "tokens", "guia/img"]) {
-    await cp(join(raiz, "brand", pasta), join(arquivos, pasta.replace(/^dist\//, "")), { recursive: true });
+    // og-modelo.html é entrada de tools/previas, não um download.
+    await cp(join(raiz, "brand", pasta), join(arquivos, pasta.replace(/^dist\//, "")), {
+      recursive: true,
+      filter: (origem) => !origem.endsWith(".html"),
+    });
   }
 }
 

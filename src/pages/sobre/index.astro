@@ -1,8 +1,9 @@
 ---
 import Pagina from "../../layouts/Pagina.astro";
 import Canais from "../../components/Canais.astro";
+import { pessoa } from "../../lib/seo";
 ---
-<Pagina id="sobre">
+<Pagina id="sobre" dados={[pessoa()]}>
   <section class="contato" aria-labelledby="contato-titulo">
     <h2 id="contato-titulo">Onde me encontrar</h2>
     <Canais />

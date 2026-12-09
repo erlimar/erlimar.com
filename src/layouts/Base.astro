@@ -9,8 +9,9 @@ import Cabecalho from "../components/Cabecalho.astro";
 import Rodape from "../components/Rodape.astro";
 import { itensNavegacao } from "../lib/navegacao";
 import { artigosPublicados } from "../lib/conteudo";
-import { caminho } from "../lib/url";
-import { SITE } from "../config/site";
+import { caminho, semBase } from "../lib/url";
+import { PREVIA, SITE } from "../config/site";
+import { PREVIA_PADRAO, type ImagemPrevia } from "../lib/seo";
 import tokens from "../../brand/tokens/tokens.json";
 
 interface Props {
@@ -20,8 +21,17 @@ interface Props {
   rodape?: boolean;
   pagina?: string;
   indexar?: boolean;
+  /** Imagem de prévia 1200×630; sem ela, a padrão da marca. */
+  imagem?: ImagemPrevia | undefined;
+  /** "article" nos artigos, com as datas. */
+  artigo?: { publicado: Date; atualizado?: Date | undefined; tema: string };
+  /** Objetos schema.org, publicados num @graph em JSON-LD. */
+  dados?: Record<string, unknown>[] | undefined;
 }
-const { titulo, descricao, cabecalho = true, rodape = true, pagina, indexar = true } = Astro.props;
+const { titulo, descricao, cabecalho = true, rodape = true, pagina, indexar = true, imagem = PREVIA_PADRAO, artigo, dados = [] } = Astro.props;
+const canonica = new URL(semBase(Astro.url.pathname), SITE.url).href;
+const urlImagem = new URL(imagem.url, Astro.site).href;
+const jsonLd = dados.length ? JSON.stringify({ "@context": "https://schema.org", "@graph": dados }).replace(/</g, "\\u003c") : undefined;
 const artigos = await artigosPublicados();
 const itens = itensNavegacao({ artigos: artigos.length > 0, videos: videos().length > 0 });
 ---
@@ -42,7 +52,28 @@ const itens = itensNavegacao({ artigos: artigos.length > 0, videos: videos().len
     </script>
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
-    {!indexar && <meta name="robots" content="noindex" />}
+    {(!indexar || PREVIA) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonica} />
+    <meta property="og:type" content={artigo ? "article" : "website"} />
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={urlImagem} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imagem.alt} />
+    {artigo && <meta property="article:published_time" content={artigo.publicado.toISOString()} />}
+    {artigo?.atualizado && <meta property="article:modified_time" content={artigo.atualizado.toISOString()} />}
+    {artigo && <meta property="article:author" content={SITE.nome} />}
+    {artigo && <meta property="article:section" content={artigo.tema} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={urlImagem} />
+    <meta name="twitter:image:alt" content={imagem.alt} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
     <meta name="theme-color" content={tokens.cores.claro.fundo} media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content={tokens.cores.escuro.fundo} media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={caminho("/favicon.ico")} sizes="32x32" />

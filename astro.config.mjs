@@ -4,17 +4,21 @@ import { unified } from "@astrojs/markdown-remark";
 import { remarkValidar } from "./src/lib/remark-validar.ts";
 import { remarkGuia } from "./src/lib/remark-guia.ts";
 import { fileURLToPath } from "node:url";
+import { sitemap } from "./src/lib/integracao-sitemap.ts";
 
 const base = process.env.SITE_BASE ?? "";
 const pastaGuia = fileURLToPath(new URL("./brand/guia/", import.meta.url));
 
 export default defineConfig({
   site: "https://erlimar.com",
+  // Prévia no GitHub Pages: SITE_BASE=/erlimar.com (design D10).
+  base: base || "/",
   output: "static",
   trailingSlash: "always",
   build: {
     format: "directory",
   },
+  integrations: [sitemap()],
   markdown: {
     processor: unified({ remarkPlugins: [remarkValidar, [remarkGuia, { base, pastaGuia }]] }),
     shikiConfig: { theme: "css-variables" },

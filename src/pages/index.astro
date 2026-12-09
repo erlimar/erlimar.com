@@ -7,13 +7,14 @@ import { SITE } from "../config/site";
 import { caminho } from "../lib/url";
 import ItemVideo from "../components/videos/ItemVideo.astro";
 import { videos } from "../lib/videos";
+import { pessoa } from "../lib/seo";
 
 const inicio = (await getEntry("paginas", "inicio"))!;
 const { Content } = await render(inicio);
 const recentes = (await artigosPublicados()).slice(0, 5);
 const ultimoVideo = videos()[0];
 ---
-<Base titulo={`${SITE.nome} · ${SITE.rotulo}`} descricao={inicio.data.descricao}>
+<Base titulo={`${SITE.nome} · ${SITE.rotulo}`} descricao={inicio.data.descricao} dados={[pessoa(), { "@type": "WebSite", name: SITE.nome, url: `${SITE.url}/`, inLanguage: SITE.idioma }]}>
   <section class="apresentacao">
     <h1>{SITE.nome}</h1>
     <p class="apresentacao__rotulo">{SITE.rotulo}</p>

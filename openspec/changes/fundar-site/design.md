@@ -142,7 +142,7 @@ Uma etapa `tools/marca` roda antes do build do Astro (no script `prebuild` e no 
 
 ### D10. SEO, prévia antes do domínio e prefixo de caminho
 
-- **URLs do site:** `site: "https://erlimar.com"` e `trailingSlash: "always"`. As URLs canônicas, o sitemap (integração oficial, com filtro para `/links/` e a 404) e o RSS (integração oficial) partem desse valor.
+- **URLs do site:** `site: "https://erlimar.com"` e `trailingSlash: "always"`. As URLs canônicas, o sitemap (integração própria de poucas linhas, porque a oficial publica `sitemap-index.xml` e a spec pede `/sitemap.xml`; com filtro para `/links/` e a 404) e o RSS (integração oficial) partem desse valor.
 - **Prévia antes do domínio (spec `site/publicacao`):** o site fica em `erlimar.github.io/erlimar.com/`, com prefixo. Por isso, o build lê duas variáveis de ambiente:
   - `SITE_BASE` define o `base` do Astro. Ela vale `/erlimar.com` na prévia e fica vazia depois do domínio.
   - `SITE_PREVIA=1` põe `noindex` em todas as páginas e `Disallow: /` no `robots.txt`.
