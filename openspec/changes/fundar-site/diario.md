@@ -106,3 +106,45 @@ Todos foram pegos pela própria IA, por testes ou pelo build.
 - **Linhas de texto longas demais:** a largura de leitura inicial dava linhas de 86 caracteres, acima dos cerca de 75 da spec. O teste de navegador pegou, e a largura foi reduzida.
 - **Espaços faltando:** "licençaCC BY" no rodapé do artigo e o "·" colado no nome no rodapé do site. Os dois foram vistos nas capturas de tela e corrigidos.
 - **Comando que derrubou o próprio terminal:** um `pkill` para parar o servidor de teste casou com o próprio shell. A IA passou a parar servidores pelo comando próprio do Astro ou pelo número do processo.
+
+## Implementação: grupos 5 a 7 e primeira publicação (09/12/2026)
+
+**Sobre os horários:** o relógio desta máquina estava sem sincronização. No fim da etapa, ele marcava 04:09, enquanto a hora real era cerca de 17:40, ou seja, 13h31 de atraso. Os horários abaixo, assim como os dos commits, são os da máquina. As durações e o tempo ativo continuam válidos, porque foram medidos no mesmo relógio. Talvez as pausas estejam subestimadas, se a máquina ficou suspensa sem contar o tempo.
+
+### Números
+
+| Etapa | Sessões | Relógio (máquina) | Ativo (piso) | Interações do autor |
+|---|---|---|---|---|
+| Prévias, vídeos, SEO, verificações, deploy e guia do domínio (5.1 a 7.1) | 1 (continuação) | 00:50 → 01:35 (45 min) | ver total | 0 |
+| Primeira publicação, correção do Lighthouse e revisão da estrutura (6.3 a 6.7) | 1 (continuação) | 02:35 → 04:09 (1h34) | ver total | 5 |
+| **Total da etapa** | 1 | 00:50 → 04:09 | **1h52** | **5** |
+
+**Volume**
+- 37 tarefas concluídas de 50;
+- 40 testes de unidade e 98 testes de navegador, todos passando também no GitHub Actions;
+- Lighthouse no perfil móvel com nota mínima de 95 em todas as categorias;
+- axe-core sem violações A ou AA nos dois temas.
+
+### O que foi feito
+
+- **Imagens de prévia** geradas a partir do modelo da marca, nos dois temas, com cache.
+- **Vídeos** lidos do feed público do canal, com miniaturas servidas pelo próprio site. Nenhuma página carrega nada do YouTube.
+- **SEO:** Open Graph, JSON-LD (`Person` e `BlogPosting`), sitemap próprio, robots e modo de prévia.
+- **Verificações do site gerado:** links, contato, texto provisório, recursos externos, títulos e mapa do site.
+- **Publicação:** `npm run check` como portão único, workflow do GitHub Pages com reconstrução diária e o `docs/dominio.md`.
+
+### Decisões do autor que mudaram o rumo
+
+- **Domínio antes dos textos:** o autor apontou o DNS e cadastrou `erlimar.com` no Pages antes da aprovação dos textos, que era a ordem planejada. Com isso, o endereço de prévia com prefixo passou a redirecionar para o domínio. A IA tirou o prefixo do build e manteve o `noindex`. A spec passou de "domínio só depois da aprovação" para "indexação só depois da aprovação".
+- **Repositório público:** o primeiro deploy só pôde ser acompanhado depois que o autor tornou o repositório público.
+
+### Erros da IA e quem os pegou
+
+- **Caractere fora da fonte:** o guia da marca usa "Λ", que a Newsreader não tem. A verificação de caracteres pegou, e o símbolo passou a ser exibido em Geist.
+- **Links do Markdown sem o prefixo da prévia:** o teste de build com prefixo pegou, e um plugin passou a aplicá-lo.
+- **Verificação que ignorava o argumento:** `tools/verificar` sempre lia o `dist/`, mesmo quando recebia outra pasta. O teste pegou.
+- **Cache do Astro com HTML velho:** o cache de conteúdo guardava o Markdown já renderizado e não percebia mudanças nos plugins. Os testes pegaram, e o cache foi isolado.
+- **Imagem do tema errado:** a regra que esconde a imagem do outro tema perdia em especificidade. O teste de navegador pegou.
+- **"todo" e "2019-2022" como falsos positivos:** a palavra "todo" era vista como texto provisório, e um intervalo de anos como telefone. Os testes de cada verificação pegaram.
+- **Lighthouse com `noindex` em `/links/`:** a IA exigiu nota 95 de SEO também numa página que, de propósito, não deve ser indexada. Só a primeira execução no GitHub Actions pegou, porque o Lighthouse não roda bem nesta máquina. O autor trouxe o log.
+- **Relógio da máquina:** a IA registrou horários sem conferir o relógio. O desvio só apareceu ao comparar a validade do certificado HTTPS com a hora do GitHub.
