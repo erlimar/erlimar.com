@@ -22,8 +22,10 @@ test("não tem cabeçalho nem navegação do site", async ({ page }) => {
 test("o primeiro botão leva ao conteúdo mais recente, com o título", async ({ page }) => {
   await page.goto("/links/");
   const primeiro = page.locator(".links__botao").first();
-  await expect(primeiro).toContainText("Artigo de teste com código");
-  await expect(primeiro).toHaveAttribute("href", "/artigos/teste-codigo/");
+  // O vídeo simulado (07/12/2026) é mais recente que o artigo de teste (20/11/2026).
+  await expect(primeiro).toContainText("Vídeo mais recente");
+  await expect(primeiro).toContainText("Vídeo de teste mais recente");
+  await expect(primeiro).toHaveAttribute("href", "https://www.youtube.com/watch?v=video-novo1");
 });
 
 test("o botão do site leva à página inicial e os canais vêm em seguida", async ({ page }) => {

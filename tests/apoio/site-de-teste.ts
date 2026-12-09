@@ -12,6 +12,8 @@ import { promisify } from "node:util";
 import { RAIZ } from "../../tools/marca.ts";
 import { servir } from "./servidor.ts";
 import { gerar as gerarPrevias } from "../../tools/previas.ts";
+import { atualizar as atualizarVideos } from "../../tools/videos.ts";
+import { youtubeFalso } from "./youtube-falso.ts";
 
 const exec = promisify(execFile);
 export const PASTA = join(RAIZ, "tests/.site-teste");
@@ -26,6 +28,7 @@ export async function construir(env: Record<string, string> = {}) {
   await symlink(join(RAIZ, "node_modules"), join(PASTA, "node_modules"));
   await symlink(join(RAIZ, "brand"), join(PASTA, "brand"));
   await gerarPrevias(PASTA);
+  await atualizarVideos(PASTA, { cache: join(PASTA, ".cache-videos"), buscar: youtubeFalso() });
   await exec("npx", ["astro", "build"], { cwd: PASTA, env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024 });
   return join(PASTA, "dist");
 }

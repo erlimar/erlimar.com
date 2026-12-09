@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <title>Canal de teste</title>
+ <entry>
+  <id>yt:video:video-antigo</id>
+  <yt:videoId>video-antigo</yt:videoId>
+  <title>Vídeo de teste antigo</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=video-antigo"/>
+  <published>2026-01-10T12:00:00+00:00</published>
+  <media:group><media:thumbnail url="https://i1.ytimg.com/vi/video-antigo/hqdefault.jpg" width="480" height="360"/></media:group>
+ </entry>
+ <entry>
+  <id>yt:video:video-novo1</id>
+  <yt:videoId>video-novo1</yt:videoId>
+  <title>Vídeo de teste   mais recente</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=video-novo1"/>
+  <published>2026-12-07T12:00:00+00:00</published>
+  <media:group><media:thumbnail url="https://i1.ytimg.com/vi/video-novo1/hqdefault.jpg" width="480" height="360"/></media:group>
+ </entry>
+</feed>

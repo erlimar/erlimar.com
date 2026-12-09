@@ -1,0 +1,72 @@
+---
+/** Um vídeo: miniatura servida pelo site, título e data; leva ao YouTube (spec site/videos). */
+import { Picture } from "astro:assets";
+import type { Video } from "../../lib/videos";
+import { dataIso, dataPorExtenso } from "../../lib/formato";
+
+interface Props {
+  video: Video;
+  nivel?: 2 | 3;
+}
+const { video, nivel = 2 } = Astro.props;
+const Titulo = nivel === 3 ? "h3" : "h2";
+---
+<article class="video">
+  <Picture
+    src={video.miniatura}
+    alt=""
+    width={480}
+    height={270}
+    fit="cover"
+    widths={[320, 480]}
+    sizes="(min-width: 40rem) 22rem, 100vw"
+    formats={["avif", "webp"]}
+    class="video__miniatura"
+  />
+  <Titulo class="video__titulo"><a href={video.url}>{video.titulo}<span class="so-leitor"> (YouTube, site externo)</span></a></Titulo>
+  <p class="video__data"><time datetime={dataIso(video.publicado)}>{dataPorExtenso(video.publicado)}</time></p>
+</article>
+
+<style>
+  .video {
+    position: relative;
+  }
+  .video :global(.video__miniatura) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--cor-borda);
+  }
+  .video:hover :global(.video__miniatura) {
+    border-color: var(--cor-destaque);
+  }
+  .video:focus-within {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 4px;
+  }
+  .video__titulo {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+  .video__titulo a {
+    color: var(--cor-texto);
+    text-decoration: none;
+  }
+  .video__titulo a:focus-visible {
+    outline: none;
+  }
+  .video__titulo a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .video__data {
+    margin: 0;
+    font-family: var(--fonte-codigo);
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+  }
+</style>

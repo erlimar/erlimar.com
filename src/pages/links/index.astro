@@ -7,6 +7,7 @@ import Logo from "../../components/Logo.astro";
 import BotaoTema from "../../components/BotaoTema.astro";
 import Iniciais from "../../components/Iniciais.astro";
 import { artigosPublicados } from "../../lib/conteudo";
+import { videos } from "../../lib/videos";
 import { maisRecente, type ItemDestaque } from "../../lib/destaque";
 import { CANAIS, SITE } from "../../config/site";
 import { caminho } from "../../lib/url";
@@ -20,6 +21,7 @@ const itens: ItemDestaque[] = (await artigosPublicados()).map((a) => ({
   url: caminho(`/artigos/${a.id}/`),
   data: a.data.publicado,
 }));
+for (const v of videos()) itens.push({ tipo: "video", titulo: v.titulo, url: v.url, data: v.publicado });
 const destaque = maisRecente(itens);
 ---
 <Base titulo={`${pagina.data.titulo} · ${SITE.nome}`} descricao={pagina.data.descricao} cabecalho={false} rodape={false} indexar={false}>

@@ -25,6 +25,12 @@ export const CANAIS: readonly Canal[] = [
   { id: "youtube", nome: "YouTube", url: "https://www.youtube.com/@erlimar" },
 ] as const;
 
+/** O canal de onde vêm os vídeos (design D7). O ID foi lido da página pública de @erlimar. */
+export const CANAL_YOUTUBE = {
+  id: "UCbNMjFYsuGLP7n15peO7njw",
+  url: "https://www.youtube.com/@erlimar",
+} as const;
+
 export const SLUGS_TEMAS = [
   "codigo",
   "arquitetura",

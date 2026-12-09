@@ -1,0 +1,36 @@
+---
+/** Página de vídeos (spec site/videos). Existe sempre; sem vídeos, mostra só o link do canal. */
+import Base from "../../layouts/Base.astro";
+import ItemVideo from "../../components/videos/ItemVideo.astro";
+import { videos } from "../../lib/videos";
+import { CANAL_YOUTUBE, SITE } from "../../config/site";
+
+const lista = videos();
+---
+<Base titulo={`Vídeos · ${SITE.nome}`} descricao="Os vídeos mais recentes do canal de Erlimar Silva Campos no YouTube.">
+  <h1>Vídeos</h1>
+  <p class="canal">
+    {lista.length > 0 ? "Os vídeos mais recentes do meu canal. Os anteriores estão " : "Os vídeos estão "}
+    <a href={CANAL_YOUTUBE.url}>no canal do YouTube<span class="so-leitor"> (site externo)</span></a>.
+  </p>
+  {lista.length > 0 && (
+    <div class="grade">
+      {lista.map((v) => <ItemVideo video={v} />)}
+    </div>
+  )}
+</Base>
+
+<style>
+  .canal {
+    max-width: var(--largura-leitura);
+    margin-bottom: 2rem;
+    font-family: var(--fonte-texto);
+    font-size: 1.1875rem;
+    color: var(--cor-texto-secundario);
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 2rem 1.5rem;
+  }
+</style>

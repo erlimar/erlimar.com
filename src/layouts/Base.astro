@@ -3,6 +3,7 @@
  * Layout de todas as páginas (spec site/fundacao). `cabecalho={false}` é
  * usado por /links/, que não tem cabeçalho nem navegação do site.
  */
+import { videos } from "../lib/videos";
 import "../styles/global.css";
 import Cabecalho from "../components/Cabecalho.astro";
 import Rodape from "../components/Rodape.astro";
@@ -22,7 +23,7 @@ interface Props {
 }
 const { titulo, descricao, cabecalho = true, rodape = true, pagina, indexar = true } = Astro.props;
 const artigos = await artigosPublicados();
-const itens = itensNavegacao({ artigos: artigos.length > 0, videos: false });
+const itens = itensNavegacao({ artigos: artigos.length > 0, videos: videos().length > 0 });
 ---
 <!doctype html>
 <html lang={SITE.idioma}>

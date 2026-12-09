@@ -16,6 +16,7 @@ public/apple-touch-icon.png
 public/icon-*.png
 public/site.webmanifest
 src/assets/previas/
+src/assets/videos/
 
 # Resultados de testes
 test-results/

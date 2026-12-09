@@ -5,10 +5,13 @@ import ItemArtigo from "../components/artigos/ItemArtigo.astro";
 import { artigosPublicados } from "../lib/conteudo";
 import { SITE } from "../config/site";
 import { caminho } from "../lib/url";
+import ItemVideo from "../components/videos/ItemVideo.astro";
+import { videos } from "../lib/videos";
 
 const inicio = (await getEntry("paginas", "inicio"))!;
 const { Content } = await render(inicio);
 const recentes = (await artigosPublicados()).slice(0, 5);
+const ultimoVideo = videos()[0];
 ---
 <Base titulo={`${SITE.nome} · ${SITE.rotulo}`} descricao={inicio.data.descricao}>
   <section class="apresentacao">
@@ -22,6 +25,14 @@ const recentes = (await artigosPublicados()).slice(0, 5);
       <h2 id="recentes-titulo">Artigos recentes</h2>
       {recentes.map((a) => <ItemArtigo artigo={a} nivel={3} />)}
       <p class="recentes__todos"><a href={caminho("/artigos/")}>Todos os artigos</a></p>
+    </section>
+  )}
+
+  {ultimoVideo && (
+    <section class="ultimo-video" aria-labelledby="video-titulo">
+      <h2 id="video-titulo">Vídeo mais recente</h2>
+      <div class="ultimo-video__item"><ItemVideo video={ultimoVideo} nivel={3} /></div>
+      <p><a href={caminho("/videos/")}>Todos os vídeos</a></p>
     </section>
   )}
 </Base>
@@ -46,6 +57,15 @@ const recentes = (await artigosPublicados()).slice(0, 5);
   .recentes h2 {
     font-size: 1.25rem;
     margin-bottom: 0;
+  }
+  .ultimo-video {
+    margin-top: 3rem;
+  }
+  .ultimo-video h2 {
+    font-size: 1.25rem;
+  }
+  .ultimo-video__item {
+    max-width: 26rem;
   }
   .recentes__todos {
     margin-top: 1.25rem;
