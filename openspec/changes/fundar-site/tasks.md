@@ -81,8 +81,8 @@ Cada texto é escrito a partir do que já se sabe sobre o autor, sem copiar os m
 - [x] 10.1 Rodar `npm run check` numa cópia limpa e conferir na prévia todas as páginas no celular e no computador, nos dois temas
 - [x] 10.2 **Aprovação final do autor:** dar o site como pronto para ir ao ar
 - [x] 10.3 Com o autor, seguir `docs/dominio.md`: conferir a verificação do domínio no GitHub, o DNS, o certificado e o HTTPS forçado (adiantados pelo autor), e tirar o modo de prévia do workflow. Corrigir no documento qualquer passo que não correspondeu à realidade
-- [ ] 10.4 Conferir em produção: `http://` e `www` levam a `https://erlimar.com`, as páginas não têm `noindex`, o sitemap e o RSS respondem, a prévia de um link no LinkedIn mostra a imagem correta e o validador de dados estruturados reconhece `Person` e `BlogPosting`
-- [ ] 10.5 Fechar o diário com a entrada final e conferir que os números do artigo continuam corretos depois da publicação
+- [x] 10.4 Conferir em produção: `http://` e `www` levam a `https://erlimar.com`, as páginas não têm `noindex`, o sitemap e o RSS respondem, a prévia de um link no LinkedIn mostra a imagem correta e o validador de dados estruturados reconhece `Person` e `BlogPosting`
+- [x] 10.5 Fechar o diário com a entrada final e conferir que os números do artigo continuam corretos depois da publicação
 
 ## Workflow follow-up
 

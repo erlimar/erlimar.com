@@ -243,3 +243,35 @@ Horários já com o relógio da máquina sincronizado.
 - **Sem banner na `/hibex/`:** a imagem gerada repetia o título logo acima do próprio título da página, e com a marca Erlimar num projeto da Hibex. O autor preferiu tirar o banner. Ele continua no card de `/projetos/` e na prévia de compartilhamento. A spec de projetos foi ajustada.
 - **Site aprovado** pelo autor para ir ao ar sem o modo de prévia.
 - **Fim do modo de prévia (10.3):** o `SITE_PREVIA` saiu do workflow. A verificação do domínio, o DNS, o certificado e o HTTPS forçado já tinham sido feitos pelo autor, e o `docs/dominio.md` funcionou como guia, com o desvio de ordem registrado na D10.
+
+## Estreia em produção e fechamento (tarefas 10.4 e 10.5, 09/12/2026)
+
+### Conferências em produção (10.4)
+
+- **Feitas pela IA:**
+  - `http://`, `www` (com e sem HTTPS), `/sobre` sem barra e o endereço antigo `erlimar.github.io/erlimar.com/` levam a `https://erlimar.com`;
+  - nenhuma página tem `noindex`, exceto `/links/`, como definido;
+  - o `robots.txt` libera tudo e aponta o sitemap;
+  - o sitemap tem as 11 páginas públicas, e o RSS responde.
+- **Feitas pelo autor:**
+  - **LinkedIn Post Inspector:** a prévia do artigo mostra a imagem certa, o título, a descrição, o autor e a URL canônica;
+  - **Teste de pesquisa aprimorada do Google:** o artigo tem "Artigos: 1 item válido". A home dá "nenhum item", o que é esperado, porque `Person` e `WebSite` não geram destaque na busca;
+  - **validator.schema.org:** a home tem `Person` e `WebSite`, sem erros nem avisos.
+
+### Números da etapa final
+
+| Etapa | Ativo (piso) | Interações do autor |
+|---|---|---|
+| Artigo, aprovação final e estreia (9.1 a 10.5) | 53 min | 6 |
+| **Total da mudança `fundar-site` com a marca** | **9 h 16 min** | **72** |
+
+- **Commits** desde a preparação: 28, contando o que fecha este diário.
+- **Tarefas:** 50 de 50 no site e 49 de 50 na marca (a que falta virou a mudança `registrar-marca`).
+
+### Números do artigo depois da publicação (10.5)
+
+O artigo dá os números **até a aprovação dos textos**: 8 h 23 min de tempo ativo, 66 mensagens, 5 sessões, 2 dias e 22 commits. Todos continuam corretos para esse recorte, que é o dito no texto. O trabalho depois disso, de 53 minutos e 6 mensagens, aparece só neste diário. Isso é coerente com o artigo, que diz "sem contar este artigo".
+
+### Ideia registrada para depois
+
+- **`ProfilePage` na `/sobre/`:** é o tipo que o Google usa para destacar páginas de perfil. Fica para uma mudança futura.
