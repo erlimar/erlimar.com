@@ -50,9 +50,9 @@ As aprovações do autor aparecem como tarefas próprias (design D15). Ao fim de
 
 - [x] 6.1 Implementar `tools/verificar` (design D11): links e âncoras internos, e-mail, telefone e `mailto:`, texto provisório (avisando nesta fase), recursos externos, títulos únicos e páginas fora do mapa. Fazer cada verificação falhar uma vez com um caso proposital
 - [x] 6.2 Integrar o axe-core aos testes Playwright em todas as páginas geradas, nos dois temas, e corrigir as violações até a verificação passar sem nenhuma de nível A ou AA
-- [ ] 6.3 Configurar o Lighthouse CI na home, num artigo de teste, em `/projetos/` e em `/links/`, em perfil móvel, com limite de 95 por categoria, e ajustar o site até passar
-- [ ] 6.4 Reunir tudo em `npm run check` e verificar que ele passa do zero numa cópia limpa
-- [ ] 6.5 Criar `.github/workflows/deploy.yml` (design D12) com push, agendamento diário e disparo manual, caches e permissões mínimas, em modo de prévia. Verificar que o site abre na prévia com `noindex` (em `erlimar.com`, porque o domínio foi adiantado; ver design D10) e que um link quebrado proposital impede a publicação
+- [x] 6.3 Configurar o Lighthouse CI na home, num artigo de teste, em `/projetos/` e em `/links/`, em perfil móvel, com limite de 95 por categoria, e ajustar o site até passar
+- [x] 6.4 Reunir tudo em `npm run check` e verificar que ele passa do zero numa cópia limpa
+- [x] 6.5 Criar `.github/workflows/deploy.yml` (design D12) com push, agendamento diário e disparo manual, caches e permissões mínimas, em modo de prévia. Verificar que o site abre na prévia com `noindex` (em `erlimar.com`, porque o domínio foi adiantado; ver design D10) e que um link quebrado proposital impede a publicação
 - [x] 6.6 Documentar no README e no CONTRIBUTING o `npm run check`, o deploy, a prévia e a reativação do agendamento depois de 60 dias sem atividade
 - [ ] 6.7 **Aprovação do autor:** revisar a estrutura do site na prévia (layout, navegação, tema, páginas e "esc") antes de começar os textos
 
