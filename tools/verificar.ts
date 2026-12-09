@@ -171,18 +171,13 @@ export const contato: Verificacao = {
   },
 };
 
-/**
- * Textos provisórios. Só avisa até os textos de estreia do grupo 8 de
- * fundar-site (design D15); a tarefa 8.6 troca para erro.
- */
-export const PROVISORIO_SO_AVISA = true;
+/** Textos provisórios: bloqueiam a publicação (spec site/conteudo-de-estreia). */
 /** "TODO" só em maiúsculas: "todo" é palavra do português. */
 const PROVISORIO = [/\bTODO\b/, /\b(lorem|em breve)\b/i];
 
 export const provisorio: Verificacao = {
   nome: "provisorio",
   descricao: 'nenhum texto provisório ("TODO", "lorem", "em breve")',
-  aviso: PROVISORIO_SO_AVISA,
   rodar(paginas) {
     const problemas: string[] = [];
     for (const p of paginas) {

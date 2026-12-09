@@ -167,3 +167,9 @@ Horários já com o relógio da máquina sincronizado.
 - **Hibex a partir de janeiro de 2026:** a ficha mostra o início do projeto da empresa, e não a data do CNPJ (2009), que aparece só no texto.
 - **Textos aprovados sem ajustes:** apresentação da home, descrições dos cinco temas, `/sobre/` e `/hibex/` (tarefas 8.2 a 8.4).
 - **Leitura em telas grandes:** ao revisar numa tela de 1920×1080, o autor achou o texto pequeno e a coluna estreita. O site passou a ter uma escala fluida: 16px de base até cerca de 1000px de tela, chegando a 19px em telas de 1800px ou mais. Larguras e espaços crescem junto, e a linha continua com cerca de 75 caracteres.
+- **Textos aprovados sem ajustes:** `/agora/`, a frase de `/projetos/`, a descrição de `/links/` e `/licencas/`. O rodapé e a 404 ficaram como estavam, com os textos do guia (tarefa 8.5). A partir daqui, um texto provisório no site gerado bloqueia a publicação (8.6).
+
+### Erros da IA e quem os pegou
+
+- **Comando que apagaria um texto aprovado:** para testar a verificação, a IA montou um comando que colocava um `TODO` na página Agora e depois restaurava o arquivo com `git checkout`. Como o texto aprovado ainda não estava commitado, a restauração teria voltado à versão com `TODO` e apagado o texto. O classificador de permissões do Claude Code bloqueou o comando antes de ele rodar. O teste foi refeito numa cópia do site gerado.
+- **`pkill` derrubou o terminal de novo:** o mesmo erro da etapa anterior. O padrão usado para parar o servidor de prévia casou com o próprio comando. As capturas foram salvas antes disso.

@@ -1,6 +1,6 @@
 ---
 titulo: Projetos
-descricao: "TODO: descrição da página de projetos"
+descricao: "Projetos de software que construí ou ajudo a construir, do código à produção."
 ---
 
-TODO: frase de abertura da página de projetos.
+Projetos que construí ou ajudo a construir, do código à produção.

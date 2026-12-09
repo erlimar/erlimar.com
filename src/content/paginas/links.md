@@ -1,4 +1,4 @@
 ---
 titulo: Links
-descricao: "TODO: descrição da página de links"
+descricao: "Meus canais: o site, o LinkedIn, o GitHub e o YouTube, e o conteúdo mais recente."
 ---
