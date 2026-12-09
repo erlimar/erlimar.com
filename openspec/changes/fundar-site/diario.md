@@ -148,3 +148,19 @@ Todos foram pegos pela própria IA, por testes ou pelo build.
 - **"todo" e "2019-2022" como falsos positivos:** a palavra "todo" era vista como texto provisório, e um intervalo de anos como telefone. Os testes de cada verificação pegaram.
 - **Lighthouse com `noindex` em `/links/`:** a IA exigiu nota 95 de SEO também numa página que, de propósito, não deve ser indexada. Só a primeira execução no GitHub Actions pegou, porque o Lighthouse não roda bem nesta máquina. O autor trouxe o log.
 - **Relógio da máquina:** a IA registrou horários sem conferir o relógio. O desvio só apareceu ao comparar a validade do certificado HTTPS com a hora do GitHub.
+
+## Textos de estreia: perguntas ao autor (09/12/2026)
+
+Horários já com o relógio da máquina sincronizado.
+
+### Resumo das respostas (tarefa 8.1)
+
+- **Trajetória:** primeiro contato com a web e o HTML em 1998, num curso de informática. Depois, aulas, redes e VBA. Por volta de 2002, a descoberta da programação ao ver um programador de Delphi na escola, e daí uma sucessão de linguagens até Rust. Mais adiante, um projeto de migração num órgão do governo em que o autor mediou o desenvolvimento e a infraestrutura. Desde 2019, uma govtech em crescimento, onde passou de desenvolvedor a coordenador de infraestrutura, lidando com escala, dados, segurança e certificações.
+- **Diferencial:** entender o problema no seu contexto e chegar a um caminho prático. Estudar como destravar times, levando a visão de todas as áreas em forma de padrões, treinamentos e ferramentas.
+- **Palestras:** só eventos internos. A seção sai do `/sobre` por enquanto, e a spec foi ajustada.
+- **Hibex:** CNPJ desde 2009, usado só para prestar serviços. Em 2026, a decisão de torná-la uma empresa de produtos e serviços: software profissional para startups desde o primeiro dia, com ferramentas open source, MVP pronto para produção e formação de times.
+- **Leitor:** profissionais de desenvolvimento (programadores, DBAs, infraestrutura, arquitetos, engenheiros e gerentes de TI) interessados em histórias reais e pontos de vista práticos.
+
+### Decisões do autor que mudaram o rumo
+
+- **Sem seção de palestras** no `/sobre`.

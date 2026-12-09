@@ -36,7 +36,7 @@ A página inicial SHALL mostrar o nome, o rótulo "Do código à produção", um
 - **THEN** a página inicial é gerada sem o bloco de vídeo, sem espaço vazio nem mensagem de erro
 
 ### Requirement: Página Sobre
-A página `/sobre/` SHALL contar a trajetória profissional do autor como uma história em primeira pessoa, com uma seção de palestras, e SHALL terminar com os canais de contato.
+A página `/sobre/` SHALL contar a trajetória profissional do autor como uma história em primeira pessoa e SHALL terminar com os canais de contato.
 
 #### Scenario: Leitura da trajetória
 - **WHEN** alguém lê a página Sobre

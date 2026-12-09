@@ -12,7 +12,7 @@ O repositório ainda serve o site experimental antigo: uma página quase vazia e
   - `/`: nome, rótulo, apresentação curta, últimos artigos e último vídeo;
   - `/artigos/` e `/artigos/<slug>/`;
   - `/temas/<pilar>/`, com os cinco pilares: Código, Arquitetura, Infra e Operação, Times e Liderança, Jornada Hibex;
-  - `/sobre/`: a trajetória contada como história, com as palestras numa seção;
+  - `/sobre/`: a trajetória contada como história (a seção de palestras saiu na escrita, por decisão do autor);
   - `/hibex/`: o que o autor faz na Hibex e a jornada de fundá-la;
   - `/projetos/` e `/projetos/<slug>/`: projetos importantes, cada um com um depoimento;
   - `/videos/`: o canal `@erlimar`, alimentado pelo feed público do YouTube;

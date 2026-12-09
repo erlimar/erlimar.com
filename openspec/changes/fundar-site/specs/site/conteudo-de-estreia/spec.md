@@ -28,7 +28,7 @@ Nenhum texto de estreia SHALL ir ao ar sem a aprovação explícita do autor, re
 - **THEN** o texto é revisado e volta para aprovação antes de ser publicado
 
 ### Requirement: Textos de estreia
-O site SHALL estrear com textos aprovados para a página inicial, `/sobre/` (com a seção de palestras), `/hibex/`, `/agora/`, o depoimento da Hibex, a frase de `/projetos/`, `/links/`, o rodapé, a página de não encontrado e as descrições dos cinco temas.
+O site SHALL estrear com textos aprovados para a página inicial, `/sobre/`, `/hibex/`, `/agora/`, o depoimento da Hibex, a frase de `/projetos/`, `/links/`, o rodapé, a página de não encontrado e as descrições dos cinco temas.
 
 #### Scenario: Procura por texto provisório
 - **WHEN** alguém procura nas páginas publicadas por textos de exemplo ou provisórios, como "lorem ipsum", "TODO" ou "em breve"

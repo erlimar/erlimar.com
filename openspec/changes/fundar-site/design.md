@@ -245,4 +245,4 @@ Um workflow `deploy.yml`:
 
 - **Shorts na página de vídeos:** o feed não diferencia Shorts de vídeos longos. Se o canal passar a ter muitos Shorts, dá para filtrar pelo formato do link. Isso pode ser decidido quando acontecer.
 - **Versão da marca no cabeçalho:** completa, letreiro ou símbolo, conforme a largura. A escolha é feita na etapa 3, olhando os tamanhos mínimos de `brand/dist/logo/limites.json`. Ela não muda as specs.
-- **Lista de palestras:** os dados vêm do autor durante a escrita do `/sobre`. Se forem poucas, viram um parágrafo; se forem muitas, uma lista. As duas formas cabem na spec.
+- **Lista de palestras:** resolvida na 8.1. O autor só teve participações em eventos internos de empresas e preferiu não ter a seção por enquanto. Ela pode voltar numa mudança futura.
