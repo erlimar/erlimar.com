@@ -48,7 +48,7 @@ As aprovações do autor aparecem como tarefas próprias (design D15). Ao fim de
 
 ## 6. Verificações e deploy na prévia
 
-- [ ] 6.1 Implementar `tools/verificar` (design D11): links e âncoras internos, e-mail, telefone e `mailto:`, texto provisório (avisando nesta fase), recursos externos, títulos únicos e páginas fora do mapa. Fazer cada verificação falhar uma vez com um caso proposital
+- [x] 6.1 Implementar `tools/verificar` (design D11): links e âncoras internos, e-mail, telefone e `mailto:`, texto provisório (avisando nesta fase), recursos externos, títulos únicos e páginas fora do mapa. Fazer cada verificação falhar uma vez com um caso proposital
 - [ ] 6.2 Integrar o axe-core aos testes Playwright em todas as páginas geradas, nos dois temas, e corrigir as violações até a verificação passar sem nenhuma de nível A ou AA
 - [ ] 6.3 Configurar o Lighthouse CI na home, num artigo de teste, em `/projetos/` e em `/links/`, em perfil móvel, com limite de 95 por categoria, e ajustar o site até passar
 - [ ] 6.4 Reunir tudo em `npm run check` e verificar que ele passa do zero numa cópia limpa

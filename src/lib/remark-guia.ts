@@ -7,7 +7,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Heading, Image, Link, Root } from "mdast";
+import type { Heading, Html, Image, Link, Root, Text } from "mdast";
 import { visit } from "unist-util-visit";
 import type { VFile } from "vfile";
 
@@ -51,6 +51,15 @@ export function remarkGuia(opcoes: { base?: string; pastaGuia: string }) {
         const dados = (no.data ??= {}) as { hProperties?: Record<string, unknown> };
         dados.hProperties = { ...dados.hProperties, ...dim, loading: "lazy", decoding: "async" };
       }
+    });
+    // A Newsreader não tem o Λ; ele aparece em Geist, como no letreiro.
+    visit(arvore, "text", (no: Text, i, pai) => {
+      if (!pai || i === undefined || !no.value.includes("Λ")) return;
+      const partes: (Text | Html)[] = no.value
+        .split("Λ")
+        .flatMap((t, j) => [...(j ? [{ type: "html", value: '<span class="glifo-geist">Λ</span>' } as Html] : []), ...(t ? [{ type: "text", value: t } as Text] : [])]);
+      pai.children.splice(i, 1, ...(partes as typeof pai.children));
+      return i + partes.length;
     });
     if (secao !== "conceito") {
       visit(arvore, "heading", (h: Heading) => {

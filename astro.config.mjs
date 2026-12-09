@@ -14,6 +14,9 @@ export default defineConfig({
   // Prévia no GitHub Pages: SITE_BASE=/erlimar.com (design D10).
   base: base || "/",
   output: "static",
+  // Cache por cópia do projeto: as cópias de teste usam node_modules por link
+  // simbólico e não podem dividir o cache de conteúdo com o repositório.
+  cacheDir: "./.astro/cache",
   trailingSlash: "always",
   build: {
     format: "directory",

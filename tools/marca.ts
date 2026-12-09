@@ -26,6 +26,7 @@ export const INTERVALOS: readonly [number, number][] = [
   [0x0100, 0x017f], // latim estendido A
   [0x2010, 0x2027], // traços, aspas curvas, reticências, marcadores
   [0x2030, 0x203a], // por mil, aspas simples angulares
+  [0x039b, 0x039b], // Λ, citado no conceito da marca (só Geist e Geist Mono o têm)
   [0x20ac, 0x20ac], // euro
   [0x2122, 0x2122], // marca registrada
   [0x2190, 0x2193], // setas
