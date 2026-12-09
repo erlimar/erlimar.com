@@ -7,7 +7,9 @@
   "repository": "https://github.com/erlimar/erlimar.com",
   "scripts": {
     "dev": "parcel src/index.html",
-    "build": "parcel build src/index.html"
+    "build": "parcel build src/index.html",
+    "brand": "npm --prefix brand run build",
+    "brand:setup": "npm --prefix brand run setup"
   },
   "devDependencies": {
     "parcel-bundler": "^1.12.4",

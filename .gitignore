@@ -65,3 +65,15 @@ typings/
 dist/
 
 yarn.lock
+# Referências visuais de terceiros (pesquisa de marca) e prévias temporárias: não versionar
+logos-que-gostei/
+logos-que-nao-gostei/
+preview-*.html
+
+# Dependências e estudos temporários da ferramenta da marca
+brand/node_modules/
+brand/estudos/
+__pycache__/
+
+# Os arquivos gerados da marca são versionados (ver brand/README.md)
+!brand/dist/

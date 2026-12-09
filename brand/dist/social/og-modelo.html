@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+@font-face{font-family:Geist;src:url("file://{{FONTES}}/Geist%5Bwght%5D.ttf");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url("file://{{FONTES}}/GeistMono%5Bwght%5D.ttf");font-weight:100 900}
+@font-face{font-family:Newsreader;src:url("file://{{FONTES}}/Newsreader-Italic%5Bopsz%2Cwght%5D.ttf");font-style:italic;font-weight:200 800}
+:root{--fundo:#fbfaf7;--superficie:#f3f1ec;--borda:#e6e2da;--texto:#1d1c1a;
+--texto-secundario:#67645e;--destaque:#0b6e66}
+html,body{margin:0} body{background:var(--fundo);color:var(--texto);overflow:hidden}
+svg{display:block;height:100%;width:auto}body{width:1200px;height:630px}body{width:1200px;height:630px}
+.og{box-sizing:border-box;height:630px;padding:60px 72px 52px;display:flex;flex-direction:column}
+#marca{height:92px;align-self:flex-start}
+main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:20px 0}
+#tema{font:500 22px/1 "Geist Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--destaque)} #tema:empty{display:none}
+#titulo{font-family:Geist;font-weight:650;font-size:72px;letter-spacing:-.025em;line-height:1.08;margin:0;
+ overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;text-wrap:balance}
+#rodape{font:400 22px/1 "Geist Mono";color:var(--texto-secundario);border-top:2px solid var(--borda);padding-top:20px}</style><script>
+// Título: começa em 72px e reduz até 52px para caber em 3 linhas; se ainda não couber, corta com reticências.
+window.ajustar = function () {
+  const t = document.getElementById("titulo"); let s = 72;
+  t.style.webkitLineClamp = "unset"; t.style.display = "block";
+  for (; s > 52; s -= 2) { t.style.fontSize = s + "px"; if (t.scrollHeight <= s * 1.08 * 3 + 1) break; }
+  t.style.fontSize = s + "px";
+  t.dataset.cortado = t.scrollHeight > s * 1.08 * 3 + 1 ? "1" : "0";
+  t.style.display = "-webkit-box"; t.style.webkitLineClamp = "3";
+};
+</script></head><body><div class="og"><div id="marca" class="essencial">{{LOGO}}</div>
+<main><div id="tema">{{TEMA}}</div><h1 id="titulo">{{TITULO}}</h1></main>
+<div id="rodape" class="essencial">{{RODAPE}}</div></div></body></html>

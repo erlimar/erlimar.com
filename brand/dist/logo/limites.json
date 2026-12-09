@@ -1,0 +1,50 @@
+{
+  "completa": {
+    "protecao": {
+      "unidade": "metade da altura das letras",
+      "margem_x": 1.0
+    },
+    "proporcao": 2.3823,
+    "medida": "largura",
+    "min_px": 120,
+    "abaixo_use": "reduzido",
+    "min_mm_estampa": 24,
+    "min_mm_bordado": 68
+  },
+  "letreiro": {
+    "protecao": {
+      "unidade": "metade da altura das letras",
+      "margem_x": 1.0
+    },
+    "proporcao": 5.0817,
+    "medida": "largura",
+    "min_px": 80,
+    "abaixo_use": "reduzido",
+    "min_mm_estampa": 22,
+    "min_mm_bordado": 51
+  },
+  "simbolo": {
+    "protecao": {
+      "unidade": "1/4 da altura do desenho",
+      "margem_x": 1.0
+    },
+    "proporcao": 1.3569,
+    "medida": "altura",
+    "min_px": 48,
+    "abaixo_use": "reduzido",
+    "min_mm_estampa": 7,
+    "min_mm_bordado": 17
+  },
+  "reduzido": {
+    "protecao": {
+      "unidade": "1/4 da altura do desenho",
+      "margem_x": 1.0
+    },
+    "proporcao": 1.3308,
+    "medida": "altura",
+    "min_px": 16,
+    "abaixo_use": null,
+    "min_mm_estampa": 4,
+    "min_mm_bordado": 12
+  }
+}

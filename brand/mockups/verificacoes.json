@@ -1,0 +1,34 @@
+{
+  "bordado": {
+    "versao": "simbolo",
+    "largura_mm": 55,
+    "altura_mm": 40.5,
+    "traco": 3.33,
+    "vao": 3.5,
+    "ponto": 3.66
+  },
+  "estampa-clara": {
+    "versao": "completa",
+    "variacao": "principal",
+    "largura_mm": 250,
+    "cores": [
+      "#0b6e66",
+      "#1d1c1a"
+    ],
+    "traco": 5.9,
+    "vao": 5.28,
+    "ponto": 5.52
+  },
+  "estampa-escura": {
+    "versao": "completa",
+    "variacao": "fundo-escuro",
+    "largura_mm": 250,
+    "cores": [
+      "#4fc7b6",
+      "#ece8e2"
+    ],
+    "traco": 5.9,
+    "vao": 5.28,
+    "ponto": 5.52
+  }
+}
