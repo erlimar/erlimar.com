@@ -7,10 +7,12 @@ import { nomeSituacao, periodo } from "../../lib/formato";
 
 interface Props {
   projeto: Projeto;
+  /** Sem o banner no topo (a /hibex/, por decisão do autor). */
+  semBanner?: boolean;
 }
-const { projeto } = Astro.props;
+const { projeto, semBanner = false } = Astro.props;
 const d = projeto.data;
-const banner = bannerDoProjeto(projeto);
+const banner = semBanner ? undefined : bannerDoProjeto(projeto);
 ---
 <header class="ficha">
   {banner && <ImagemTema imagem={banner} alt="" class="ficha__banner" widths={[640, 960, 1200]} sizes="(min-width: 72rem) 68rem, 100vw" loading="eager" />}

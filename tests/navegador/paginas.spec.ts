@@ -52,6 +52,7 @@ test("a página Hibex mostra a ficha do projeto e o link para hibex.co", async (
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hibex Solutions");
   await expect(page.locator(".ficha")).toContainText("Período");
   await expect(page.getByRole("link", { name: /Visitar o site/ })).toHaveAttribute("href", "https://hibex.co");
+  await expect(page.locator(".ficha__banner")).toHaveCount(0);
 });
 
 test("a página Agora mostra a data da última atualização", async ({ page }) => {

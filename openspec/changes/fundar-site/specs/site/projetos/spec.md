@@ -61,7 +61,7 @@ Um projeto com página própria definida SHALL ter o card apontando para essa p�
 - **THEN** chega à página `/hibex/` do próprio site, e `/projetos/hibex/` não existe
 
 ### Requirement: Hibex é um projeto
-A Hibex Solutions SHALL estar na lista de projetos, com página própria `/hibex/`, e a página `/hibex/` SHALL mostrar a mesma ficha de projeto (banner, período, papel, situação e link para `https://hibex.co`) antes do texto sobre a jornada.
+A Hibex Solutions SHALL estar na lista de projetos, com página própria `/hibex/`, e a página `/hibex/` SHALL mostrar a mesma ficha de projeto (período, papel, situação e link para `https://hibex.co`), sem banner, antes do texto sobre a jornada. O banner gerado continua como imagem de prévia da página.
 
 #### Scenario: Ficha na página da Hibex
 - **WHEN** alguém abre `/hibex/`

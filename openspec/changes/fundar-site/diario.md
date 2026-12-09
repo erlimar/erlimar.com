@@ -237,3 +237,8 @@ Horários já com o relógio da máquina sincronizado.
 - **`npm run check` numa cópia limpa:** passou no GitHub Actions, que parte de um checkout limpo a cada execução (commit `ceb933a`).
 - **Produção conferida:** 13 páginas, em celular (390px) e computador (1440px), nos dois temas, direto em `https://erlimar.com`. Nenhuma rolagem horizontal, imagem quebrada, recurso com erro ou erro de JavaScript. O único erro do console é o 404 esperado da página não encontrada.
 - **Certificado:** depois que o autor cadastrou o domínio de novo no Pages, o certificado passou a cobrir `erlimar.com` e `www.erlimar.com`. O `http://` e o `www` redirecionam para `https://erlimar.com/`.
+
+## Aprovação final (tarefa 10.2, 09/12/2026)
+
+- **Sem banner na `/hibex/`:** a imagem gerada repetia o título logo acima do próprio título da página, e com a marca Erlimar num projeto da Hibex. O autor preferiu tirar o banner. Ele continua no card de `/projetos/` e na prévia de compartilhamento. A spec de projetos foi ajustada.
+- **Site aprovado** pelo autor para ir ao ar sem o modo de prévia.

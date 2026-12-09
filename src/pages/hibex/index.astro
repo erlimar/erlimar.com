@@ -9,5 +9,5 @@ if (!hibex) throw new Error("Falta src/content/projetos/hibex/index.md");
 const imagem = await previaDoProjeto(hibex);
 ---
 <Pagina id="hibex" tituloVisivel={false} imagem={imagem}>
-  <FichaProjeto slot="antes" projeto={hibex} />
+  <FichaProjeto slot="antes" projeto={hibex} semBanner />
 </Pagina>
