@@ -164,3 +164,6 @@ Horários já com o relógio da máquina sincronizado.
 ### Decisões do autor que mudaram o rumo
 
 - **Sem seção de palestras** no `/sobre`.
+- **Hibex a partir de janeiro de 2026:** a ficha mostra o início do projeto da empresa, e não a data do CNPJ (2009), que aparece só no texto.
+- **Textos aprovados sem ajustes:** apresentação da home, descrições dos cinco temas, `/sobre/` e `/hibex/` (tarefas 8.2 a 8.4).
+- **Leitura em telas grandes:** ao revisar numa tela de 1920×1080, o autor achou o texto pequeno e a coluna estreita. O site passou a ter uma escala fluida: 16px de base até cerca de 1000px de tela, chegando a 19px em telas de 1800px ou mais. Larguras e espaços crescem junto, e a linha continua com cerca de 75 caracteres.

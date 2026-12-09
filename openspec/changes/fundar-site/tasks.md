@@ -65,9 +65,9 @@ As aprovações do autor aparecem como tarefas próprias (design D15). Ao fim de
 Cada texto é escrito a partir do que já se sabe sobre o autor, sem copiar os materiais de referência, e só é marcado depois de aprovado.
 
 - [x] 8.1 Fazer ao autor as perguntas para o `/sobre` e a `/hibex` (momentos da trajetória, por que fundou a Hibex, palestras, o que o leitor deve levar) e registrar as respostas no diário só como resumo
-- [ ] 8.2 Escrever a apresentação da home e as descrições dos cinco temas, e verificar com o autor. **Aprovação do autor**
-- [ ] 8.3 Escrever o `/sobre` (sem seção de palestras, por decisão do autor na 8.1) e verificar que não há lista de cargos com datas nem trechos copiados. **Aprovação do autor**
-- [ ] 8.4 Escrever a ficha e o texto da Hibex (`/hibex/` e o card em `/projetos/`), e verificar que não há trechos copiados do site nem do blog da Hibex. **Aprovação do autor**
+- [x] 8.2 Escrever a apresentação da home e as descrições dos cinco temas, e verificar com o autor. **Aprovação do autor**
+- [x] 8.3 Escrever o `/sobre` (sem seção de palestras, por decisão do autor na 8.1) e verificar que não há lista de cargos com datas nem trechos copiados. **Aprovação do autor**
+- [x] 8.4 Escrever a ficha e o texto da Hibex (`/hibex/` e o card em `/projetos/`), e verificar que não há trechos copiados do site nem do blog da Hibex. **Aprovação do autor**
 - [ ] 8.5 Escrever o `/agora`, a frase de `/projetos/`, os textos de `/links/`, o rodapé e `/licencas/`. **Aprovação do autor**
 - [ ] 8.6 Passar a verificação de texto provisório para modo de bloqueio e verificar que `npm run check` passa sem nenhum `TODO`, "lorem" ou "em breve" no site gerado
 

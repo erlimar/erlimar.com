@@ -55,11 +55,11 @@ export type Tema = {
 
 /** Os cinco pilares de conteúdo (spec site/artigos, "Temas são os cinco pilares"). */
 export const TEMAS: readonly Tema[] = [
-  { slug: "codigo", nome: "Código", descricao: "TODO: descrição do tema Código" },
-  { slug: "arquitetura", nome: "Arquitetura", descricao: "TODO: descrição do tema Arquitetura" },
-  { slug: "infra-e-operacao", nome: "Infra e Operação", descricao: "TODO: descrição do tema Infra e Operação" },
-  { slug: "times-e-lideranca", nome: "Times e Liderança", descricao: "TODO: descrição do tema Times e Liderança" },
-  { slug: "jornada-hibex", nome: "Jornada Hibex", descricao: "TODO: descrição do tema Jornada Hibex" },
+  { slug: "codigo", nome: "Código", descricao: "Linguagens, ferramentas e práticas do dia a dia de quem escreve software, com exemplos de projetos reais." },
+  { slug: "arquitetura", nome: "Arquitetura", descricao: "Como organizar sistemas que aguentem crescer: decisões, padrões e o custo de cada escolha." },
+  { slug: "infra-e-operacao", nome: "Infra e Operação", descricao: "O que acontece depois do deploy: servidores, bancos de dados, backup, monitoramento e segurança em produção." },
+  { slug: "times-e-lideranca", nome: "Times e Liderança", descricao: "Como destravar um time de software para que a entrega flua de ponta a ponta: padrões, treinamento e a conversa entre as áreas." },
+  { slug: "jornada-hibex", nome: "Jornada Hibex", descricao: "Os bastidores de construir a Hibex Solutions: decisões, erros e aprendizados de fundar uma empresa de software." },
 ] as const;
 
 export function tema(slug: SlugTema): Tema {

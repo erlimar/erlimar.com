@@ -1,9 +1,8 @@
 ---
 titulo: Hibex Solutions
-resumo: "TODO: resumo do card da Hibex"
-# TODO: confirmar com o autor a data de fundação da Hibex (tarefa 8.4).
+resumo: "Software profissional para startups desde o primeiro dia: ferramentas open source, MVP pronto para produção e formação de times."
 periodo:
-  inicio: 2025-01-01
+  inicio: 2026-01-01
 papel: fundador
 situacao: ativo
 site: https://hibex.co

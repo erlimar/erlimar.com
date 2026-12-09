@@ -21,8 +21,8 @@ test("título em Geist, texto em Newsreader e código em Geist Mono", async ({ p
   await expect(page.locator(".prosa pre code")).toHaveCSS("font-family", /^"Geist Mono"/);
 });
 
-test("em tela larga, as linhas do texto têm no máximo cerca de 75 caracteres", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+for (const largura of [1440, 1920]) test(`em tela larga (${largura}px), as linhas do texto têm no máximo cerca de 75 caracteres`, async ({ page }) => {
+  await page.setViewportSize({ width: largura, height: 900 });
   await page.goto(ARTIGO);
   const maior = await page.locator(".prosa p").first().evaluate((p) => {
     const texto = p.firstChild!;
@@ -37,6 +37,22 @@ test("em tela larga, as linhas do texto têm no máximo cerca de 75 caracteres",
     return Math.max(...linhas.values());
   });
   expect(maior).toBeLessThanOrEqual(78);
+});
+
+test("em tela grande, o texto e a coluna de leitura crescem; no celular, ficam no tamanho base", async ({ page }) => {
+  const medir = async (largura: number) => {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto(ARTIGO);
+    return page.locator(".prosa").first().evaluate((el) => ({
+      fonte: parseFloat(getComputedStyle(el).fontSize),
+      coluna: el.getBoundingClientRect().width,
+    }));
+  };
+  const celular = await medir(390);
+  const grande = await medir(1920);
+  expect(celular.fonte).toBe(19);
+  expect(grande.fonte).toBeGreaterThanOrEqual(22);
+  expect(grande.coluna).toBeGreaterThanOrEqual(690);
 });
 
 test("código tem destaque de sintaxe sem JavaScript e rola só dentro do bloco no celular", async ({ browser }) => {
