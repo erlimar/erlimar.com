@@ -1,6 +1,6 @@
 # Busca de anterioridade da marca "Erlimar"
 
-**Status:** parcial. A busca pela web foi feita. A consulta à base do INPI está **pendente**, porque o sistema exige cadastro e formulário interativo e não pôde ser feito pelo agente. Em 2026-12-08 o autor liberou a marca para uso no site e passou a consulta ao INPI para a mudança `registrar-marca`, ao final da construção do site, antes do pedido de registro (spec `marca/logotipo`, requisito "Busca de anterioridade").
+**Status:** encerrada. A busca pela web foi feita em 08/12/2026. Em 10/12/2026 o autor decidiu usar a marca como está, sem consultar o INPI e sem pedir o registro agora. Uma pesquisa mais aprofundada e uma eventual revitalização da marca podem vir num trabalho futuro. O roteiro da seção 3 fica como ponto de partida para esse trabalho.
 
 - **Data da busca pela web:** 08/12/2026
 - **Quem fez:** agente, a pedido do autor
@@ -33,7 +33,9 @@
 
 **Conclusão parcial:** a busca pela web não encontrou nenhum conflito relevante. Ela não substitui a consulta ao INPI.
 
-## 3. Consulta ao INPI (pendente, a fazer pelo autor)
+## 3. Consulta ao INPI (não feita; roteiro para um trabalho futuro)
+
+Não faz parte do trabalho atual. Fica aqui como roteiro, caso a marca venha a ser registrada.
 
 Sistema: Busca Web do INPI (busca.inpi.gov.br), com login gratuito.
 
