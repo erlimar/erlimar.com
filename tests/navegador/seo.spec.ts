@@ -22,6 +22,8 @@ test("o robots.txt permite indexar e aponta para o sitemap", async ({ request })
 });
 
 test("títulos e descrições são únicos em todas as páginas do sitemap", async ({ page, request }) => {
+  // Visita todas as páginas: o tempo cresce com o site.
+  test.setTimeout(120_000);
   const titulos = new Map<string, string>();
   const descricoes = new Map<string, string>();
   for (const p of await paginasDoSitemap(request)) {

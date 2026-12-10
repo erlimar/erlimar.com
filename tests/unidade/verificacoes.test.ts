@@ -81,7 +81,8 @@ test("títulos: falha com título repetido, descrição repetida e página sem t
 });
 
 test("mapa: as páginas do mapa passam e /en/ falha", () => {
-  const boas = ["/", "/404", "/sobre/", "/artigos/", "/artigos/um-artigo/", "/temas/codigo/", "/projetos/x/", "/links/", "/marca/", "/videos/"];
+  const boas = ["/", "/404", "/sobre/", "/artigos/", "/artigos/um-artigo/", "/temas/codigo/", "/series/uma-serie/", "/projetos/x/", "/links/", "/marca/", "/videos/"];
   assert.deepEqual(mapa.rodar(boas.map((c) => pg(c, "")), ""), []);
   assert.equal((mapa.rodar([pg("/en/", "")], "") as string[]).length, 1);
+  assert.equal((mapa.rodar([pg("/series/", "")], "") as string[]).length, 1, "/series/ sem série não está no mapa");
 });

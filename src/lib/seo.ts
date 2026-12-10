@@ -44,7 +44,7 @@ export function pessoa(): Record<string, unknown> {
   };
 }
 
-export function postagem(a: { titulo: string; resumo: string; publicado: Date; atualizado?: Date | undefined; url: string; imagem: string }): Record<string, unknown> {
+export function postagem(a: { titulo: string; resumo: string; publicado: Date; atualizado?: Date | undefined; url: string; imagem: string; serie?: { nome: string; url: string } | undefined }): Record<string, unknown> {
   return {
     "@type": "BlogPosting",
     headline: a.titulo,
@@ -54,6 +54,19 @@ export function postagem(a: { titulo: string; resumo: string; publicado: Date; a
     url: a.url,
     mainEntityOfPage: a.url,
     image: a.imagem,
+    inLanguage: SITE.idioma,
+    author: { "@type": "Person", "@id": `${SITE.url}/#pessoa`, name: SITE.nome, url: `${SITE.url}/` },
+    ...(a.serie && { isPartOf: { "@type": "CreativeWorkSeries", name: a.serie.nome, url: a.serie.url } }),
+  };
+}
+
+/** Página de uma série (spec site/seo-e-compartilhamento, design D6 de apresentar-series). */
+export function colecao(c: { nome: string; descricao: string; url: string }): Record<string, unknown> {
+  return {
+    "@type": "CollectionPage",
+    name: c.nome,
+    description: c.descricao,
+    url: c.url,
     inLanguage: SITE.idioma,
     author: { "@type": "Person", "@id": `${SITE.url}/#pessoa`, name: SITE.nome, url: `${SITE.url}/` },
   };

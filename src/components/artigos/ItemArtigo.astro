@@ -1,5 +1,5 @@
 ---
-import type { Artigo } from "../../lib/conteudo";
+import { serieDoArtigo, type Artigo } from "../../lib/conteudo";
 import { tema } from "../../config/site";
 import { caminho } from "../../lib/url";
 import { dataIso, dataPorExtenso } from "../../lib/formato";
@@ -8,10 +8,13 @@ interface Props {
   artigo: Artigo;
   nivel?: 2 | 3;
   mostrarTema?: boolean;
+  /** Na página da própria série, basta a parte. */
+  soParte?: boolean;
 }
-const { artigo, nivel = 2, mostrarTema = true } = Astro.props;
+const { artigo, nivel = 2, mostrarTema = true, soParte = false } = Astro.props;
 const Titulo = nivel === 3 ? "h3" : "h2";
 const t = tema(artigo.data.tema);
+const serie = await serieDoArtigo(artigo);
 ---
 <article class="item-artigo">
   <Titulo class="item-artigo__titulo"><a href={caminho(`/artigos/${artigo.id}/`)}>{artigo.data.titulo}</a></Titulo>
@@ -19,6 +22,11 @@ const t = tema(artigo.data.tema);
     <time datetime={dataIso(artigo.data.publicado)}>{dataPorExtenso(artigo.data.publicado)}</time>
     {mostrarTema && <><span aria-hidden="true"> · </span><a href={caminho(`/temas/${t.slug}/`)}>{t.nome}</a></>}
   </p>
+  {serie && (
+    <p class="item-artigo__serie">
+      {soParte ? serie.rotulo : <>Série <a href={caminho(`/series/${serie.serie.id}/`)}>{serie.serie.data.titulo}</a><span aria-hidden="true"> · </span><span class="so-leitor">, </span>{serie.rotulo}</>}
+    </p>
+  )}
   <p class="item-artigo__resumo">{artigo.data.resumo}</p>
 </article>
 
@@ -44,7 +52,14 @@ const t = tema(artigo.data.tema);
     font-size: 0.8125rem;
     color: var(--cor-texto-secundario);
   }
-  .item-artigo__meta a {
+  .item-artigo__serie {
+    margin: -0.25rem 0 0.5rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+  }
+  .item-artigo__meta a,
+  .item-artigo__serie a {
     color: inherit;
   }
   .item-artigo__resumo {

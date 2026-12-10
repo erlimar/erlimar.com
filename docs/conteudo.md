@@ -25,6 +25,7 @@ O nome da pasta é o endereço: `src/content/artigos/meu-artigo/index.md` vira `
 | `rascunho` | não | `true` para não publicar. O padrão é `false`. |
 | `imagem` | não | Caminho relativo de uma imagem da pasta do artigo, usada na prévia de compartilhamento. Sem ela, a prévia é gerada a partir do título. |
 | `projetos` | não | Lista de slugs de projetos relacionados, por exemplo `[hibex]`. Cada um precisa existir em `src/content/projetos/`. |
+| `serie` | não | A série e a parte, por exemplo `{ id: como-penso-engenharia-de-software-em-2026, parte: 2 }`. Veja [Séries](#séries). |
 
 ### Exemplo
 
@@ -67,6 +68,26 @@ Marque `rascunho: true` na ficha. O rascunho:
 - não gera página, não entra em listas, temas, RSS, mapa do site nem na página `/links/` em `npm run build`.
 
 Para publicar, remova a linha `rascunho` (ou troque por `false`) e ajuste `publicado` para a data do dia.
+
+## Séries
+
+Uma série agrupa artigos que se leem em sequência. Cada série é um arquivo em `src/content/series/<slug>.md`, e o slug vira o endereço `/series/<slug>/`.
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `titulo` | sim | Nome da série. |
+| `descricao` | sim | Uma ou duas frases. Aparece na página da série e no fim da parte 1, enquanto ela for a única. |
+| `concluida` | não | `true` quando a série terminar. O padrão é `false`. |
+
+Para pôr um artigo numa série, use o campo `serie` na ficha do artigo, com o slug da série e o número da parte. Então:
+
+- o topo do artigo mostra a série e a parte, e o fim lista as partes publicadas, com o link para a próxima quando ela já estiver no ar;
+- as listas de artigos mostram a série ao lado do artigo, sem mudar a ordem por data;
+- a página da série só existe quando ela tem ao menos uma parte publicada, e rascunhos nunca aparecem em nada da série.
+
+Enquanto a série está aberta, o site mostra só "Parte 2". Quando você marcar `concluida: true`, passa a mostrar "Parte 2 de 5". Assim dá para mudar a ordem das partes seguintes sem deixar números errados no site. O build falha se a série não existir ou se duas partes publicadas tiverem o mesmo número.
+
+Não mude o slug de uma série publicada: ele é o endereço da página. O título pode mudar à vontade.
 
 ## Projetos
 

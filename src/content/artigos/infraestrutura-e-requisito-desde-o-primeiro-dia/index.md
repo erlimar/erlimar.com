@@ -3,6 +3,7 @@ titulo: Infraestrutura é requisito desde o primeiro dia
 resumo: Primeira parte da série "Como penso engenharia de software em 2026". Software que não sobrevive à produção não está pronto, e a infraestrutura precisa nascer junto com o código.
 publicado: 2026-12-09
 tema: infra-e-operacao
+serie: { id: como-penso-engenharia-de-software-em-2026, parte: 1 }
 ---
 
 Durante muito tempo, eu vi processo como o que atrapalha quem quer entregar. Formulário, aprovação, registro: tudo parecia existir para atrasar o trabalho de verdade. Até que participei de uma auditoria de ISO 27001, a norma de segurança da informação. Não aprendi nenhuma regra nova ali. Aprendi o porquê das que já existiam, e passei a valorizá-las.

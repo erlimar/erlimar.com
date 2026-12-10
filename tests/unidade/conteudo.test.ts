@@ -53,3 +53,42 @@ test("projeto relacionado inexistente falha", async () => {
     await r.apagar();
   }
 });
+
+const SERIE = { titulo: "Série", descricao: "Uma série de teste." };
+
+test("série inexistente falha apontando o artigo e a série", async () => {
+  const r = await copiaDoProjeto({
+    "src/content/artigos/parte-um/index.md": fm({ ...ARTIGO, serie: { id: "nao-existe", parte: 1 } }),
+  });
+  try {
+    const s = await r.rodar("build");
+    assert.equal(s.ok, false, s.saida);
+    assert.match(s.saida, /nao-existe/);
+    assert.match(s.saida, /parte-um/);
+  } finally {
+    await r.apagar();
+  }
+});
+
+test("duas partes publicadas com o mesmo número falham apontando os dois artigos", async () => {
+  const r = await copiaDoProjeto({
+    "src/content/series/s.md": fm(SERIE),
+    "src/content/artigos/primeiro/index.md": fm({ ...ARTIGO, serie: { id: "s", parte: 1 } }),
+    "src/content/artigos/segundo/index.md": fm({ ...ARTIGO, serie: { id: "s", parte: 1 } }),
+  });
+  try {
+    const s = await r.rodar("build");
+    assert.equal(s.ok, false, s.saida);
+    assert.match(s.saida, /primeiro/);
+    assert.match(s.saida, /segundo/);
+  } finally {
+    await r.apagar();
+  }
+});
+
+test("série sem descrição falha apontando o arquivo e o campo", async () => {
+  const r = await sync({ "src/content/series/sem-descricao.md": fm({ titulo: "Série" }) });
+  assert.equal(r.ok, false);
+  assert.match(r.saida, /sem-descricao/);
+  assert.match(r.saida, /descricao/);
+});

@@ -237,6 +237,7 @@ export const MAPA: RegExp[] = [
   /^\/(sobre|hibex|agora|licencas|links|marca|projetos|videos|artigos)\/$/,
   /^\/artigos\/[a-z0-9-]+\/$/,
   /^\/temas\/[a-z0-9-]+\/$/,
+  /^\/series\/[a-z0-9-]+\/$/,
   /^\/projetos\/[a-z0-9-]+\/$/,
 ];
 

@@ -1,0 +1,42 @@
+---
+/** Página de cada série com partes publicadas (spec site/series). */
+import Base from "../../layouts/Base.astro";
+import ItemArtigo from "../../components/artigos/ItemArtigo.astro";
+import { seriesPublicadas, type SerieComPartes } from "../../lib/conteudo";
+import { SITE } from "../../config/site";
+import { colecao } from "../../lib/seo";
+
+export async function getStaticPaths() {
+  return (await seriesPublicadas()).map((s) => ({ params: { serie: s.serie.id }, props: s }));
+}
+
+type Props = SerieComPartes;
+const { serie, partes } = Astro.props;
+const d = serie.data;
+const dados = [colecao({ nome: d.titulo, descricao: d.descricao, url: new URL(`/series/${serie.id}/`, SITE.url).href })];
+---
+<Base titulo={`${d.titulo} · ${SITE.nome}`} descricao={d.descricao} dados={dados}>
+  <p class="mono rotulo-secao">Série</p>
+  <h1>{d.titulo}</h1>
+  <p class="descricao-serie">{d.descricao}</p>
+  {partes.map((a) => <ItemArtigo artigo={a} soParte />)}
+</Base>
+
+<style>
+  .rotulo-secao {
+    margin: 0;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cor-destaque);
+  }
+  h1 {
+    margin-top: 0.25rem;
+  }
+  .descricao-serie {
+    max-width: var(--largura-leitura);
+    font-family: var(--fonte-texto);
+    font-size: 1.1875rem;
+    color: var(--cor-texto-secundario);
+  }
+</style>

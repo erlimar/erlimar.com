@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import ItemArtigo from "../../components/artigos/ItemArtigo.astro";
-import { artigosPublicados, type Artigo } from "../../lib/conteudo";
+import { artigosPublicados, serieDoArtigo, type Artigo } from "../../lib/conteudo";
 import { SITE, tema } from "../../config/site";
 import { caminho } from "../../lib/url";
 import { dataIso, dataPorExtenso, minutosDeLeitura } from "../../lib/formato";
@@ -29,7 +29,20 @@ const t = tema(d.tema);
 const minutos = minutosDeLeitura(artigo.body ?? "");
 const imagem = await previaDoArtigo(artigo);
 const url = new URL(`/artigos/${artigo.id}/`, SITE.url).href;
-const dados = [postagem({ titulo: d.titulo, resumo: d.resumo, publicado: d.publicado, atualizado: d.atualizado, url, imagem: new URL(imagem.url, Astro.site).href })];
+const serie = await serieDoArtigo(artigo);
+const urlSerie = serie && caminho(`/series/${serie.serie.id}/`);
+const proxima = serie?.partes[serie.partes.findIndex((p) => p.id === artigo.id) + 1];
+const dados = [
+  postagem({
+    titulo: d.titulo,
+    resumo: d.resumo,
+    publicado: d.publicado,
+    atualizado: d.atualizado,
+    url,
+    imagem: new URL(imagem.url, Astro.site).href,
+    serie: serie && { nome: serie.serie.data.titulo, url: new URL(`/series/${serie.serie.id}/`, SITE.url).href },
+  }),
+];
 const relacionados = todos.filter((a) => a.id !== artigo.id && a.data.tema === d.tema && a !== anterior && a !== seguinte).slice(0, 3);
 ---
 <Base titulo={`${d.titulo} · ${SITE.nome}`} descricao={d.resumo} imagem={imagem} dados={dados} artigo={{ publicado: d.publicado, atualizado: d.atualizado, tema: t.nome }}>
@@ -37,6 +50,11 @@ const relacionados = todos.filter((a) => a.id !== artigo.id && a.data.tema === d
     <header class="artigo__cabecalho">
       <p class="artigo__tema"><a href={caminho(`/temas/${t.slug}/`)}>{t.nome}</a></p>
       <h1>{d.titulo}</h1>
+      {serie && (
+        <p class="artigo__serie">
+          Série <a href={urlSerie}>{serie.serie.data.titulo}</a><span aria-hidden="true"> · </span><span class="so-leitor">, </span>{serie.rotulo}
+        </p>
+      )}
       <p class="artigo__meta">
         <span>Publicado em <time datetime={dataIso(d.publicado)}>{dataPorExtenso(d.publicado)}</time></span>
         {d.atualizado && (
@@ -56,6 +74,32 @@ const relacionados = todos.filter((a) => a.id !== artigo.id && a.data.tema === d
       </p>
     </footer>
   </article>
+
+  {serie && (
+    <section class="nesta-serie" aria-labelledby="nesta-serie-titulo">
+      <h2 id="nesta-serie-titulo">Nesta série: <a href={urlSerie}>{serie.serie.data.titulo}</a></h2>
+      {serie.partes.length > 1 ? (
+        <ol class="nesta-serie__partes">
+          {serie.partes.map((p) => (
+            <li value={p.data.serie!.parte}>
+              {p.id === artigo.id ? (
+                <span aria-current="page">{p.data.titulo} <span class="nesta-serie__atual">(você está aqui)</span></span>
+              ) : (
+                <a href={caminho(`/artigos/${p.id}/`)}>{p.data.titulo}</a>
+              )}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="nesta-serie__descricao">{serie.serie.data.descricao}</p>
+      )}
+      {proxima && (
+        <p class="nesta-serie__proxima">
+          <span class="continuar__rotulo">Próxima parte</span> <a href={caminho(`/artigos/${proxima.id}/`)}>{proxima.data.titulo}</a>
+        </p>
+      )}
+    </section>
+  )}
 
   {(anterior || seguinte) && (
     <nav class="continuar" aria-label="Outros artigos">
@@ -89,6 +133,47 @@ const relacionados = todos.filter((a) => a.id !== artigo.id && a.data.tema === d
   }
   .artigo__tema a {
     text-decoration: none;
+  }
+  .artigo__serie {
+    margin: 0 0 0.75rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+  }
+  .nesta-serie {
+    max-width: var(--largura-leitura);
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--cor-borda);
+    border-left: 3px solid var(--cor-destaque);
+    border-radius: 0.25rem;
+  }
+  .nesta-serie h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.125rem;
+  }
+  .nesta-serie__partes {
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+  .nesta-serie__partes li {
+    margin: 0.375rem 0;
+  }
+  .nesta-serie [aria-current="page"] {
+    font-weight: 600;
+  }
+  .nesta-serie__atual {
+    font-weight: 400;
+    font-family: var(--fonte-codigo);
+    font-size: 0.8125rem;
+    color: var(--cor-texto-secundario);
+  }
+  .nesta-serie__descricao,
+  .nesta-serie__proxima {
+    margin: 0;
+  }
+  .nesta-serie__proxima {
+    margin-top: 0.75rem;
   }
   .artigo__meta {
     display: flex;

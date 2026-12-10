@@ -21,7 +21,23 @@ const artigos = defineCollection({
       rascunho: z.boolean().default(false),
       imagem: image().optional(),
       projetos: z.array(reference("projetos")).default([]),
+      serie: z
+        .object({
+          id: reference("series"),
+          parte: z.number().int().positive({ error: "a parte da série deve ser um inteiro positivo" }),
+        })
+        .optional(),
     }),
+});
+
+/** Séries de artigos (spec site/series, design D1 de apresentar-series). */
+const series = defineCollection({
+  loader: glob({ base: "./src/content/series", pattern: "*.md" }),
+  schema: z.object({
+    titulo: z.string().min(1),
+    descricao: z.string().min(1),
+    concluida: z.boolean().default(false),
+  }),
 });
 
 export const SITUACOES = ["ativo", "encerrado", "arquivado"] as const;
@@ -64,4 +80,4 @@ const guia = defineCollection({
   loader: glob({ base: "./brand/guia", pattern: "{conceito,aplicacao,downloads,licenca}.md" }),
 });
 
-export const collections = { artigos, projetos, paginas, guia };
+export const collections = { artigos, projetos, paginas, guia, series };

@@ -23,3 +23,12 @@ export const nomeSituacao = (s: string): string => SITUACAO[s] ?? s;
 export function periodo(inicio: Date, fim?: Date): string {
   return fim ? `${mesAno(inicio)} a ${mesAno(fim)}` : `desde ${mesAno(inicio)}`;
 }
+
+/**
+ * Rótulo da parte de uma série (spec site/series): "Parte 2" enquanto a
+ * série está aberta, "Parte 2 de 5" quando está concluída. É o mesmo texto
+ * no artigo, nas listas e na página da série.
+ */
+export function rotuloDaParte(parte: number, total: number, concluida: boolean): string {
+  return concluida ? `Parte ${parte} de ${total}` : `Parte ${parte}`;
+}
