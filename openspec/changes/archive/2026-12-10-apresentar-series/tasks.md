@@ -41,8 +41,8 @@
 
 ## 7. Publicação
 
-- [ ] 7.1 Commit e push em `main`, com o CI verde
-- [ ] 7.2 Conferir em produção a página da série, o artigo e o JSON-LD no validador do schema.org
+- [x] 7.1 Commit e push em `main`, com o CI verde
+- [x] 7.2 Conferir em produção a página da série, o artigo e o JSON-LD no validador do schema.org
 
 ## Workflow follow-up
 
