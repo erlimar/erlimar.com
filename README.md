@@ -23,7 +23,7 @@ Este repositório é o site inteiro: o código, o conteúdo e a marca. Não há 
 
 ## Como rodar
 
-Pré-requisitos: Node.js 26 (LTS) e npm. Os detalhes, inclusive o que é preciso para trabalhar na marca, estão no [CONTRIBUTING](CONTRIBUTING.md).
+Pré-requisitos: Node.js 26 (LTS) e npm. Os detalhes, inclusive o que é preciso para a marca e para o agente de IA e como preparar uma máquina nova, estão no [CONTRIBUTING](CONTRIBUTING.md#pré-requisitos).
 
 ```bash
 npm ci

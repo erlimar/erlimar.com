@@ -23,34 +23,13 @@ brand/
 
 ## Pré-requisitos
 
-Os comandos de instalação abaixo são para Ubuntu ou Debian.
+O que instalar para regerar a marca (papel **marca**) está na lista única de pré-requisitos, em [`docs/maquina.md`](../docs/maquina.md). Numa máquina nova, `bash tools/preparar-maquina.sh` instala tudo, e `npm run ambiente -- --papel marca` confere o que falta sem instalar nada.
 
-| Ferramenta | Para quê | Instalação |
-|---|---|---|
-| Python 3.11+ | executar o gerador | já vem no Ubuntu |
-| `python3-fonttools` | ler métricas e contornos das fontes | `sudo apt install python3-fonttools` |
-| `librsvg2-bin` (`rsvg-convert`) | converter SVG em PNG e PDF | `sudo apt install librsvg2-bin` |
-| ImageMagick 7 (`magick`) | gerar o `favicon.ico`, compor e comparar imagens | `sudo apt install imagemagick` |
-| `fontconfig` | listar as fontes do sistema | `sudo apt install fontconfig` |
-| Node.js LTS (22+) | otimizar SVGs e renderizar páginas HTML | via [nvm](https://github.com/nvm-sh/nvm): `nvm install --lts` |
-| Playwright + Chromium | gerar imagens a partir de HTML (Open Graph, banners, estudos) | `npm run brand:setup` (veja abaixo) |
-
-Tudo de uma vez:
-
-```bash
-sudo apt update && sudo apt install -y python3-fonttools librsvg2-bin imagemagick fontconfig
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-# abra um novo terminal
-nvm install --lts
-```
-
-Na raiz do repositório, instale as dependências Node da marca (svgo e Playwright) e o Chromium usado pelo Playwright:
+Na raiz do repositório, este comando instala as dependências Node da marca (svgo e Playwright) e o Chromium usado pelo Playwright:
 
 ```bash
 npm run brand:setup
 ```
-
-Se o Chromium reclamar de bibliotecas do sistema, rode `npx --prefix brand playwright install-deps chromium`, que usa sudo.
 
 ## Como regerar tudo
 

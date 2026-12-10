@@ -9,18 +9,41 @@ Este é o repositório do site pessoal de Erlimar Silva Campos. Ele é público 
 
 ## Pré-requisitos
 
+A lista completa, com o motivo de cada item e como instalá-lo no Ubuntu, está em [`docs/maquina.md`](docs/maquina.md). Ela é organizada por papel: rodar o site, regerar a marca e trabalhar com o agente de IA.
+
+### Máquina nova: preparo e verificação
+
+Numa máquina Ubuntu nova, traga o repositório (clone ou cópia da pasta) e, na raiz, rode:
+
+```bash
+bash tools/preparar-maquina.sh
+```
+
+O script instala os pacotes do sistema, o Node do `.nvmrc` via nvm, as dependências do site e da marca e o Chromium do Playwright, e no fim confere o ambiente e mostra os passos manuais que restam: instalar a CLI do OpenSpec e o agente de IA e fazer login. Depois, **abra um terminal novo**, porque só ele encontra o Node instalado pelo nvm, e confira com `npm run ambiente`. Se o script parar no meio, rode-o de novo: ele só instala o que falta.
+
+O passo a passo, a verificação por papel (`--papel site`, `marca` ou `agente`) e os passos manuais estão em [`docs/maquina.md`](docs/maquina.md#máquina-nova).
+
 ### Para o site
 
-| Ferramenta | Versão | Instalação |
-|---|---|---|
-| Node.js | 26 (LTS), conforme `.nvmrc` | via [nvm](https://github.com/nvm-sh/nvm): `nvm install` na raiz do repositório |
-| npm | o que vem com o Node | — |
-
-Depois disso, basta rodar `npm ci` na raiz.
+Node.js no major do `.nvmrc` (26), as dependências do `npm ci` e o Chromium do Playwright. Como instalar cada um está em [`docs/maquina.md`](docs/maquina.md#site-e-agente).
 
 O site lê a marca no build: `npm run dev` e `npm run build` rodam antes o `npm run marca` ([`tools/marca.ts`](tools/marca.ts)), que gera o CSS dos tokens, as fontes WOFF2 e as cópias dos ícones e downloads a partir de `brand/`. Esse passo não escreve em `brand/` e não precisa das ferramentas da marca.
 
-O build também roda `npm run previas` ([`tools/previas.ts`](tools/previas.ts)), que captura as imagens de prévia dos artigos e projetos com o Chromium do Playwright (instale com `npx playwright install chromium`), e `npm run videos` ([`tools/videos.ts`](tools/videos.ts)), que lê o feed do canal no YouTube. Os dois guardam cache em `node_modules/.cache/`; sem internet, o build sai com os últimos vídeos conhecidos ou sem vídeos.
+O build também roda `npm run previas` ([`tools/previas.ts`](tools/previas.ts)), que captura as imagens de prévia dos artigos e projetos com o Chromium do Playwright, e `npm run videos` ([`tools/videos.ts`](tools/videos.ts)), que lê o feed do canal no YouTube. Os dois guardam cache em `node_modules/.cache/`; sem internet, o build sai com os últimos vídeos conhecidos ou sem vídeos.
+
+### Para a marca
+
+Só é preciso para alterar a marca em `brand/`. O site usa os arquivos já gerados e versionados, então não depende dessas ferramentas: Python 3.11+, `librsvg2-bin`, ImageMagick 7 e o Playwright com Chromium da marca. Como instalar cada um está em [`docs/maquina.md`](docs/maquina.md#marca-e-agente), e os comandos da marca estão no [README da marca](brand/README.md).
+
+### Para trabalhar com agentes de IA
+
+O projeto é construído com agentes de IA guiados pelo [OpenSpec](https://github.com/Fission-AI/OpenSpec):
+
+- **[`AGENTS.md`](AGENTS.md):** as instruções gerais para qualquer agente, como responder sempre em português brasileiro. O [`CLAUDE.md`](CLAUDE.md) só inclui esse arquivo.
+- **`openspec/`:** as especificações (`specs/`), as mudanças em andamento (`changes/`) e o histórico das mudanças já concluídas (`changes/archive/`).
+- **`.agents/skills/` e `.claude/skills/`:** as skills do OpenSpec usadas pelos agentes.
+
+Para usar o mesmo fluxo, instale a CLI do OpenSpec pelo instalador standalone da [documentação oficial](https://openspec.dev/docs/installation) e um agente compatível, como o Claude Code. A máquina do agente precisa também de tudo o que o site e a marca usam, além de `poppler-utils` e `jq`.
 
 ## Antes do push: `npm run check`
 
@@ -40,20 +63,6 @@ Os testes de navegador e o Lighthouse usam um site de teste montado em `tests/.s
 O Lighthouse mede o desempenho com a CPU limitada. Numa máquina com pouca memória ou poucos núcleos, as notas de desempenho saem baixas e não dizem nada sobre o site. A medição que vale é a do GitHub Actions.
 
 Se você mudar um plugin de Markdown em `src/lib/remark-*.ts`, apague `.astro/cache/data-store.json` antes do build: o Astro guarda o conteúdo já renderizado e não percebe a mudança no plugin.
-
-### Para a marca
-
-Só é preciso para alterar a marca em `brand/`. O site usa os arquivos já gerados e versionados, então não depende dessas ferramentas. A lista completa e os comandos de instalação estão no [README da marca](brand/README.md): Python 3 com `fonttools`, `librsvg2-bin`, ImageMagick 7, `fontconfig` e o Playwright com Chromium (`npm run brand:setup`).
-
-### Para trabalhar com agentes de IA
-
-O projeto é construído com agentes de IA guiados pelo [OpenSpec](https://github.com/Fission-AI/OpenSpec):
-
-- **[`AGENTS.md`](AGENTS.md):** as instruções gerais para qualquer agente, como responder sempre em português brasileiro. O [`CLAUDE.md`](CLAUDE.md) só inclui esse arquivo.
-- **`openspec/`:** as especificações (`specs/`), as mudanças em andamento (`changes/`) e o histórico das mudanças já concluídas (`changes/archive/`).
-- **`.agents/skills/` e `.claude/skills/`:** as skills do OpenSpec usadas pelos agentes.
-
-Para usar o mesmo fluxo, instale a CLI do OpenSpec (`npm install -g @fission-ai/openspec`) e um agente compatível.
 
 ## Fluxo de uma mudança
 

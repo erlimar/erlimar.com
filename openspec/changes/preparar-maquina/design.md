@@ -38,8 +38,8 @@ A documentação é escrita à mão em `docs/maquina.md`, com uma tabela por pap
 
 O preparo é `tools/preparar-maquina.sh`, em bash, porque precisa rodar antes de existir Node na máquina. Ele:
 
-1. instala os pacotes apt da lista (uma única chamada `apt install`, que já é idempotente);
-2. instala o nvm, se faltar, e o Node do `.nvmrc`;
+1. instala os pacotes apt da lista que faltam (confere com `dpkg-query` e faz uma única chamada `apt-get install`);
+2. instala o nvm, se faltar, e o Node do `.nvmrc`, se nenhuma versão instalada atender;
 3. roda `npm ci` na raiz e `npm run brand:setup`;
 4. instala o Chromium do Playwright com as bibliotecas de sistema (`playwright install --with-deps chromium`);
 5. roda `npm run ambiente` e mostra os passos manuais restantes.
@@ -61,16 +61,19 @@ Versões que importam e serão conferidas: Node igual ao major do `.nvmrc`, Imag
 | git, curl | todos | apt |
 | Node (major do `.nvmrc`) e npm | todos | nvm |
 | Chromium do Playwright + bibliotecas | site, marca, agente | `npx playwright install --with-deps chromium` |
-| Python 3.11+ e `python3-fonttools` | marca | apt |
-| `librsvg2-bin` (`rsvg-convert`) | marca | apt |
+| Python 3.11+ | marca, agente | apt (já vem no Ubuntu) |
+| `librsvg2-bin` (`rsvg-convert`) | marca, agente | apt |
 | ImageMagick 7 (`magick`) | marca, agente | apt |
-| `fontconfig` | marca | apt |
 | `poppler-utils` (`pdftoppm`, `pdfinfo`) | agente | apt |
 | `jq` | agente | apt |
 | CLI do OpenSpec | agente | manual, método oficial |
-| Claude Code | agente | manual, instalador oficial |
+| Claude Code | agente (recomendado) | manual, instalador oficial |
 
-O `ghostscript` está na máquina do autor, mas nada no repositório o chama diretamente. Ele só entra na lista se a investigação da tarefa 1.1 mostrar que alguma ferramenta depende dele.
+O `ghostscript` está na máquina do autor, mas nada no repositório o chama diretamente: ele chega como dependência do ImageMagick e por isso fica fora da lista.
+
+O inventário da tarefa 1.1 mostrou que nenhum código do repositório usa `python3-fonttools` nem `fontconfig`, que estavam no `brand/README.md`. O gerador da marca só chama `rsvg-convert`, `magick`, `node` (svgo e Playwright) e o Chromium, e o `fontconfig` chega como dependência do Chromium (`--with-deps`) e do `librsvg2-bin`. Por decisão do autor, os dois saem da lista.
+
+O papel agente inclui também os itens do site e da marca, porque a máquina do agente precisa de tudo ao mesmo tempo. O Claude Code é recomendado, e não obrigatório, porque outro agente compatível com as skills do OpenSpec também serve.
 
 ### Documentação por papel
 
@@ -87,4 +90,4 @@ O `ghostscript` está na máquina do autor, mas nada no repositório o chama dir
 
 ## Open Questions
 
-- Qual é hoje o método oficial de instalação da CLI do OpenSpec (binário ou npm). Isso só muda o texto da documentação e será conferido na implementação.
+- Resolvida na tarefa 1.1: o método recomendado da CLI do OpenSpec é o instalador standalone (`curl -fsSL https://openspec.dev/cli/install.sh | sh`, em `~/.local/bin`, sem precisar de Node). O pacote npm continua existindo como alternativa.

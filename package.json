@@ -18,6 +18,7 @@
     "astro": "astro",
     "tipos": "npm run marca && npm run previas && npm run videos && astro check",
     "verificar": "node tools/verificar.ts",
+    "ambiente": "node tools/ambiente.ts",
     "test:unidade": "node --test tests/unidade/",
     "brand": "npm --prefix brand run build",
     "brand:setup": "npm --prefix brand run setup",
