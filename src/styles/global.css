@@ -263,3 +263,38 @@ time,
     display: none !important;
   }
 }
+
+/* Impressão e PDF do artigo (design D4 de processo-de-artigos). Mínimo de
+   propósito: tira a navegação, que não serve no papel, e evita cortar blocos
+   ao meio. Não muda nada na tela. */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+  html {
+    background: #fff;
+  }
+  .pular,
+  .navegacao,
+  .botao-tema,
+  .rodape,
+  .continuar,
+  .relacionados {
+    display: none !important;
+  }
+  pre,
+  table,
+  figure,
+  img,
+  blockquote,
+  .nesta-serie {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+}

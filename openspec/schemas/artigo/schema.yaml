@@ -1,0 +1,137 @@
+name: artigo
+version: 1
+description: Artigo do site erlimar.com - pauta → pesquisa → spec do artigo → tarefas (escrita, revisão, prévia, aprovação e publicação)
+artifacts:
+  - id: pauta
+    generates: pauta.md
+    description: A ideia do artigo, a tese e para quem ele é escrito
+    template: pauta.md
+    instruction: |
+      Escreva a pauta do artigo em pt-BR. Ela registra o que o artigo vai
+      defender, e não o texto. Siga o guia `docs/artigos.md` e a spec
+      `conteudo/processo-editorial` (`openspec show conteudo/processo-editorial --type spec`).
+
+      Seções (todas obrigatórias, curtas):
+      - **Ideia**: de onde vem o artigo, em 2 a 4 frases.
+      - **Tese**: uma frase com o que o artigo defende. Se o autor ainda não
+        disse qual é a tese, pergunte antes de escrever o resto.
+      - **Para quem**: o leitor que o artigo tem em mente.
+      - **O que o leitor leva**: o que ele sabe ou consegue fazer ao terminar.
+      - **Por que agora**: o que torna o assunto atual para o autor ou para o leitor.
+      - **Tema, série e parte**: o tema do site (`docs/conteudo.md` lista os
+        válidos) e, se houver, a série e o número da parte.
+      - **Slug proposto**: em kebab-case, sem acento. Ele vira a pasta
+        `src/content/artigos/<slug>/` e a spec `conteudo/artigos/<slug>`.
+      - **Atualização** (só numa change de atualização): o artigo publicado,
+        o que muda e por que a mudança é relevante (tese, seção ou dado).
+
+      Fontes: as conversas com o autor e os textos do próprio site. Materiais
+      antigos do autor servem só para entendê-lo, nunca para copiar.
+
+      PARE depois de escrever a pauta: mostre-a ao autor e peça a aprovação
+      explícita antes de começar a pesquisa. Registre a aprovação no fim do
+      arquivo, com a data: `Aprovada pelo autor em AAAA-MM-DD.`
+    requires: []
+
+  - id: pesquisa
+    generates: pesquisa.md
+    description: Fontes, dados e exemplos que o artigo pode usar, com a origem de cada um
+    template: pesquisa.md
+    instruction: |
+      Escreva a pesquisa em pt-BR, a partir da pauta aprovada. Não comece se a
+      pauta não tiver o registro de aprovação do autor.
+
+      Seções:
+      - **Fontes**: cada fonte consultada, com link e uma linha do que ela traz.
+        Prefira documentação oficial, normas e dados primários.
+      - **Dados e exemplos**: cada número, fato ou exemplo que o artigo pode
+        usar, com a origem entre colchetes: `[fonte: <link>]`, `[autor]` (dito
+        pelo autor nesta change ou numa conversa registrada) ou
+        `[repositório: <arquivo ou commit>]`.
+      - **Não confirmado**: tudo o que não foi possível confirmar. Nada desta
+        lista entra no artigo sem a confirmação do autor.
+      - **Perguntas ao autor**: o que só ele pode responder (experiência,
+        opinião, números internos).
+
+      Não invente números nem cite de memória: se não houver fonte, o dado vai
+      para "Não confirmado". A pesquisa pode ser curta num artigo de opinião,
+      mas as seções existem sempre.
+    requires:
+      - pauta
+
+  - id: specs
+    generates: "specs/**/*.md"
+    description: A spec do artigo, o contrato com o leitor
+    template: spec.md
+    instruction: |
+      Escreva a spec do artigo em pt-BR, em
+      `specs/conteudo/artigos/<slug>/spec.md`, com o slug da pauta. A spec é o
+      contrato com o leitor: o que o artigo promete. Ela NÃO contém o texto do
+      artigo, nem parágrafos prontos, nem a ordem das frases.
+
+      Requisitos esperados (um por bloco `### Requirement:`):
+      - **Tese**: o que o artigo defende.
+      - **O que o leitor leva**: um ou mais requisitos com o que o leitor sabe
+        ou consegue fazer ao terminar.
+      - **Afirmações com fonte**: as afirmações que precisam de fonte ou de
+        método declarado, apontando para a pesquisa.
+      - **Limites**: o que o artigo não trata, quando isso evita uma promessa
+        falsa.
+      - **Lugar na série**, se o artigo for parte de uma.
+
+      Cada requisito precisa poder ser conferido no texto pronto, e cada um tem
+      ao menos um cenário `#### Scenario:` com **WHEN** e **THEN**, do ponto de
+      vista do leitor. Use SHALL nos requisitos.
+
+      Artigo novo: o arquivo começa com `## Purpose` (o artigo, o endereço
+      `/artigos/<slug>/`, o tema e a série) e usa `## ADDED Requirements`.
+
+      Atualização de um artigo publicado: não use `## Purpose`. Copie o bloco
+      inteiro de cada requisito que muda da spec em
+      `openspec/specs/conteudo/artigos/<slug>/spec.md` para
+      `## MODIFIED Requirements` e edite. Use `## ADDED Requirements` para
+      promessas novas e `## REMOVED Requirements` (com **Reason** e
+      **Migration**) para as que saem.
+
+      Exemplo de requisito:
+      ```
+      ### Requirement: Tese
+      O artigo SHALL defender que a infraestrutura nasce junto com o código.
+
+      #### Scenario: Leitor termina o artigo
+      - **WHEN** alguém lê o artigo até o fim
+      - **THEN** entende por que a infraestrutura não é trabalho para depois
+      ```
+    requires:
+      - pesquisa
+
+  - id: tarefas
+    generates: tasks.md
+    description: Escrita, revisão, prévia, aprovação e publicação do artigo
+    template: tasks.md
+    instruction: |
+      Copie o modelo de tarefas e troque `<slug>` pelo slug da pauta. As
+      tarefas são fixas: não remova nem junte tarefas, porque cada uma é um
+      ponto de controle do processo editorial (`docs/artigos.md`). Numa
+      atualização, a tarefa 1.1 edita o artigo existente e a 4.1 ajusta o
+      campo `atualizado` em vez de `publicado`.
+
+      Ao escrever o texto (tarefa 1.1): pt-BR, primeira pessoa do singular, tom
+      direto, no posicionamento "Do código à produção". Use só dados da
+      pesquisa que não estejam em "Não confirmado". Nada de trechos copiados de
+      blogs ou textos antigos do autor.
+
+      A tarefa de aprovação só é marcada quando o autor aprovar explicitamente,
+      depois de ver a prévia ou o PDF, e a data vai na própria linha.
+    requires:
+      - specs
+
+apply:
+  requires: [ tarefas ]
+  tracks: tasks.md
+  instruction: |
+    Siga as tarefas do artigo na ordem e marque cada uma ao terminar. O artigo
+    fica com `rascunho: true` até a tarefa de aprovação estar marcada com a
+    data. Nunca publique sem a aprovação explícita do autor. Para a prévia,
+    use `npm run rascunhos` e `npm run pdf -- <slug>`; numa sessão remota,
+    envie o PDF ao autor na própria sessão. Siga `docs/artigos.md`.

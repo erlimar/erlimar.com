@@ -2,6 +2,8 @@
 node_modules/
 dist/
 .astro/
+# Build de rascunhos e PDFs de artigos: nunca publicados nem versionados
+.rascunhos/
 *.log
 .env
 .env.*
@@ -22,6 +24,8 @@ src/assets/videos/
 test-results/
 tests/.site-teste/
 tests/.site-previa/
+tests/.site-rascunhos/
+tests/.site-teste-rascunhos/
 playwright-report/
 .lighthouseci/
 

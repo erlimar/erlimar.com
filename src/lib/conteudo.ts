@@ -10,8 +10,13 @@ export type Artigo = CollectionEntry<"artigos">;
 export type Projeto = CollectionEntry<"projetos">;
 export type Serie = CollectionEntry<"series">;
 
-/** Rascunhos aparecem só no servidor de desenvolvimento. */
-const mostrarRascunhos = import.meta.env.DEV;
+/**
+ * Rascunhos aparecem no servidor de desenvolvimento e no build de rascunhos
+ * (SITE_RASCUNHOS=1, design D3 de processo-de-artigos), que gera em
+ * .rascunhos/site/ e nunca é publicado. Este é o único lugar da decisão.
+ */
+export const mostrarRascunhos =
+  import.meta.env.DEV || (typeof process !== "undefined" && process.env.SITE_RASCUNHOS === "1");
 
 let cacheArtigos: Promise<Artigo[]> | undefined;
 
@@ -62,7 +67,7 @@ export async function artigosDoProjeto(p: Projeto): Promise<Artigo[]> {
  * Valida as séries dos artigos carregados (design D3 de apresentar-series):
  * a série precisa existir, e duas partes da mesma série não podem ter o
  * mesmo número. Considera os artigos carregados: no build, só os publicados;
- * no servidor de desenvolvimento, também os rascunhos.
+ * no servidor de desenvolvimento e no build de rascunhos, também os rascunhos.
  */
 async function validarSeries(artigos: Artigo[]): Promise<void> {
   const partes = new Map<string, Artigo>();

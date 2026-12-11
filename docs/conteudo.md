@@ -64,8 +64,19 @@ export const publicar = () => "sem medo";
 
 Marque `rascunho: true` na ficha. O rascunho:
 
-- aparece em `npm run dev`, para você revisar;
+- aparece em `npm run dev` e no build de rascunhos, para você revisar, com a faixa "RASCUNHO" no topo do artigo;
 - não gera página, não entra em listas, temas, RSS, mapa do site nem na página `/links/` em `npm run build`.
+
+O build de rascunhos é o site gerado como vai ao ar, mas com os rascunhos incluídos, `noindex` em todas as páginas e o `robots.txt` bloqueado. Ele fica em `.rascunhos/site/`, fora do controle de versão, e nunca é publicado: o deploy só publica o `dist/`.
+
+```sh
+npm run rascunhos           # gera o build de rascunhos em .rascunhos/site/
+npm run rascunhos:servir    # serve em http://localhost:4323/ (Ctrl+C para parar)
+```
+
+Para servir em outra porta: `npm run rascunhos:servir -- 4400`.
+
+Como escrever, revisar e aprovar um artigo com o agente, e como gerar o PDF do rascunho, está em [`docs/artigos.md`](artigos.md).
 
 Para publicar, remova a linha `rascunho` (ou troque por `false`) e ajuste `publicado` para a data do dia.
 

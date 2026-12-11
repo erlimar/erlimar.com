@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { contato, externos, lerPaginas, mapa, provisorio, titulos, verificacaoDeLinks, type Pagina } from "../../tools/verificar.ts";
+import { contato, externos, lerPaginas, mapa, provisorio, titulos, verificacaoDeLinks, verificacaoDeSpecs, type Pagina } from "../../tools/verificar.ts";
 
 const links = verificacaoDeLinks("");
 
@@ -85,4 +85,28 @@ test("mapa: as páginas do mapa passam e /en/ falha", () => {
   assert.deepEqual(mapa.rodar(boas.map((c) => pg(c, "")), ""), []);
   assert.equal((mapa.rodar([pg("/en/", "")], "") as string[]).length, 1);
   assert.equal((mapa.rodar([pg("/series/", "")], "") as string[]).length, 1, "/series/ sem série não está no mapa");
+});
+
+test("specs: artigo publicado precisa de spec principal ou numa change ativa; rascunho é ignorado", async () => {
+  const ficha = (extra = "") => `---\ntitulo: T\nresumo: R.\npublicado: 2026-12-01\ntema: codigo\n${extra}---\n\nTexto.\n`;
+  const spec = "# Spec\n";
+  const raiz = await site({
+    "src/content/artigos/com-spec/index.md": ficha(),
+    "openspec/specs/conteudo/artigos/com-spec/spec.md": spec,
+    "src/content/artigos/na-change/index.md": ficha(),
+    "openspec/changes/artigo-na-change/specs/conteudo/artigos/na-change/spec.md": spec,
+    "src/content/artigos/rascunho/index.md": ficha("rascunho: true\n"),
+    "src/content/artigos/sem-spec/index.md": ficha(),
+    "src/content/artigos/so-arquivada/index.md": ficha(),
+    "openspec/changes/archive/2026-12-01-velha/specs/conteudo/artigos/so-arquivada/spec.md": spec,
+  });
+  try {
+    const problemas = await verificacaoDeSpecs(raiz).rodar([], raiz);
+    assert.equal(problemas.length, 2, problemas.join("\n"));
+    assert.match(problemas[0]!, /^src\/content\/artigos\/sem-spec\/index\.md: artigo publicado sem spec/);
+    assert.match(problemas[0]!, /openspec\/specs\/conteudo\/artigos\/sem-spec\/spec\.md/);
+    assert.match(problemas[1]!, /so-arquivada/);
+  } finally {
+    await rm(raiz, { recursive: true });
+  }
 });

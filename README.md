@@ -47,7 +47,9 @@ tema: infra-e-operacao
 Texto do artigo.
 ```
 
-Um projeto é uma pasta em `src/content/projetos/` com a ficha e o depoimento em três seções: "Do que se tratou", "Os desafios" e "O que aprendi". Com `rascunho: true`, o artigo só aparece em `npm run dev`.
+Um projeto é uma pasta em `src/content/projetos/` com a ficha e o depoimento em três seções: "Do que se tratou", "Os desafios" e "O que aprendi". Com `rascunho: true`, o artigo só aparece em `npm run dev` e no build de rascunhos, que nunca é publicado.
+
+Artigos novos e atualizações relevantes são escritos com o agente de IA, numa change do OpenSpec com pauta, pesquisa, spec e aprovação: o processo, a prévia e o PDF do rascunho estão em [`docs/artigos.md`](docs/artigos.md).
 
 Rode `npm run check` para validar as fichas, os links e a acessibilidade, e faça o push na `main`: o GitHub Actions roda a mesma verificação, gera o site e o publica. Ele também reconstrói o site todo dia, para trazer os vídeos novos do canal. Os detalhes do deploy e da prévia estão no [CONTRIBUTING](CONTRIBUTING.md#publicação). Todos os campos, com exemplos, estão em [`docs/conteudo.md`](docs/conteudo.md).
 

@@ -53,7 +53,7 @@ Para usar o mesmo fluxo, instale a CLI do OpenSpec pelo instalador standalone da
 |---|---|---|
 | Tipos e fichas | `npm run tipos` | TypeScript estrito e as fichas de conteúdo |
 | Build | `npm run build` | o site inteiro em `dist/` |
-| Verificações | `npm run verificar` | links e âncoras internos, e-mail e telefone, texto provisório, recursos externos, títulos únicos e páginas fora do mapa |
+| Verificações | `npm run verificar` | links e âncoras internos, e-mail e telefone, texto provisório, recursos externos, títulos únicos, páginas fora do mapa e artigo publicado sem spec |
 | Unidade | `npm run test:unidade` | ferramentas, validações e o build com prefixo de prévia |
 | Navegador | `npm run test:navegador` | tema, menu, detalhes do esc, páginas, SEO, vídeos e acessibilidade (axe-core, WCAG A e AA, nos dois temas) |
 | Lighthouse | `npm run lighthouse` | desempenho, acessibilidade, boas práticas e SEO acima de 95, em perfil móvel |
@@ -74,6 +74,8 @@ Toda mudança relevante passa pelo OpenSpec:
 4. **Arquivar:** as specs da mudança passam para `openspec/specs/`, e a mudança vai para `openspec/changes/archive/`.
 
 Correções pequenas, como um link ou um erro de digitação, não precisam passar por esse fluxo.
+
+Artigos têm um fluxo próprio, com o schema `artigo` do OpenSpec (pauta, pesquisa, spec do artigo e tarefas): veja [`docs/artigos.md`](docs/artigos.md).
 
 ## Publicação
 

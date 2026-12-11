@@ -47,6 +47,11 @@ const relacionados = todos.filter((a) => a.id !== artigo.id && a.data.tema === d
 ---
 <Base titulo={`${d.titulo} · ${SITE.nome}`} descricao={d.resumo} imagem={imagem} dados={dados} artigo={{ publicado: d.publicado, atualizado: d.atualizado, tema: t.nome }}>
   <article class="artigo">
+    {d.rascunho && (
+      <p class="faixa-rascunho" role="note">
+        <strong>RASCUNHO</strong> <span>Este artigo ainda não foi publicado. Esta é uma prévia local para revisão.</span>
+      </p>
+    )}
     <header class="artigo__cabecalho">
       <p class="artigo__tema"><a href={caminho(`/temas/${t.slug}/`)}>{t.nome}</a></p>
       <h1>{d.titulo}</h1>
@@ -117,6 +122,27 @@ const relacionados = todos.filter((a) => a.id !== artigo.id && a.data.tema === d
 </Base>
 
 <style>
+  /* Faixa de rascunho (spec site/previa-de-rascunhos): cores invertidas do
+     tema, para não ser confundida com o artigo publicado nem no PDF. */
+  .faixa-rascunho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    max-width: var(--largura-leitura);
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    background: var(--cor-texto);
+    color: var(--cor-fundo);
+    font-family: var(--fonte-codigo);
+    font-size: 0.875rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .faixa-rascunho strong {
+    letter-spacing: 0.12em;
+  }
   .artigo__cabecalho {
     max-width: var(--largura-leitura);
     margin-bottom: 2rem;

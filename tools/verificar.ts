@@ -7,7 +7,9 @@
  * Cada verificação devolve uma lista de problemas. Problemas de verificações
  * em modo "aviso" são mostrados, mas não fazem o comando falhar.
  */
+import { existsSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
+import { parse as lerYaml } from "yaml";
 import { join, relative, resolve } from "node:path";
 import { RAIZ, noRecorte } from "./marca.ts";
 
@@ -249,7 +251,46 @@ export const mapa: Verificacao = {
   },
 };
 
-export const VERIFICACOES: Verificacao[] = [caracteres, links, contato, provisorio, externos, titulos, mapa];
+/** Lê o campo `rascunho` da ficha de um artigo. */
+function ehRascunho(markdown: string): boolean {
+  const ficha = /^---\r?\n([\s\S]*?)\r?\n---/.exec(markdown)?.[1];
+  return ficha ? (lerYaml(ficha) as { rascunho?: unknown } | null)?.rascunho === true : false;
+}
+
+/**
+ * Todo artigo publicado tem spec (spec conteudo/processo-editorial, design D5
+ * de processo-de-artigos). Confere a fonte, e não o HTML: para cada
+ * src/content/artigos/<slug>/index.md sem `rascunho: true`, exige
+ * openspec/specs/conteudo/artigos/<slug>/spec.md ou a mesma spec numa change
+ * ativa (fora de archive/), que é o caso no momento da publicação.
+ */
+export const verificacaoDeSpecs = (raiz: string): Verificacao => ({
+  nome: "specs",
+  descricao: "todo artigo publicado tem spec em openspec/",
+  async rodar() {
+    const pastaArtigos = join(raiz, "src/content/artigos");
+    const pastaChanges = join(raiz, "openspec/changes");
+    const changes = (await readdir(pastaChanges, { withFileTypes: true }).catch(() => []))
+      .filter((i) => i.isDirectory() && i.name !== "archive")
+      .map((i) => join(pastaChanges, i.name));
+    const problemas: string[] = [];
+    for (const item of await readdir(pastaArtigos, { withFileTypes: true }).catch(() => [])) {
+      const ficha = join(pastaArtigos, item.name, "index.md");
+      if (!item.isDirectory() || !existsSync(ficha) || ehRascunho(await readFile(ficha, "utf8"))) continue;
+      const rel = join("specs/conteudo/artigos", item.name, "spec.md");
+      if ([join(raiz, "openspec"), ...changes].some((base) => existsSync(join(base, rel)))) continue;
+      problemas.push(
+        `src/content/artigos/${item.name}/index.md: artigo publicado sem spec. Crie openspec/specs/conteudo/artigos/${item.name}/spec.md ` +
+          `numa change com o schema artigo (docs/artigos.md) ou volte a marcá-lo com rascunho: true.`,
+      );
+    }
+    return problemas.sort();
+  },
+});
+
+export const specs = verificacaoDeSpecs(RAIZ);
+
+export const VERIFICACOES: Verificacao[] = [caracteres, links, contato, provisorio, externos, titulos, mapa, specs];
 
 export async function verificar(pasta: string, so?: string[]): Promise<{ erros: number; avisos: number }> {
   const paginas = await lerPaginas(pasta);
