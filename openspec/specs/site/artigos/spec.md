@@ -18,11 +18,15 @@ Cada artigo SHALL ser um arquivo Markdown no repositório, com uma ficha validad
 - **THEN** o build falha e lista os temas válidos
 
 ### Requirement: Rascunhos não são publicados
-Um artigo marcado como rascunho SHALL não aparecer no site publicado, em nenhuma lista, no RSS, no sitemap nem no destaque de `/links/`, mas SHALL aparecer no servidor de desenvolvimento local.
+Um artigo marcado como rascunho SHALL não aparecer no site publicado, em nenhuma lista, no RSS, no sitemap nem no destaque de `/links/`, mas SHALL aparecer no servidor de desenvolvimento local e no build de rascunhos, que nunca é publicado.
 
 #### Scenario: Rascunho no build de produção
 - **WHEN** o site é gerado para publicação com um artigo marcado como rascunho
 - **THEN** não existe nenhuma página nem link para esse artigo
+
+#### Scenario: Rascunho no build de rascunhos
+- **WHEN** o build de rascunhos é gerado com um artigo marcado como rascunho
+- **THEN** o artigo tem página, aparece nas listas com a faixa "RASCUNHO" na página dele, e nada desse build vai para o deploy
 
 ### Requirement: Página do artigo
 A página `/artigos/<slug>/` SHALL mostrar o título, a data de publicação, a data de atualização quando houver, o tema com link para a página do tema, o tempo estimado de leitura e o texto, com largura de linha confortável para leitura.

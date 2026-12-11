@@ -35,25 +35,11 @@ O site SHALL estrear com textos aprovados para a página inicial, `/sobre/`, `/h
 - **THEN** não encontra nenhum
 
 ### Requirement: Primeiro artigo
-O site SHALL estrear com o artigo "Refiz meu site e marca usando IA", que conta a decisão, a jornada, o estudo e o tempo gasto na marca e no site, e termina com a reflexão do autor sobre IA em 2026: a IA não substitui o profissional, ela o potencializa.
+O site SHALL estrear com o artigo "Refiz meu site e marca usando IA". O que esse artigo precisa contar e cumprir SHALL estar na spec `conteudo/artigos/refiz-meu-site-e-marca-usando-ia`.
 
 #### Scenario: Tese do artigo
-- **WHEN** alguém lê o artigo até o fim
-- **THEN** encontra a ideia de que o bom profissional entrega mais e melhor com IA, e o ruim entrega "mais pior", com exemplos reais tirados da construção do site
-
-### Requirement: Números com método declarado
-Todo número de tempo ou de volume citado no primeiro artigo SHALL vir do diário de bordo, do histórico do git ou dos registros das sessões, e o artigo SHALL explicar como os números foram medidos.
-
-#### Scenario: Leitor questiona o tempo informado
-- **WHEN** alguém quer saber como o artigo chegou ao tempo total
-- **THEN** o artigo explica a fonte e o método, e os números podem ser conferidos no repositório
-
-### Requirement: Exemplos dos dois lados
-O primeiro artigo SHALL trazer exemplos reais do que a IA acelerou e de erros da IA que só a revisão do autor pegou.
-
-#### Scenario: Leitor cético
-- **WHEN** alguém lê o artigo procurando só elogios à IA
-- **THEN** encontra também casos concretos em que o julgamento do autor corrigiu o trabalho da IA
+- **WHEN** alguém quer saber o que o primeiro artigo precisa cumprir
+- **THEN** encontra o contrato completo na spec do artigo, e esta spec registra só que ele fez parte da estreia
 
 ### Requirement: Diário de bordo
 Durante a mudança, SHALL existir um diário na pasta da mudança, atualizado a cada sessão de trabalho, com datas e horários, o que foi feito, as decisões do autor que mudaram o rumo e os erros da IA encontrados na revisão. O diário é arquivado junto com a mudança.
