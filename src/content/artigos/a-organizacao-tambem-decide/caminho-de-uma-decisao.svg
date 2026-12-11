@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" font-family="Geist, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>O caminho de uma decisão</title>
+  <desc>Diante de uma decisão, o engenheiro cumpre a decisão da organização, decide no projeto ou faz um pedido à organização.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#67645e"/>
+    </marker>
+  </defs>
+  <rect width="800" height="560" rx="16" fill="#fbfaf7"/>
+
+  <!-- início -->
+  <rect x="270" y="30" width="260" height="48" rx="24" fill="#1d1c1a"/>
+  <text x="400" y="60" font-size="16" font-weight="700" fill="#fbfaf7" text-anchor="middle">Preciso decidir algo</text>
+
+  <!-- pergunta 1 -->
+  <path d="M400 78 L400 112" stroke="#67645e" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="215" y="114" width="370" height="58" rx="8" fill="#f3f1ec" stroke="#1d1c1a" stroke-width="1.5"/>
+  <text x="400" y="139" font-size="15" font-weight="700" fill="#1d1c1a" text-anchor="middle">A organização já decidiu isso?</text>
+  <text x="400" y="160" font-size="13" fill="#67645e" text-anchor="middle">consulte as decisões da organização</text>
+
+  <!-- sim: pergunta 2 (esquerda) -->
+  <path d="M215 143 L140 143 L140 228" stroke="#67645e" stroke-width="2" fill="none" marker-end="url(#seta)"/>
+  <text x="178" y="134" font-size="13" font-weight="700" fill="#67645e" text-anchor="middle">sim</text>
+  <rect x="30" y="230" width="220" height="58" rx="8" fill="#f3f1ec" stroke="#1d1c1a" stroke-width="1.5"/>
+  <text x="140" y="255" font-size="15" font-weight="700" fill="#1d1c1a" text-anchor="middle">Ela serve ao projeto?</text>
+  <text x="140" y="276" font-size="13" fill="#67645e" text-anchor="middle">sem afrouxar "por enquanto"</text>
+
+  <!-- não: pergunta 3 (direita) -->
+  <path d="M585 143 L660 143 L660 228" stroke="#67645e" stroke-width="2" fill="none" marker-end="url(#seta)"/>
+  <text x="622" y="134" font-size="13" font-weight="700" fill="#67645e" text-anchor="middle">não</text>
+  <rect x="550" y="230" width="220" height="58" rx="8" fill="#f3f1ec" stroke="#1d1c1a" stroke-width="1.5"/>
+  <text x="660" y="255" font-size="15" font-weight="700" fill="#1d1c1a" text-anchor="middle">Valeria para todo</text>
+  <text x="660" y="276" font-size="15" font-weight="700" fill="#1d1c1a" text-anchor="middle">projeto?</text>
+
+  <!-- resultados -->
+  <!-- cumprir -->
+  <path d="M100 288 L100 398" stroke="#67645e" stroke-width="2" marker-end="url(#seta)"/>
+  <text x="88" y="346" font-size="13" font-weight="700" fill="#67645e" text-anchor="end">sim</text>
+  <rect x="30" y="400" width="200" height="120" rx="10" fill="#ffffff" stroke="#1d1c1a" stroke-width="2"/>
+  <text x="130" y="432" font-size="16" font-weight="700" fill="#1d1c1a" text-anchor="middle">Cumpra</text>
+  <text x="130" y="460" font-size="13" fill="#1d1c1a" text-anchor="middle">a ADR do projeto diz</text>
+  <text x="130" y="479" font-size="13" fill="#1d1c1a" text-anchor="middle">qual decisão da</text>
+  <text x="130" y="498" font-size="13" fill="#1d1c1a" text-anchor="middle">organização cumpre</text>
+
+  <!-- pedido -->
+  <path d="M180 288 L180 330 L360 330 L360 398" stroke="#0b6e66" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+  <text x="270" y="320" font-size="13" font-weight="700" fill="#0b6e66" text-anchor="middle">não</text>
+  <path d="M620 288 L620 330 L440 330 L440 398" stroke="#0b6e66" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+  <text x="530" y="320" font-size="13" font-weight="700" fill="#0b6e66" text-anchor="middle">sim</text>
+  <rect x="290" y="400" width="220" height="120" rx="10" fill="#0b6e66"/>
+  <text x="400" y="432" font-size="16" font-weight="700" fill="#fbfaf7" text-anchor="middle">Pedido à organização</text>
+  <text x="400" y="460" font-size="13" fill="#fbfaf7" text-anchor="middle">nunca exceção local</text>
+  <text x="400" y="479" font-size="13" fill="#fbfaf7" text-anchor="middle">até a nova versão,</text>
+  <text x="400" y="498" font-size="13" fill="#fbfaf7" text-anchor="middle">vale a decisão atual</text>
+
+  <!-- ADR do projeto -->
+  <path d="M700 288 L700 398" stroke="#67645e" stroke-width="2" marker-end="url(#seta)"/>
+  <text x="712" y="346" font-size="13" font-weight="700" fill="#67645e">não</text>
+  <rect x="570" y="400" width="200" height="120" rx="10" fill="#ffffff" stroke="#1d1c1a" stroke-width="2"/>
+  <text x="670" y="432" font-size="16" font-weight="700" fill="#1d1c1a" text-anchor="middle">Decida no projeto</text>
+  <text x="670" y="460" font-size="13" fill="#1d1c1a" text-anchor="middle">ADR do projeto,</text>
+  <text x="670" y="479" font-size="13" fill="#1d1c1a" text-anchor="middle">aceita pelo engenheiro</text>
+  <text x="670" y="498" font-size="13" fill="#1d1c1a" text-anchor="middle">do projeto</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" font-family="Geist, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Uma decisão da organização muda e chega aos projetos por versão</title>
+  <desc>A organização publica uma versão nova com uma decisão substituída. Cada projeto adota a versão e revê as decisões que dependiam dela. Um projeto devolve um pedido.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b6e66"/>
+    </marker>
+    <marker id="seta-cinza" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#67645e"/>
+    </marker>
+  </defs>
+  <rect width="800" height="460" rx="16" fill="#fbfaf7"/>
+
+  <!-- organização -->
+  <rect x="30" y="30" width="300" height="380" rx="14" fill="#f3f1ec" stroke="#0b6e66" stroke-width="3"/>
+  <text x="54" y="66" font-size="18" font-weight="700" fill="#0b6e66">Decisões da organização</text>
+  <text x="54" y="88" font-size="13" fill="#67645e">um lugar só, versionado</text>
+
+  <rect x="60" y="112" width="240" height="70" rx="8" fill="#fbfaf7" stroke="#e6e2da"/>
+  <text x="80" y="140" font-size="15" font-weight="700" fill="#67645e">versão N</text>
+  <text x="80" y="164" font-size="13" fill="#67645e">decisão de identidade em vigor</text>
+
+  <path d="M180 182 L180 214" stroke="#67645e" stroke-width="2" marker-end="url(#seta-cinza)"/>
+
+  <rect x="60" y="216" width="240" height="96" rx="8" fill="#ffffff" stroke="#0b6e66" stroke-width="2"/>
+  <text x="80" y="244" font-size="15" font-weight="700" fill="#0b6e66">versão N+1</text>
+  <text x="80" y="268" font-size="13" fill="#1d1c1a">nova decisão de identidade</text>
+  <text x="80" y="290" font-size="13" fill="#1d1c1a">e o que cada projeto deve fazer</text>
+
+  <text x="54" y="356" font-size="13" fill="#67645e">a decisão antiga não é apagada:</text>
+  <text x="54" y="376" font-size="13" fill="#67645e">fica marcada como substituída</text>
+
+  <!-- projetos -->
+  <g>
+    <rect x="470" y="40" width="300" height="96" rx="10" fill="#ffffff" stroke="#1d1c1a" stroke-width="1.5"/>
+    <text x="490" y="68" font-size="15" font-weight="700" fill="#1d1c1a">Projeto A</text>
+    <text x="490" y="92" font-size="13" fill="#1d1c1a">adota a versão N+1</text>
+    <text x="490" y="114" font-size="13" fill="#67645e">revê a ADR que cumpria a antiga</text>
+
+    <rect x="470" y="172" width="300" height="96" rx="10" fill="#ffffff" stroke="#1d1c1a" stroke-width="1.5"/>
+    <text x="490" y="200" font-size="15" font-weight="700" fill="#1d1c1a">Projeto B</text>
+    <text x="490" y="224" font-size="13" fill="#1d1c1a">adota a versão N+1</text>
+    <text x="490" y="246" font-size="13" fill="#67645e">nada a rever: não dependia dela</text>
+
+    <rect x="470" y="304" width="300" height="96" rx="10" fill="#ffffff" stroke="#1d1c1a" stroke-width="1.5"/>
+    <text x="490" y="332" font-size="15" font-weight="700" fill="#1d1c1a">Projeto C</text>
+    <text x="490" y="356" font-size="13" fill="#1d1c1a">adota a versão N+1</text>
+    <text x="490" y="378" font-size="13" fill="#67645e">marca o seu pedido como atendido</text>
+  </g>
+
+  <!-- setas de versão -->
+  <path d="M300 250 L466 92" stroke="#0b6e66" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+  <path d="M300 258 L466 220" stroke="#0b6e66" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+  <path d="M300 266 L466 340" stroke="#0b6e66" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+
+  <!-- pedido de volta -->
+  <path d="M470 384 C420 425 330 420 300 314" stroke="#67645e" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#seta-cinza)"/>
+  <text x="392" y="446" font-size="13" font-weight="700" fill="#67645e" text-anchor="middle">o pedido que originou a mudança</text>
+</svg>

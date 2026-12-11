@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" font-family="Geist, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>As duas camadas de decisão</title>
+  <desc>A organização delimita o espaço; o projeto decide dentro dele. O que falta sobe como pedido; o que muda desce como versão.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b6e66"/>
+    </marker>
+  </defs>
+  <rect width="800" height="520" rx="16" fill="#fbfaf7"/>
+
+  <!-- Organização -->
+  <rect x="30" y="30" width="740" height="460" rx="14" fill="#f3f1ec" stroke="#0b6e66" stroke-width="3"/>
+  <text x="56" y="70" font-size="22" font-weight="700" fill="#0b6e66">Organização</text>
+  <text x="56" y="98" font-size="15" fill="#67645e">decide o que precisa valer para todos os projetos e delimita as fronteiras</text>
+
+  <g font-size="13" fill="#1d1c1a">
+    <rect x="56" y="116" width="160" height="34" rx="6" fill="#fbfaf7" stroke="#e6e2da"/>
+    <text x="136" y="138" text-anchor="middle">identidade e acesso</text>
+    <rect x="226" y="116" width="130" height="34" rx="6" fill="#fbfaf7" stroke="#e6e2da"/>
+    <text x="291" y="138" text-anchor="middle">versões fixas</text>
+    <rect x="366" y="116" width="110" height="34" rx="6" fill="#fbfaf7" stroke="#e6e2da"/>
+    <text x="421" y="138" text-anchor="middle">testes</text>
+    <rect x="486" y="116" width="120" height="34" rx="6" fill="#fbfaf7" stroke="#e6e2da"/>
+    <text x="546" y="138" text-anchor="middle">implantação</text>
+    <rect x="616" y="116" width="128" height="34" rx="6" fill="#fbfaf7" stroke="#e6e2da"/>
+    <text x="680" y="138" text-anchor="middle">backup</text>
+  </g>
+
+  <!-- Projeto -->
+  <rect x="140" y="200" width="520" height="250" rx="12" fill="#fbfaf7" stroke="#1d1c1a" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="166" y="238" font-size="20" font-weight="700" fill="#1d1c1a">Projeto</text>
+  <text x="166" y="264" font-size="15" fill="#67645e">decide dentro do espaço que a organização deixou em aberto</text>
+
+  <g font-size="13" fill="#1d1c1a">
+    <rect x="166" y="286" width="90" height="32" rx="6" fill="#f3f1ec" stroke="#e6e2da"/>
+    <text x="211" y="307" text-anchor="middle">fila</text>
+    <rect x="266" y="286" width="90" height="32" rx="6" fill="#f3f1ec" stroke="#e6e2da"/>
+    <text x="311" y="307" text-anchor="middle">cache</text>
+    <rect x="366" y="286" width="90" height="32" rx="6" fill="#f3f1ec" stroke="#e6e2da"/>
+    <text x="411" y="307" text-anchor="middle">busca</text>
+    <rect x="466" y="286" width="168" height="32" rx="6" fill="#f3f1ec" stroke="#e6e2da"/>
+    <text x="550" y="307" text-anchor="middle">formato de API</text>
+  </g>
+
+  <rect x="166" y="340" width="468" height="84" rx="8" fill="#ffffff" stroke="#e6e2da"/>
+  <text x="186" y="368" font-size="14" font-weight="700" fill="#1d1c1a" font-family="'Geist Mono', ui-monospace, monospace">ADR do projeto</text>
+  <text x="186" y="392" font-size="14" fill="#1d1c1a">Cumpre: decisões da organização que ela respeita</text>
+  <text x="186" y="412" font-size="14" fill="#67645e">Nunca contradiz uma decisão da organização</text>
+
+  <!-- setas -->
+  <path d="M700 440 L700 170" stroke="#0b6e66" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+  <text x="712" y="300" font-size="14" font-weight="700" fill="#0b6e66">pedido</text>
+  <path d="M100 170 L100 440" stroke="#0b6e66" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+  <text x="88" y="300" font-size="14" font-weight="700" fill="#0b6e66" text-anchor="end">versão</text>
+</svg>
