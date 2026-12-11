@@ -18,7 +18,7 @@
 ## 4. Publicação
 
 - [x] 4.1 Tirar `rascunho: true`, ajustar `publicado` (artigo novo) ou `atualizado` (atualização) para a data do dia, e enviar à main. Verificação: `npm run check` passa antes do envio.
-- [ ] 4.2 Conferir o deploy. Verificação: o workflow do GitHub Actions termina com sucesso e `https://erlimar.com/artigos/a-organizacao-tambem-decide/` mostra o artigo sem a faixa.
+- [x] 4.2 Conferir o deploy. Verificação: o workflow do GitHub Actions termina com sucesso e `https://erlimar.com/artigos/a-organizacao-tambem-decide/` mostra o artigo sem a faixa.
 
 ## Workflow follow-up
 
